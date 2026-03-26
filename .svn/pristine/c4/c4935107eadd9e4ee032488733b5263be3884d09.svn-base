@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Use this file to deploy some handlers/chains and services      --><!-- Two ways to do this:                                           --><!--   java org.apache.axis.client.AdminClient deploy.wsdd          --><!--      after the axis server is running                          --><!-- or                                                             --><!--   java org.apache.axis.utils.Admin client|server deploy.wsdd   --><!--      from the same directory that the Axis engine runs         --><deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+
+  <!-- Services from GeneraFolioService WSDL service -->
+
+  <service name="GeneraFolio" provider="java:RPC" style="wrapped" use="literal">
+      <parameter name="wsdlTargetNamespace" value="http://ws.sertec.dicrm.gscrm.telcel.com"/>
+      <parameter name="wsdlServiceElement" value="GeneraFolioService"/>
+      <parameter name="schemaQualified" value="http://ws.sertec.dicrm.gscrm.telcel.com,http://excepciones.sertec.dicrm.gscrm.telcel.com,http://vo.sertec.dicrm.gscrm.telcel.com"/>
+      <parameter name="wsdlServicePort" value="GeneraFolio"/>
+      <parameter name="className" value="com.telcel.gscrm.dicrm.sertec.ws.GeneraFolio"/>
+      <parameter name="wsdlPortType" value="GeneraFolio"/>
+      <parameter name="typeMappingVersion" value="1.2"/>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="creaFolioSertec" qname="operNS:creaFolioSertec" returnQName="retNS:creaFolioSertecReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:account" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:accountHolderName" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:email" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:mobileDeviceNumber" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:originalAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:notificationType" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:notificationDescrption" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clientProductSKU" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:replacedAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:transactionAmount" type="tns:double"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:replacedAssetICCID" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:manufacture" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:model" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:guiaUPS" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:claimid" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folioAsurion" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:paymentStatus" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:paymentDate" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="creaFolioSertecDesbloqueo" qname="operNS:creaFolioSertecDesbloqueo" returnQName="retNS:creaFolioSertecDesbloqueoReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:accountHolderName" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:email" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:mobileDeviceNumber" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imei" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:notificationDescrption" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clientProductSKU" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:manufacture" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:model" type="tns:string"/>
+        <fault xmlns:fns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://excepciones.sertec.dicrm.gscrm.telcel.com" name="ECACException" qname="fns:fault" class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" type="tns:ECACException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="creaFolioSertecIn" qname="operNS:creaFolioSertecIn" returnQName="retNS:creaFolioSertecInReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:account" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:accountHolderName" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:email" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:mobileDeviceNumber" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:originalAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:notificationType" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:notificationDescrption" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clientProductSKU" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:replacedAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:transactionAmount" type="tns:double"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:replacedAssetICCID" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:manufacture" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:model" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:guiaUPS" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:claimid" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folioAsurion" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:paymentStatus" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:paymentDate" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="creaFolioSertecBES" qname="operNS:creaFolioSertecBES" returnQName="retNS:creaFolioSertecBESReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:userBes" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:account" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:accountHolderName" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:email" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:mobileDeviceNumber" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:originalAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:estatus" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fuerzaVentas" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imeiAnterior" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folioSISACT" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:marcaAnt" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:modeloAnt" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:nombreDAT" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imeiNuevo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:marca" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:modelo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cliente" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefono" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:pagoADMVO" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folioAsurion" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:costoUnificadoImeiAnterior" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:costoUnificadoImeiNuevo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:numeroOrden" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:numerodeCuentaCliente" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="creaPreFolioDesbloqueoSertec" qname="operNS:creaPreFolioDesbloqueoSertec" returnQName="retNS:creaPreFolioDesbloqueoSertecReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:accountHolderName" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imei" type="tns:string"/>
+        <fault xmlns:fns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://excepciones.sertec.dicrm.gscrm.telcel.com" name="ECACException" qname="fns:fault" class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" type="tns:ECACException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="recibeEquipos" qname="operNS:recibeEquipos" returnQName="retNS:recibeEquiposReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:originalAssetIMEI" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="ingresaEquipoSertec" qname="operNS:ingresaEquipoSertec" returnQName="retNS:ingresaEquipoSertecReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:accountHolderName" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:email" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:mobileDeviceNumber" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:originalAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:manufacture" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:model" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:carcaza" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:display" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:teclado" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:antena" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:camarat" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:botonesl" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:sensorh" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:falla" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:accesorios" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="obtenerComentariosFolio" qname="operNS:obtenerComentariosFolio" returnQName="retNS:obtenerComentariosFolioReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefono" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="insertaComentarioFolio" qname="operNS:insertaComentarioFolio" returnQName="retNS:insertaComentarioFolioReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefono" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:comentario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:region" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="getCatalogoMarcas" qname="operNS:getCatalogoMarcas" returnQName="retNS:getCatalogoMarcasReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaFolioByEsnImei" qname="operNS:consultaFolioByEsnImei" returnQName="retNS:consultaFolioByEsnImeiReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:esnImei" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clave" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="updateStatusToFolioSmart" qname="operNS:updateStatusToFolioSmart" returnQName="retNS:updateStatusToFolioSmartReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:esnImei" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idEstatus" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clave" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUser" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="validaGarantia" qname="operNS:validaGarantia" returnQName="retNS:validaGarantiaReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:originalAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="solicitaEquipoSertec" qname="operNS:solicitaEquipoSertec" returnQName="retNS:solicitaEquipoSertecReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:nombreUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="getDatosTelcelUpPreByImei" qname="operNS:getDatosTelcelUpPreByImei" returnQName="retNS:getDatosTelcelUpPreByImeiReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imei" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="entregaEquipoSertec" qname="operNS:entregaEquipoSertec" returnQName="retNS:entregaEquipoSertecReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:comentario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="cancelaFolioSertec" qname="operNS:cancelaFolioSertec" returnQName="retNS:cancelaFolioSertecReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:comentario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="avanzaFolioSertec" qname="operNS:avanzaFolioSertec" returnQName="retNS:avanzaFolioSertecReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:typeFolioSertec" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:comentario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idEstatus" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaFolioSertec" qname="operNS:consultaFolioSertec" returnQName="retNS:consultaFolioSertecReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:originalAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:mobileDeviceNumber" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaFolioBES" qname="operNS:consultaFolioBES" returnQName="retNS:consultaFolioBESReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:originalAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:mobileDeviceNumber" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaBasicaBES" qname="operNS:consultaBasicaBES" returnQName="retNS:consultaBasicaBESReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:esnImei" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaParaEditar" qname="operNS:consultaParaEditar" returnQName="retNS:consultaParaEditarReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="editaFolioSertec" qname="operNS:editaFolioSertec" returnQName="retNS:editaFolioSertecReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:nombreUsuario" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveMarca" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:modelo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefono" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:nombre" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telContacto1" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telContacto2" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:email" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:iccid" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:falla" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:accesorios" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:carcaza" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:display" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:teclado" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:camarat" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:botonesl" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:sensorh" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:antena" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaComentarios" qname="operNS:consultaComentarios" returnQName="retNS:consultaComentariosReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaOficinasDeVenta" qname="operNS:consultaOficinasDeVenta" returnQName="retNS:consultaOficinasDeVentaReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clave" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:region" type="tns:int"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaMarcas" qname="operNS:consultaMarcas" returnQName="retNS:consultaMarcasReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clave" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaFolioEnvioCorreo" qname="operNS:consultaFolioEnvioCorreo" returnQName="retNS:consultaFolioEnvioCorreoReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:correos" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:empresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idempresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clave" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaInicial" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaFinal" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ordenamiento" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:paginado" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaFolioHist" qname="operNS:consultaFolioHist" returnQName="retNS:consultaFolioHistReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:empresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idempresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clave" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaFolioPDF" qname="operNS:consultaFolioPDF" returnQName="retNS:consultaFolioPDFReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:empresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idempresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:correos" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clave" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaFechasEnvioCorreo" qname="operNS:consultaFechasEnvioCorreo" returnQName="retNS:consultaFechasEnvioCorreoReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaInicial" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaFinal" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:correos" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:empresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idempresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clave" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:estatus" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ordenamiento" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:criterioOrdenamiento" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:paginado" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:numPgina" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultarEsnImeiEnvioCorreo" qname="operNS:consultarEsnImeiEnvioCorreo" returnQName="retNS:consultarEsnImeiEnvioCorreoReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:esnImei" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:correos" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:empresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idempresa" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:clave" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipServer" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaInicial" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaFinal" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ordenamiento" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:criterioOrdenamiento" type="tns:int"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:paginado" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:numPgina" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaMarcasXML" qname="operNS:consultaMarcasXML" returnQName="retNS:consultaMarcasXMLReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:claveUsuario" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="returnVersion" qname="operNS:returnVersion" returnQName="retNS:returnVersionReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="recargaVariables" qname="operNS:recargaVariables" returnQName="retNS:recargaVariablesReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cveUsuario" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaGeneral" qname="operNS:consultaGeneral" returnQName="retNS:consultaGeneralReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefono" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:token" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="consultaIMEI" qname="operNS:consultaIMEI" returnQName="retNS:consultaIMEIReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imei" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:token" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="cambioIMEI" qname="operNS:cambioIMEI" returnQName="retNS:cambioIMEIReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefono" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imei" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:token" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="cancelacionProducto" qname="operNS:cancelacionProducto" returnQName="retNS:cancelacionProductoReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefono" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:producto" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:token" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="devolucionEquipo" qname="operNS:devolucionEquipo" returnQName="retNS:devolucionEquipoReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefono" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:monto" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:token" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="insertaCMT" qname="operNS:insertaCMT" returnQName="retNS:insertaCMTReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:claveLegado" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:usuarioUniversal" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="tuConsultas" qname="operNS:tuConsultas" returnQName="retNS:tuConsultasReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:linea" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imeiActual" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:nombreCliente" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:appCliente" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:apmCliente" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="tuConsultaEquipoSAP" qname="operNS:tuConsultaEquipoSAP" returnQName="retNS:tuConsultaEquipoSAPReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imei" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ip" type="tns:string"/>
+        <fault xmlns:fns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://excepciones.sertec.dicrm.gscrm.telcel.com" name="ECACException" qname="fns:fault" class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" type="tns:ECACException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="tuConsultaLinea" qname="operNS:tuConsultaLinea" returnQName="retNS:tuConsultaLineaReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:tipoConsulta" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:linea" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ip" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:region" type="tns:string"/>
+        <fault xmlns:fns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://excepciones.sertec.dicrm.gscrm.telcel.com" name="ECACException" qname="fns:fault" class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" type="tns:ECACException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="tuInsertaLinea" qname="operNS:tuInsertaLinea" returnQName="retNS:tuInsertaLineaReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:identificador" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:linea" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imei" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:mat7000" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:iccd" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:marca" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:modelo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:color" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaAct" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:concepto" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:prima" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:precio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:tipoOp" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cac" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:region" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:asesor" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:rfc" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:email" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:nombre" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:apat" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:amat" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:calle" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:numExt" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:numInt" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:cp" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:colonia" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ciudad" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:estado" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:contacto1" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:contacto2" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folioSertec" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ip" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="tuBajaLinea" qname="operNS:tuBajaLinea" returnQName="retNS:tuBajaLineaReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idcliente" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:motivoBaja" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:primaDevuelta" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ip" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="tuCambioEquipo" qname="operNS:tuCambioEquipo" returnQName="retNS:tuCambioEquipoReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idcliente" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefono" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imeiAnt" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:marcaAnt" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:modeloAnt" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:imeiNuevo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:marcaNuevo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:modeloNuevo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:colorNuevo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaAct" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:mat7000" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaIngreso" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:fechaSalida" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:tipo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:motivo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ip" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://vo.sertec.dicrm.gscrm.telcel.com" name="marcaModeloSAP" qname="operNS:marcaModeloSAP" returnQName="retNS:marcaModeloSAPReturn" returnType="rtns:TelcelUpPrepagoVO" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:originalAssetIMEI" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:store" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="tuCambioLinea" qname="operNS:tuCambioLinea" returnQName="retNS:tuCambioLineaReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:idcliente" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telefonoNuevo" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ip" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:retNS="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="tuConsultaPaperless" qname="operNS:tuConsultaPaperless" returnQName="retNS:tuConsultaPaperlessReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:telephone" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:userKey" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:folio" type="tns:string"/>
+        <fault xmlns:fns="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns="http://excepciones.sertec.dicrm.gscrm.telcel.com" name="ECACException" qname="fns:fault" class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" type="tns:ECACException"/>
+      </operation>
+      <parameter name="allowedMethods" value="consultaFolioSertec returnVersion creaFolioSertec creaFolioSertecBES consultaOficinasDeVenta solicitaEquipoSertec recibeEquipos tuConsultas creaFolioSertecDesbloqueo editaFolioSertec updateStatusToFolioSmart tuCambioLinea consultaIMEI tuConsultaPaperless tuConsultaLinea avanzaFolioSertec cancelaFolioSertec insertaComentarioFolio consultaFolioEnvioCorreo consultaComentarios tuBajaLinea recargaVariables obtenerComentariosFolio tuCambioEquipo consultaMarcas tuConsultaEquipoSAP entregaEquipoSertec consultaGeneral marcaModeloSAP consultaFolioPDF consultaMarcasXML creaPreFolioDesbloqueoSertec cambioIMEI devolucionEquipo creaFolioSertecIn getDatosTelcelUpPreByImei validaGarantia getCatalogoMarcas tuInsertaLinea consultaFolioHist consultarEsnImeiEnvioCorreo cancelacionProducto consultaFolioByEsnImei insertaCMT consultaBasicaBES consultaFolioBES consultaFechasEnvioCorreo ingresaEquipoSertec consultaParaEditar"/>
+
+      <typeMapping xmlns:ns="http://excepciones.sertec.dicrm.gscrm.telcel.com" qname="ns:ECACException" type="java:com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com" qname="ns:TelcelUpClienteVO" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpClienteVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com" qname="ns:TelcelUpPrepagoVO" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpPrepagoVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com" qname="ns:TelcelUpSiniestrosVO" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpSiniestrosVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com" qname="ns:CommandVO" type="java:com.telcel.gscrm.dicrm.sertec.vo.CommandVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+  </service>
+</deployment>

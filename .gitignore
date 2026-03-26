@@ -1,0 +1,12 @@
+# Eclipse / IDE
+.settings/
+.classpath
+.project
+.factorypath
+
+# Build
+target/
+
+# Logs y trazas
+*.log
+orbtrc*.txt

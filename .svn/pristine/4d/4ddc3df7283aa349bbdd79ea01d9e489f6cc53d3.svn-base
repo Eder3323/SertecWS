@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?><!--File consultaDetalleLinea_esb.wsdl, shared library MTEComunes--><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="consultaDetalleLinea" targetNamespace="http://www.amx.com.mx/mexico/telcel/di/sds/gsac/dsc/esb/consultaDetalleLinea" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://www.amx.com.mx/mexico/telcel/di/sds/gsac/dsc/esb/consultaDetalleLinea" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <wsdl:documentation>
+    <wsdl:appinfo source="WMQI_APPINFO">
+      <MRWSDLAppInfo imported="true">
+        <binding hasEncoding="false" imported="true" name="consultaDetalleLineaHttpBinding" originalBindingStyle="document"/>
+      </MRWSDLAppInfo>
+    </wsdl:appinfo>
+  </wsdl:documentation>
+	
+	<wsdl:types>
+		<xsd:schema targetNamespace="http://www.amx.com.mx/mexico/telcel/di/sds/gsac/dsc/esb/consultaDetalleLinea">
+			<xsd:include schemaLocation="http://ibempresas.telcel.it:7880/mx/telcel/di/sds/gsac/dsc/consultaDetalleLinea/v1?xsd=xsd0"/>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="consultaLineaRequestMsg">
+		<wsdl:part element="tns:consultaLinea" name="consultaLineaParameters"/>
+	</wsdl:message>
+	<wsdl:message name="consultaLineaResponseMsg">
+		<wsdl:part element="tns:consultaLineaResponse" name="consultaLineaResult"/>
+	</wsdl:message>
+	<wsdl:message name="consultaLineaFaultMsg">
+		<wsdl:part element="tns:consultaLineaExcep" name="consultaLineaExcep"/>
+	</wsdl:message>
+	<wsdl:message name="consultaServiciosActivosRequestMsg">
+		<wsdl:part element="tns:consultaServiciosActivos" name="consultaServiciosActivosParameters"/>
+	</wsdl:message>
+	<wsdl:message name="consultaServiciosActivosResponseMsg">
+		<wsdl:part element="tns:consultaServiciosActivosResponse" name="consultaServiciosActivosResult"/>
+										   
+	</wsdl:message>
+	<wsdl:message name="consultaServiciosActivosFaultMsg">
+		<wsdl:part element="tns:consultaServiciosActivosExcep" name="consultaServiciosActivosExcep"/>
+	</wsdl:message>
+	<wsdl:message name="consultaServiciosDisponiblesRequestMsg">
+		<wsdl:part element="tns:consultaServiciosDisponibles" name="consultaServiciosDisponiblesParameters"/>
+	</wsdl:message>
+	<wsdl:message name="consultaServiciosDisponiblesResponseMsg">
+		<wsdl:part element="tns:consultaServiciosDisponiblesResponse" name="consultaServiciosDisponiblesResult"/>
+											   
+	</wsdl:message>
+	<wsdl:message name="consultaServiciosDisponiblesFaultMsg">
+		<wsdl:part element="tns:consultaServiciosDisponiblesExcep" name="consultaServiciosDisponiblesExcep"/>
+	</wsdl:message>
+	<wsdl:message name="validarLineaCorporativaRequestMsg">
+		<wsdl:part element="tns:validarLineaCorporativa" name="validarLineaCorporativaParameters"/>
+	</wsdl:message>
+	<wsdl:message name="validarLineaCorporativaResponseMsg">
+		<wsdl:part element="tns:validarLineaCorporativaResponse" name="validarLineaCorporativaResult"/>
+	</wsdl:message>
+	<wsdl:message name="validarLineaCorporativaFaultMsg">
+		<wsdl:part element="tns:validarLineaCorporativaExcep" name="validarLineaCorporativaExcep"/>
+	</wsdl:message>
+	<wsdl:message name="identificaLineaVpnRequestMsg">
+		<wsdl:part element="tns:identificaLineaVpn" name="identificaLineaVpnParameters"/>
+	</wsdl:message>
+	<wsdl:message name="identificaLineaVpnResponseMsg">
+		<wsdl:part element="tns:identificaLineaVpnResponse" name="identificaLineaVpnResult"/>
+	</wsdl:message>
+	<wsdl:message name="identificaLineaVpnFaultMsg">
+		<wsdl:part element="tns:identificaLineaVpnExcep" name="identificaLineaVpnExcep"/>
+	</wsdl:message>
+	<wsdl:portType name="consultaDetalleLinea">
+		<wsdl:operation name="consultaLinea">
+			<wsdl:input message="tns:consultaLineaRequestMsg" name="consultaLineaRequest"/>
+			<wsdl:output message="tns:consultaLineaResponseMsg" name="consultaLineaResponse"/>
+			<wsdl:fault message="tns:consultaLineaFaultMsg" name="consultaLineaExcep"/>
+		</wsdl:operation>
+		<wsdl:operation name="consultaServiciosActivos">
+			<wsdl:input message="tns:consultaServiciosActivosRequestMsg" name="consultaServiciosActivosRequest"/>
+											 
+			<wsdl:output message="tns:consultaServiciosActivosResponseMsg" name="consultaServiciosActivosResponse"/>
+											  
+			<wsdl:fault message="tns:consultaServiciosActivosFaultMsg" name="consultaServiciosActivosExcep"/>
+										   
+		</wsdl:operation>
+		<wsdl:operation name="consultaServiciosDisponibles">
+			<wsdl:input message="tns:consultaServiciosDisponiblesRequestMsg" name="consultaServiciosDisponiblesRequest"/>
+												 
+			<wsdl:output message="tns:consultaServiciosDisponiblesResponseMsg" name="consultaServiciosDisponiblesResponse"/>
+												  
+			<wsdl:fault message="tns:consultaServiciosDisponiblesFaultMsg" name="consultaServiciosDisponiblesExcep"/>
+		</wsdl:operation>
+		<wsdl:operation name="validarLineaCorporativa">
+			<wsdl:input message="tns:validarLineaCorporativaRequestMsg" name="validarLineaCorporativaRequest"/>
+			<wsdl:output message="tns:validarLineaCorporativaResponseMsg" name="validarLineaCorporativaResponse"/>
+			<wsdl:fault message="tns:validarLineaCorporativaFaultMsg" name="validarLineaCorporativaExcep"/>
+		</wsdl:operation>
+		<wsdl:operation name="identificaLineaVpn">
+			<wsdl:input message="tns:identificaLineaVpnRequestMsg" name="identificaLineaVpnRequest"/>
+			<wsdl:output message="tns:identificaLineaVpnResponseMsg" name="identificaLineaVpnResponse"/>
+			<wsdl:fault message="tns:identificaLineaVpnFaultMsg" name="identificaLineaVpnExcep"/>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="consultaDetalleLineaHttpBinding" type="tns:consultaDetalleLinea">
+								
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+													  
+		<wsdl:operation name="consultaLinea">
+				  
+			<soap:operation soapAction="http://mx/telcel/di/sds/gsac/dsc/consultaDetalleLinea/v1/consultaLinea"/>
+																						   
+			<wsdl:input name="consultaLineaRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="consultaLineaResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="consultaLineaExcep">
+				<soap:fault name="consultaLineaExcep" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="consultaServiciosActivos">
+				  
+			<soap:operation soapAction="http://mx/telcel/di/sds/gsac/dsc/consultaDetalleLinea/v1/consultaServiciosActivos"/>
+																									  
+			<wsdl:input name="consultaServiciosActivosRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="consultaServiciosActivosResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="consultaServiciosActivosExcep">
+				<soap:fault name="consultaServiciosActivosExcep" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="consultaServiciosDisponibles">
+				  
+			<soap:operation soapAction="http://mx/telcel/di/sds/gsac/dsc/consultaDetalleLinea/v1/consultaServiciosDisponibles"/>
+																										  
+			<wsdl:input name="consultaServiciosDisponiblesRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="consultaServiciosDisponiblesResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="consultaServiciosDisponiblesExcep">
+				<soap:fault name="consultaServiciosDisponiblesExcep" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="validarLineaCorporativa">
+			<soap:operation soapAction="http://mx/telcel/di/sds/gsac/dsc/consultaDetalleLinea/v1/validarLineaCorporativa"/>
+			<wsdl:input name="validarLineaCorporativaRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="validarLineaCorporativaResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="validarLineaCorporativaExcep">
+				<soap:fault name="validarLineaCorporativaExcep" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="identificaLineaVpn">
+			<soap:operation soapAction="http://mx/telcel/di/sds/gsac/dsc/consultaDetalleLinea/v1/identificaLineaVpn"/>
+			<wsdl:input name="identificaLineaVpnRequest">
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output name="identificaLineaVpnResponse">
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="identificaLineaVpnExcep">
+				<soap:fault name="identificaLineaVpnExcep" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	
+	
+	<wsdl:service name="consultaDetalleLineaHttpService">
+		<wsdl:port binding="tns:consultaDetalleLineaHttpBinding" name="consultaDetalleLineaHttpPort">
+			<soap:address location="http://ibempresas.telcel.it:7880/mx/telcel/di/sds/gsac/dsc/consultaDetalleLinea/v1"/>
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

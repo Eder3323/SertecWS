@@ -1,0 +1,3926 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:impl="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:intf="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:tns1="http://excepciones.sertec.dicrm.gscrm.telcel.com" xmlns:tns2="http://vo.sertec.dicrm.gscrm.telcel.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+<!--WSDL created by Apache Axis version: 1.4
+Built on Apr 22, 2006 (06:55:48 PDT)-->
+ <wsdl:types>
+  <schema elementFormDefault="qualified" targetNamespace="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns="http://www.w3.org/2001/XMLSchema">
+   <import namespace="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+   <import namespace="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+   <element name="creaFolioSertec">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="account" type="xsd:string"/>
+      <element name="accountHolderName" type="xsd:string"/>
+      <element name="email" type="xsd:string"/>
+      <element name="mobileDeviceNumber" type="xsd:string"/>
+      <element name="originalAssetIMEI" type="xsd:string"/>
+      <element name="notificationType" type="xsd:string"/>
+      <element name="notificationDescrption" type="xsd:string"/>
+      <element name="clientProductSKU" type="xsd:string"/>
+      <element name="replacedAssetIMEI" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+      <element name="transactionAmount" type="xsd:double"/>
+      <element name="replacedAssetICCID" type="xsd:string"/>
+      <element name="manufacture" type="xsd:string"/>
+      <element name="model" type="xsd:string"/>
+      <element name="guiaUPS" type="xsd:string"/>
+      <element name="claimid" type="xsd:string"/>
+      <element name="folioAsurion" type="xsd:string"/>
+      <element name="paymentStatus" type="xsd:string"/>
+      <element name="paymentDate" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaFolioSertecResponse">
+    <complexType>
+     <sequence>
+      <element name="creaFolioSertecReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="fault" type="tns1:ECACException"/>
+   <element name="creaFolioSertecDesbloqueo">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="accountHolderName" type="xsd:string"/>
+      <element name="email" type="xsd:string"/>
+      <element name="mobileDeviceNumber" type="xsd:string"/>
+      <element name="imei" type="xsd:string"/>
+      <element name="notificationDescrption" type="xsd:string"/>
+      <element name="clientProductSKU" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+      <element name="manufacture" type="xsd:string"/>
+      <element name="model" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaFolioSertecDesbloqueoResponse">
+    <complexType>
+     <sequence>
+      <element name="creaFolioSertecDesbloqueoReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaFolioSertecIn">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="account" type="xsd:string"/>
+      <element name="accountHolderName" type="xsd:string"/>
+      <element name="email" type="xsd:string"/>
+      <element name="mobileDeviceNumber" type="xsd:string"/>
+      <element name="originalAssetIMEI" type="xsd:string"/>
+      <element name="notificationType" type="xsd:string"/>
+      <element name="notificationDescrption" type="xsd:string"/>
+      <element name="clientProductSKU" type="xsd:string"/>
+      <element name="replacedAssetIMEI" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+      <element name="transactionAmount" type="xsd:double"/>
+      <element name="replacedAssetICCID" type="xsd:string"/>
+      <element name="manufacture" type="xsd:string"/>
+      <element name="model" type="xsd:string"/>
+      <element name="guiaUPS" type="xsd:string"/>
+      <element name="claimid" type="xsd:string"/>
+      <element name="folioAsurion" type="xsd:string"/>
+      <element name="paymentStatus" type="xsd:string"/>
+      <element name="paymentDate" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaFolioSertecInResponse">
+    <complexType>
+     <sequence>
+      <element name="creaFolioSertecInReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaFolioSertecBES">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="userBes" type="xsd:string"/>
+      <element name="account" type="xsd:string"/>
+      <element name="accountHolderName" type="xsd:string"/>
+      <element name="email" type="xsd:string"/>
+      <element name="mobileDeviceNumber" type="xsd:string"/>
+      <element name="originalAssetIMEI" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+      <element name="estatus" type="xsd:string"/>
+      <element name="fuerzaVentas" type="xsd:string"/>
+      <element name="imeiAnterior" type="xsd:string"/>
+      <element name="folioSISACT" type="xsd:string"/>
+      <element name="marcaAnt" type="xsd:string"/>
+      <element name="modeloAnt" type="xsd:string"/>
+      <element name="nombreDAT" type="xsd:string"/>
+      <element name="imeiNuevo" type="xsd:string"/>
+      <element name="marca" type="xsd:string"/>
+      <element name="modelo" type="xsd:string"/>
+      <element name="cliente" type="xsd:string"/>
+      <element name="telefono" type="xsd:string"/>
+      <element name="pagoADMVO" type="xsd:string"/>
+      <element name="folioAsurion" type="xsd:string"/>
+      <element name="costoUnificadoImeiAnterior" type="xsd:string"/>
+      <element name="costoUnificadoImeiNuevo" type="xsd:string"/>
+      <element name="numeroOrden" type="xsd:string"/>
+      <element name="numerodeCuentaCliente" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaFolioSertecBESResponse">
+    <complexType>
+     <sequence>
+      <element name="creaFolioSertecBESReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaPreFolioDesbloqueoSertec">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="accountHolderName" type="xsd:string"/>
+      <element name="imei" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaPreFolioDesbloqueoSertecResponse">
+    <complexType>
+     <sequence>
+      <element name="creaPreFolioDesbloqueoSertecReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="recibeEquipos">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="originalAssetIMEI" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="recibeEquiposResponse">
+    <complexType>
+     <sequence>
+      <element name="recibeEquiposReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="ingresaEquipoSertec">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="accountHolderName" type="xsd:string"/>
+      <element name="email" type="xsd:string"/>
+      <element name="mobileDeviceNumber" type="xsd:string"/>
+      <element name="originalAssetIMEI" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+      <element name="manufacture" type="xsd:string"/>
+      <element name="model" type="xsd:string"/>
+      <element name="carcaza" type="xsd:string"/>
+      <element name="display" type="xsd:string"/>
+      <element name="teclado" type="xsd:string"/>
+      <element name="antena" type="xsd:string"/>
+      <element name="camarat" type="xsd:string"/>
+      <element name="botonesl" type="xsd:string"/>
+      <element name="sensorh" type="xsd:string"/>
+      <element name="falla" type="xsd:string"/>
+      <element name="accesorios" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="ingresaEquipoSertecResponse">
+    <complexType>
+     <sequence>
+      <element name="ingresaEquipoSertecReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="obtenerComentariosFolio">
+    <complexType>
+     <sequence>
+      <element name="telefono" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="obtenerComentariosFolioResponse">
+    <complexType>
+     <sequence>
+      <element name="obtenerComentariosFolioReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="insertaComentarioFolio">
+    <complexType>
+     <sequence>
+      <element name="cveUsuario" type="xsd:string"/>
+      <element name="telefono" type="xsd:string"/>
+      <element name="comentario" type="xsd:string"/>
+      <element name="region" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="insertaComentarioFolioResponse">
+    <complexType>
+     <sequence>
+      <element name="insertaComentarioFolioReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getCatalogoMarcas">
+    <complexType>
+     <sequence>
+      <element name="ipServer" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getCatalogoMarcasResponse">
+    <complexType>
+     <sequence>
+      <element name="getCatalogoMarcasReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioByEsnImei">
+    <complexType>
+     <sequence>
+      <element name="esnImei" type="xsd:string"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="clave" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioByEsnImeiResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaFolioByEsnImeiReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="updateStatusToFolioSmart">
+    <complexType>
+     <sequence>
+      <element name="esnImei" type="xsd:string"/>
+      <element name="idEstatus" type="xsd:string"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="clave" type="xsd:string"/>
+      <element name="cveUser" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="updateStatusToFolioSmartResponse">
+    <complexType>
+     <sequence>
+      <element name="updateStatusToFolioSmartReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="validaGarantia">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="originalAssetIMEI" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="validaGarantiaResponse">
+    <complexType>
+     <sequence>
+      <element name="validaGarantiaReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="solicitaEquipoSertec">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+      <element name="nombreUsuario" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="solicitaEquipoSertecResponse">
+    <complexType>
+     <sequence>
+      <element name="solicitaEquipoSertecReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getDatosTelcelUpPreByImei">
+    <complexType>
+     <sequence>
+      <element name="imei" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getDatosTelcelUpPreByImeiResponse">
+    <complexType>
+     <sequence>
+      <element name="getDatosTelcelUpPreByImeiReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="entregaEquipoSertec">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+      <element name="comentario" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="entregaEquipoSertecResponse">
+    <complexType>
+     <sequence>
+      <element name="entregaEquipoSertecReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="cancelaFolioSertec">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+      <element name="comentario" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="cancelaFolioSertecResponse">
+    <complexType>
+     <sequence>
+      <element name="cancelaFolioSertecReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="avanzaFolioSertec">
+    <complexType>
+     <sequence>
+      <element name="typeFolioSertec" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+      <element name="comentario" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+      <element name="idEstatus" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="avanzaFolioSertecResponse">
+    <complexType>
+     <sequence>
+      <element name="avanzaFolioSertecReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioSertec">
+    <complexType>
+     <sequence>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+      <element name="originalAssetIMEI" type="xsd:string"/>
+      <element name="mobileDeviceNumber" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioSertecResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaFolioSertecReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioBES">
+    <complexType>
+     <sequence>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+      <element name="originalAssetIMEI" type="xsd:string"/>
+      <element name="mobileDeviceNumber" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioBESResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaFolioBESReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaBasicaBES">
+    <complexType>
+     <sequence>
+      <element name="esnImei" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaBasicaBESResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaBasicaBESReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaParaEditar">
+    <complexType>
+     <sequence>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaParaEditarResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaParaEditarReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="editaFolioSertec">
+    <complexType>
+     <sequence>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="cveUsuario" type="xsd:string"/>
+      <element name="nombreUsuario" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+      <element name="cveMarca" type="xsd:string"/>
+      <element name="modelo" type="xsd:string"/>
+      <element name="telefono" type="xsd:string"/>
+      <element name="nombre" type="xsd:string"/>
+      <element name="telContacto1" type="xsd:string"/>
+      <element name="telContacto2" type="xsd:string"/>
+      <element name="email" type="xsd:string"/>
+      <element name="iccid" type="xsd:string"/>
+      <element name="falla" type="xsd:string"/>
+      <element name="accesorios" type="xsd:string"/>
+      <element name="carcaza" type="xsd:string"/>
+      <element name="display" type="xsd:string"/>
+      <element name="teclado" type="xsd:string"/>
+      <element name="camarat" type="xsd:string"/>
+      <element name="botonesl" type="xsd:string"/>
+      <element name="sensorh" type="xsd:string"/>
+      <element name="antena" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="editaFolioSertecResponse">
+    <complexType>
+     <sequence>
+      <element name="editaFolioSertecReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaComentarios">
+    <complexType>
+     <sequence>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaComentariosResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaComentariosReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaOficinasDeVenta">
+    <complexType>
+     <sequence>
+      <element name="clave" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="region" type="xsd:int"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaOficinasDeVentaResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaOficinasDeVentaReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaMarcas">
+    <complexType>
+     <sequence>
+      <element name="clave" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaMarcasResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaMarcasReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioEnvioCorreo">
+    <complexType>
+     <sequence>
+      <element name="folio" type="xsd:string"/>
+      <element name="correos" type="xsd:string"/>
+      <element name="empresa" type="xsd:string"/>
+      <element name="idempresa" type="xsd:string"/>
+      <element name="clave" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="fechaInicial" type="xsd:string"/>
+      <element name="fechaFinal" type="xsd:string"/>
+      <element name="ordenamiento" type="xsd:int"/>
+      <element name="paginado" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioEnvioCorreoResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaFolioEnvioCorreoReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioHist">
+    <complexType>
+     <sequence>
+      <element name="folio" type="xsd:string"/>
+      <element name="empresa" type="xsd:string"/>
+      <element name="idempresa" type="xsd:string"/>
+      <element name="clave" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioHistResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaFolioHistReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioPDF">
+    <complexType>
+     <sequence>
+      <element name="folio" type="xsd:string"/>
+      <element name="empresa" type="xsd:string"/>
+      <element name="idempresa" type="xsd:string"/>
+      <element name="correos" type="xsd:string"/>
+      <element name="clave" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFolioPDFResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaFolioPDFReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFechasEnvioCorreo">
+    <complexType>
+     <sequence>
+      <element name="fechaInicial" type="xsd:string"/>
+      <element name="fechaFinal" type="xsd:string"/>
+      <element name="correos" type="xsd:string"/>
+      <element name="empresa" type="xsd:string"/>
+      <element name="idempresa" type="xsd:string"/>
+      <element name="clave" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="estatus" type="xsd:string"/>
+      <element name="ordenamiento" type="xsd:int"/>
+      <element name="criterioOrdenamiento" type="xsd:int"/>
+      <element name="paginado" type="xsd:string"/>
+      <element name="numPgina" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaFechasEnvioCorreoResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaFechasEnvioCorreoReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultarEsnImeiEnvioCorreo">
+    <complexType>
+     <sequence>
+      <element name="esnImei" type="xsd:string"/>
+      <element name="correos" type="xsd:string"/>
+      <element name="empresa" type="xsd:string"/>
+      <element name="idempresa" type="xsd:string"/>
+      <element name="clave" type="xsd:int"/>
+      <element name="ipServer" type="xsd:string"/>
+      <element name="fechaInicial" type="xsd:string"/>
+      <element name="fechaFinal" type="xsd:string"/>
+      <element name="ordenamiento" type="xsd:int"/>
+      <element name="criterioOrdenamiento" type="xsd:int"/>
+      <element name="paginado" type="xsd:string"/>
+      <element name="numPgina" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultarEsnImeiEnvioCorreoResponse">
+    <complexType>
+     <sequence>
+      <element name="consultarEsnImeiEnvioCorreoReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaMarcasXML">
+    <complexType>
+     <sequence>
+      <element name="claveUsuario" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaMarcasXMLResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaMarcasXMLReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="returnVersion">
+    <complexType>
+     <sequence>
+      <element name="cveUsuario" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="returnVersionResponse">
+    <complexType>
+     <sequence>
+      <element name="returnVersionReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="recargaVariables">
+    <complexType>
+     <sequence>
+      <element name="cveUsuario" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="recargaVariablesResponse">
+    <complexType>
+     <sequence>
+      <element name="recargaVariablesReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaGeneral">
+    <complexType>
+     <sequence>
+      <element name="telefono" type="xsd:string"/>
+      <element name="token" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaGeneralResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaGeneralReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaIMEI">
+    <complexType>
+     <sequence>
+      <element name="imei" type="xsd:string"/>
+      <element name="token" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="consultaIMEIResponse">
+    <complexType>
+     <sequence>
+      <element name="consultaIMEIReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="cambioIMEI">
+    <complexType>
+     <sequence>
+      <element name="telefono" type="xsd:string"/>
+      <element name="imei" type="xsd:string"/>
+      <element name="token" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="cambioIMEIResponse">
+    <complexType>
+     <sequence>
+      <element name="cambioIMEIReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="cancelacionProducto">
+    <complexType>
+     <sequence>
+      <element name="telefono" type="xsd:string"/>
+      <element name="producto" type="xsd:string"/>
+      <element name="token" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="cancelacionProductoResponse">
+    <complexType>
+     <sequence>
+      <element name="cancelacionProductoReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="devolucionEquipo">
+    <complexType>
+     <sequence>
+      <element name="telefono" type="xsd:string"/>
+      <element name="monto" type="xsd:string"/>
+      <element name="token" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="devolucionEquipoResponse">
+    <complexType>
+     <sequence>
+      <element name="devolucionEquipoReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="insertaCMT">
+    <complexType>
+     <sequence>
+      <element name="claveLegado" type="xsd:string"/>
+      <element name="usuarioUniversal" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="insertaCMTResponse">
+    <complexType>
+     <sequence>
+      <element name="insertaCMTReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuConsultas">
+    <complexType>
+     <sequence>
+      <element name="folio" type="xsd:string"/>
+      <element name="linea" type="xsd:string"/>
+      <element name="imeiActual" type="xsd:string"/>
+      <element name="nombreCliente" type="xsd:string"/>
+      <element name="appCliente" type="xsd:string"/>
+      <element name="apmCliente" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuConsultasResponse">
+    <complexType>
+     <sequence>
+      <element name="tuConsultasReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuConsultaEquipoSAP">
+    <complexType>
+     <sequence>
+      <element name="imei" type="xsd:string"/>
+      <element name="ip" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuConsultaEquipoSAPResponse">
+    <complexType>
+     <sequence>
+      <element name="tuConsultaEquipoSAPReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuConsultaLinea">
+    <complexType>
+     <sequence>
+      <element name="tipoConsulta" type="xsd:string"/>
+      <element name="linea" type="xsd:string"/>
+      <element name="ip" type="xsd:string"/>
+      <element name="region" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuConsultaLineaResponse">
+    <complexType>
+     <sequence>
+      <element name="tuConsultaLineaReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuInsertaLinea">
+    <complexType>
+     <sequence>
+      <element name="identificador" type="xsd:string"/>
+      <element name="linea" type="xsd:string"/>
+      <element name="imei" type="xsd:string"/>
+      <element name="mat7000" type="xsd:string"/>
+      <element name="iccd" type="xsd:string"/>
+      <element name="marca" type="xsd:string"/>
+      <element name="modelo" type="xsd:string"/>
+      <element name="color" type="xsd:string"/>
+      <element name="fechaAct" type="xsd:string"/>
+      <element name="concepto" type="xsd:string"/>
+      <element name="prima" type="xsd:string"/>
+      <element name="precio" type="xsd:string"/>
+      <element name="tipoOp" type="xsd:string"/>
+      <element name="cac" type="xsd:string"/>
+      <element name="region" type="xsd:string"/>
+      <element name="asesor" type="xsd:string"/>
+      <element name="rfc" type="xsd:string"/>
+      <element name="email" type="xsd:string"/>
+      <element name="nombre" type="xsd:string"/>
+      <element name="apat" type="xsd:string"/>
+      <element name="amat" type="xsd:string"/>
+      <element name="calle" type="xsd:string"/>
+      <element name="numExt" type="xsd:string"/>
+      <element name="numInt" type="xsd:string"/>
+      <element name="cp" type="xsd:string"/>
+      <element name="colonia" type="xsd:string"/>
+      <element name="ciudad" type="xsd:string"/>
+      <element name="estado" type="xsd:string"/>
+      <element name="contacto1" type="xsd:string"/>
+      <element name="contacto2" type="xsd:string"/>
+      <element name="folioSertec" type="xsd:string"/>
+      <element name="ip" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuInsertaLineaResponse">
+    <complexType>
+     <sequence>
+      <element name="tuInsertaLineaReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuBajaLinea">
+    <complexType>
+     <sequence>
+      <element name="idcliente" type="xsd:string"/>
+      <element name="motivoBaja" type="xsd:string"/>
+      <element name="primaDevuelta" type="xsd:string"/>
+      <element name="ip" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuBajaLineaResponse">
+    <complexType>
+     <sequence>
+      <element name="tuBajaLineaReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuCambioEquipo">
+    <complexType>
+     <sequence>
+      <element name="idcliente" type="xsd:string"/>
+      <element name="telefono" type="xsd:string"/>
+      <element name="imeiAnt" type="xsd:string"/>
+      <element name="marcaAnt" type="xsd:string"/>
+      <element name="modeloAnt" type="xsd:string"/>
+      <element name="imeiNuevo" type="xsd:string"/>
+      <element name="marcaNuevo" type="xsd:string"/>
+      <element name="modeloNuevo" type="xsd:string"/>
+      <element name="colorNuevo" type="xsd:string"/>
+      <element name="fechaAct" type="xsd:string"/>
+      <element name="mat7000" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+      <element name="fechaIngreso" type="xsd:string"/>
+      <element name="fechaSalida" type="xsd:string"/>
+      <element name="tipo" type="xsd:string"/>
+      <element name="motivo" type="xsd:string"/>
+      <element name="ip" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuCambioEquipoResponse">
+    <complexType>
+     <sequence>
+      <element name="tuCambioEquipoReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="marcaModeloSAP">
+    <complexType>
+     <sequence>
+      <element name="originalAssetIMEI" type="xsd:string"/>
+      <element name="store" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="marcaModeloSAPResponse">
+    <complexType>
+     <sequence>
+      <element name="marcaModeloSAPReturn" type="tns2:TelcelUpPrepagoVO"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuCambioLinea">
+    <complexType>
+     <sequence>
+      <element name="idcliente" type="xsd:string"/>
+      <element name="telefonoNuevo" type="xsd:string"/>
+      <element name="ip" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuCambioLineaResponse">
+    <complexType>
+     <sequence>
+      <element name="tuCambioLineaReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuConsultaPaperless">
+    <complexType>
+     <sequence>
+      <element name="telephone" type="xsd:string"/>
+      <element name="userKey" type="xsd:string"/>
+      <element name="folio" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="tuConsultaPaperlessResponse">
+    <complexType>
+     <sequence>
+      <element name="tuConsultaPaperlessReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaObjDat">
+    <complexType>
+     <sequence>
+      <element name="estatus" type="xsd:string"/>
+      <element name="fuerzaVentas" type="xsd:string"/>
+      <element name="imeiAnterior" type="xsd:string"/>
+      <element name="folioSISACT" type="xsd:string"/>
+      <element name="marcaAnt" type="xsd:string"/>
+      <element name="modeloAnt" type="xsd:string"/>
+      <element name="nombreDAT" type="xsd:string"/>
+      <element name="imeiNuevo" type="xsd:string"/>
+      <element name="marca" type="xsd:string"/>
+      <element name="modelo" type="xsd:string"/>
+      <element name="cliente" type="xsd:string"/>
+      <element name="telefono" type="xsd:string"/>
+      <element name="pagoADMVO" type="xsd:string"/>
+      <element name="folioAsurion" type="xsd:string"/>
+      <element name="costoUnificadoImeiAnterior" type="xsd:string"/>
+      <element name="costoUnificadoImeiNuevo" type="xsd:string"/>
+      <element name="numeroOrden" type="xsd:string"/>
+      <element name="numerodeCuentaCliente" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="creaObjDatResponse">
+    <complexType>
+     <sequence>
+      <element name="creaObjDatReturn" type="tns2:DatVO"/>
+     </sequence>
+    </complexType>
+   </element>
+  </schema>
+  <schema elementFormDefault="qualified" targetNamespace="http://excepciones.sertec.dicrm.gscrm.telcel.com" xmlns="http://www.w3.org/2001/XMLSchema">
+   <import namespace="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+   <complexType name="ECACException">
+    <sequence>
+     <element name="codigoError" type="xsd:int"/>
+     <element name="mensajeUsuario" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+  </schema>
+  <schema elementFormDefault="qualified" targetNamespace="http://vo.sertec.dicrm.gscrm.telcel.com" xmlns="http://www.w3.org/2001/XMLSchema">
+   <import namespace="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+   <complexType abstract="true" name="CommandVO">
+    <sequence>
+     <element name="diferenciaHoraria" nillable="true" type="xsd:int"/>
+    </sequence>
+   </complexType>
+   <complexType name="TelcelUpClienteVO">
+    <sequence>
+     <element name="RFC" nillable="true" type="xsd:string"/>
+     <element name="amat" nillable="true" type="xsd:string"/>
+     <element name="apat" nillable="true" type="xsd:string"/>
+     <element name="calle" nillable="true" type="xsd:string"/>
+     <element name="ciudad" nillable="true" type="xsd:string"/>
+     <element name="colonia" nillable="true" type="xsd:string"/>
+     <element name="cp" nillable="true" type="xsd:string"/>
+     <element name="cuenta" nillable="true" type="xsd:string"/>
+     <element name="edo" nillable="true" type="xsd:string"/>
+     <element name="email" nillable="true" type="xsd:string"/>
+     <element name="idCliente" nillable="true" type="xsd:int"/>
+     <element name="nombre" nillable="true" type="xsd:string"/>
+     <element name="numExt" nillable="true" type="xsd:string"/>
+     <element name="numInt" nillable="true" type="xsd:string"/>
+     <element name="telcon1" nillable="true" type="xsd:string"/>
+     <element name="telcon2" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+   <complexType name="TelcelUpSiniestrosVO">
+    <sequence>
+     <element name="fechaSiniestro" nillable="true" type="xsd:string"/>
+     <element name="folioSertec" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+   <complexType name="TelcelUpPrepagoVO">
+    <complexContent>
+     <extension base="tns2:CommandVO">
+      <sequence>
+       <element name="activo" nillable="true" type="xsd:int"/>
+       <element name="cac" nillable="true" type="xsd:string"/>
+       <element name="cliente" nillable="true" type="tns2:TelcelUpClienteVO"/>
+       <element name="color" nillable="true" type="xsd:string"/>
+       <element name="conceptoPago" nillable="true" type="xsd:string"/>
+       <element name="esnImei" nillable="true" type="xsd:string"/>
+       <element name="fechaActivacion" nillable="true" type="xsd:dateTime"/>
+       <element name="fechaActivacionString" nillable="true" type="xsd:string"/>
+       <element name="fechaAltaSeguro" nillable="true" type="xsd:dateTime"/>
+       <element name="fechaAltaSeguroString" nillable="true" type="xsd:string"/>
+       <element name="fechaBajaSeguro" nillable="true" type="xsd:dateTime"/>
+       <element name="fechaBajaSeguroString" nillable="true" type="xsd:string"/>
+       <element name="fechaFacturacion" nillable="true" type="xsd:dateTime"/>
+       <element name="fechaFacturacionString" nillable="true" type="xsd:string"/>
+       <element name="folioSertec" nillable="true" type="xsd:string"/>
+       <element name="iccid" nillable="true" type="xsd:string"/>
+       <element name="idCliente" nillable="true" type="xsd:int"/>
+       <element name="importePrima" nillable="true" type="xsd:string"/>
+       <element name="lineaCliente" nillable="true" type="xsd:string"/>
+       <element name="marca" nillable="true" type="xsd:string"/>
+       <element name="material7000" nillable="true" type="xsd:string"/>
+       <element name="modelo" nillable="true" type="xsd:string"/>
+       <element name="motivoBaja" nillable="true" type="xsd:string"/>
+       <element name="numSiniestros" nillable="true" type="xsd:int"/>
+       <element name="precioEquipo" nillable="true" type="xsd:string"/>
+       <element name="primaDevuelta" nillable="true" type="xsd:string"/>
+       <element name="region" nillable="true" type="xsd:string"/>
+       <element name="siniestro1" nillable="true" type="tns2:TelcelUpSiniestrosVO"/>
+       <element name="siniestro2" nillable="true" type="tns2:TelcelUpSiniestrosVO"/>
+       <element name="tipoOperacion" nillable="true" type="xsd:string"/>
+       <element name="usuarioAlta" nillable="true" type="xsd:string"/>
+      </sequence>
+     </extension>
+    </complexContent>
+   </complexType>
+   <complexType name="DatVO">
+    <complexContent>
+     <extension base="tns2:CommandVO">
+      <sequence>
+       <element name="cliente" nillable="true" type="xsd:string"/>
+       <element name="costoUnificadoImeiAnterior" nillable="true" type="xsd:string"/>
+       <element name="costoUnificadoImeiNuevo" nillable="true" type="xsd:string"/>
+       <element name="estatus" nillable="true" type="xsd:string"/>
+       <element name="folioAsurion" nillable="true" type="xsd:string"/>
+       <element name="folioSISACT" nillable="true" type="xsd:string"/>
+       <element name="fuerzaVentas" nillable="true" type="xsd:string"/>
+       <element name="imeiAnterior" nillable="true" type="xsd:string"/>
+       <element name="imeiNuevo" nillable="true" type="xsd:string"/>
+       <element name="marca" nillable="true" type="xsd:string"/>
+       <element name="marcaAnt" nillable="true" type="xsd:string"/>
+       <element name="modelo" nillable="true" type="xsd:string"/>
+       <element name="modeloAnt" nillable="true" type="xsd:string"/>
+       <element name="nombreDAT" nillable="true" type="xsd:string"/>
+       <element name="numGuia" nillable="true" type="xsd:string"/>
+       <element name="numeroOrden" nillable="true" type="xsd:string"/>
+       <element name="numerodeCuentaCliente" nillable="true" type="xsd:string"/>
+       <element name="pagoADMVO" nillable="true" type="xsd:string"/>
+       <element name="telefono" nillable="true" type="xsd:string"/>
+      </sequence>
+     </extension>
+    </complexContent>
+   </complexType>
+  </schema>
+ </wsdl:types>
+
+   <wsdl:message name="consultaFolioByEsnImeiRequest">
+
+      <wsdl:part element="impl:consultaFolioByEsnImei" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="solicitaEquipoSertecRequest">
+
+      <wsdl:part element="impl:solicitaEquipoSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="entregaEquipoSertecRequest">
+
+      <wsdl:part element="impl:entregaEquipoSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="recibeEquiposRequest">
+
+      <wsdl:part element="impl:recibeEquipos" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="returnVersionResponse">
+
+      <wsdl:part element="impl:returnVersionResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaBasicaBESResponse">
+
+      <wsdl:part element="impl:consultaBasicaBESResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaIMEIResponse">
+
+      <wsdl:part element="impl:consultaIMEIResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuCambioLineaRequest">
+
+      <wsdl:part element="impl:tuCambioLinea" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="avanzaFolioSertecResponse">
+
+      <wsdl:part element="impl:avanzaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaIMEIRequest">
+
+      <wsdl:part element="impl:consultaIMEI" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaPreFolioDesbloqueoSertecRequest">
+
+      <wsdl:part element="impl:creaPreFolioDesbloqueoSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaParaEditarRequest">
+
+      <wsdl:part element="impl:consultaParaEditar" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getDatosTelcelUpPreByImeiResponse">
+
+      <wsdl:part element="impl:getDatosTelcelUpPreByImeiResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="editaFolioSertecResponse">
+
+      <wsdl:part element="impl:editaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="insertaCMTResponse">
+
+      <wsdl:part element="impl:insertaCMTResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="editaFolioSertecRequest">
+
+      <wsdl:part element="impl:editaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuInsertaLineaRequest">
+
+      <wsdl:part element="impl:tuInsertaLinea" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="insertaComentarioFolioResponse">
+
+      <wsdl:part element="impl:insertaComentarioFolioResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="entregaEquipoSertecResponse">
+
+      <wsdl:part element="impl:entregaEquipoSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuBajaLineaResponse">
+
+      <wsdl:part element="impl:tuBajaLineaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultarEsnImeiEnvioCorreoResponse">
+
+      <wsdl:part element="impl:consultarEsnImeiEnvioCorreoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecInRequest">
+
+      <wsdl:part element="impl:creaFolioSertecIn" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cancelaFolioSertecResponse">
+
+      <wsdl:part element="impl:cancelaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFechasEnvioCorreoResponse">
+
+      <wsdl:part element="impl:consultaFechasEnvioCorreoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cambioIMEIRequest">
+
+      <wsdl:part element="impl:cambioIMEI" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="marcaModeloSAPRequest">
+
+      <wsdl:part element="impl:marcaModeloSAP" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaBasicaBESRequest">
+
+      <wsdl:part element="impl:consultaBasicaBES" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaPaperlessResponse">
+
+      <wsdl:part element="impl:tuConsultaPaperlessResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaGeneralResponse">
+
+      <wsdl:part element="impl:consultaGeneralResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFechasEnvioCorreoRequest">
+
+      <wsdl:part element="impl:consultaFechasEnvioCorreo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaObjDatRequest">
+
+      <wsdl:part element="impl:creaObjDat" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecResponse">
+
+      <wsdl:part element="impl:creaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="returnVersionRequest">
+
+      <wsdl:part element="impl:returnVersion" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="ingresaEquipoSertecResponse">
+
+      <wsdl:part element="impl:ingresaEquipoSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaComentariosResponse">
+
+      <wsdl:part element="impl:consultaComentariosResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaLineaRequest">
+
+      <wsdl:part element="impl:tuConsultaLinea" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioEnvioCorreoRequest">
+
+      <wsdl:part element="impl:consultaFolioEnvioCorreo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cambioIMEIResponse">
+
+      <wsdl:part element="impl:cambioIMEIResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="marcaModeloSAPResponse">
+
+      <wsdl:part element="impl:marcaModeloSAPResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultasResponse">
+
+      <wsdl:part element="impl:tuConsultasResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="recibeEquiposResponse">
+
+      <wsdl:part element="impl:recibeEquiposResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioHistRequest">
+
+      <wsdl:part element="impl:consultaFolioHist" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuCambioLineaResponse">
+
+      <wsdl:part element="impl:tuCambioLineaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="validaGarantiaResponse">
+
+      <wsdl:part element="impl:validaGarantiaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaMarcasRequest">
+
+      <wsdl:part element="impl:consultaMarcas" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="devolucionEquipoRequest">
+
+      <wsdl:part element="impl:devolucionEquipo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuCambioEquipoRequest">
+
+      <wsdl:part element="impl:tuCambioEquipo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaParaEditarResponse">
+
+      <wsdl:part element="impl:consultaParaEditarResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaLineaResponse">
+
+      <wsdl:part element="impl:tuConsultaLineaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuInsertaLineaResponse">
+
+      <wsdl:part element="impl:tuInsertaLineaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="devolucionEquipoResponse">
+
+      <wsdl:part element="impl:devolucionEquipoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="recargaVariablesResponse">
+
+      <wsdl:part element="impl:recargaVariablesResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecBESResponse">
+
+      <wsdl:part element="impl:creaFolioSertecBESResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioEnvioCorreoResponse">
+
+      <wsdl:part element="impl:consultaFolioEnvioCorreoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaOficinasDeVentaRequest">
+
+      <wsdl:part element="impl:consultaOficinasDeVenta" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecRequest">
+
+      <wsdl:part element="impl:creaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="ingresaEquipoSertecRequest">
+
+      <wsdl:part element="impl:ingresaEquipoSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioByEsnImeiResponse">
+
+      <wsdl:part element="impl:consultaFolioByEsnImeiResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="recargaVariablesRequest">
+
+      <wsdl:part element="impl:recargaVariables" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="validaGarantiaRequest">
+
+      <wsdl:part element="impl:validaGarantia" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaEquipoSAPRequest">
+
+      <wsdl:part element="impl:tuConsultaEquipoSAP" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="insertaComentarioFolioRequest">
+
+      <wsdl:part element="impl:insertaComentarioFolio" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultarEsnImeiEnvioCorreoRequest">
+
+      <wsdl:part element="impl:consultarEsnImeiEnvioCorreo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioSertecRequest">
+
+      <wsdl:part element="impl:consultaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="updateStatusToFolioSmartResponse">
+
+      <wsdl:part element="impl:updateStatusToFolioSmartResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cancelacionProductoRequest">
+
+      <wsdl:part element="impl:cancelacionProducto" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaMarcasXMLResponse">
+
+      <wsdl:part element="impl:consultaMarcasXMLResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaMarcasResponse">
+
+      <wsdl:part element="impl:consultaMarcasResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaObjDatResponse">
+
+      <wsdl:part element="impl:creaObjDatResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaMarcasXMLRequest">
+
+      <wsdl:part element="impl:consultaMarcasXML" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioBESResponse">
+
+      <wsdl:part element="impl:consultaFolioBESResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="avanzaFolioSertecRequest">
+
+      <wsdl:part element="impl:avanzaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioSertecResponse">
+
+      <wsdl:part element="impl:consultaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="obtenerComentariosFolioRequest">
+
+      <wsdl:part element="impl:obtenerComentariosFolio" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="insertaCMTRequest">
+
+      <wsdl:part element="impl:insertaCMT" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="ECACException">
+
+      <wsdl:part element="impl:fault" name="fault">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecInResponse">
+
+      <wsdl:part element="impl:creaFolioSertecInResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuCambioEquipoResponse">
+
+      <wsdl:part element="impl:tuCambioEquipoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="solicitaEquipoSertecResponse">
+
+      <wsdl:part element="impl:solicitaEquipoSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecBESRequest">
+
+      <wsdl:part element="impl:creaFolioSertecBES" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioPDFResponse">
+
+      <wsdl:part element="impl:consultaFolioPDFResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaComentariosRequest">
+
+      <wsdl:part element="impl:consultaComentarios" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="obtenerComentariosFolioResponse">
+
+      <wsdl:part element="impl:obtenerComentariosFolioResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioHistResponse">
+
+      <wsdl:part element="impl:consultaFolioHistResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuBajaLineaRequest">
+
+      <wsdl:part element="impl:tuBajaLinea" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getCatalogoMarcasRequest">
+
+      <wsdl:part element="impl:getCatalogoMarcas" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaGeneralRequest">
+
+      <wsdl:part element="impl:consultaGeneral" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultasRequest">
+
+      <wsdl:part element="impl:tuConsultas" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecDesbloqueoResponse">
+
+      <wsdl:part element="impl:creaFolioSertecDesbloqueoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaOficinasDeVentaResponse">
+
+      <wsdl:part element="impl:consultaOficinasDeVentaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getDatosTelcelUpPreByImeiRequest">
+
+      <wsdl:part element="impl:getDatosTelcelUpPreByImei" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getCatalogoMarcasResponse">
+
+      <wsdl:part element="impl:getCatalogoMarcasResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaPreFolioDesbloqueoSertecResponse">
+
+      <wsdl:part element="impl:creaPreFolioDesbloqueoSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioPDFRequest">
+
+      <wsdl:part element="impl:consultaFolioPDF" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaEquipoSAPResponse">
+
+      <wsdl:part element="impl:tuConsultaEquipoSAPResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecDesbloqueoRequest">
+
+      <wsdl:part element="impl:creaFolioSertecDesbloqueo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="updateStatusToFolioSmartRequest">
+
+      <wsdl:part element="impl:updateStatusToFolioSmart" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaPaperlessRequest">
+
+      <wsdl:part element="impl:tuConsultaPaperless" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioBESRequest">
+
+      <wsdl:part element="impl:consultaFolioBES" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cancelacionProductoResponse">
+
+      <wsdl:part element="impl:cancelacionProductoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cancelaFolioSertecRequest">
+
+      <wsdl:part element="impl:cancelaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:portType name="GeneraFolio">
+
+      <wsdl:operation name="creaFolioSertec">
+
+         <wsdl:input message="impl:creaFolioSertecRequest" name="creaFolioSertecRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:creaFolioSertecResponse" name="creaFolioSertecResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaFolioSertecDesbloqueo">
+
+         <wsdl:input message="impl:creaFolioSertecDesbloqueoRequest" name="creaFolioSertecDesbloqueoRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:creaFolioSertecDesbloqueoResponse" name="creaFolioSertecDesbloqueoResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaFolioSertecIn">
+
+         <wsdl:input message="impl:creaFolioSertecInRequest" name="creaFolioSertecInRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:creaFolioSertecInResponse" name="creaFolioSertecInResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaFolioSertecBES">
+
+         <wsdl:input message="impl:creaFolioSertecBESRequest" name="creaFolioSertecBESRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:creaFolioSertecBESResponse" name="creaFolioSertecBESResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaPreFolioDesbloqueoSertec">
+
+         <wsdl:input message="impl:creaPreFolioDesbloqueoSertecRequest" name="creaPreFolioDesbloqueoSertecRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:creaPreFolioDesbloqueoSertecResponse" name="creaPreFolioDesbloqueoSertecResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="recibeEquipos">
+
+         <wsdl:input message="impl:recibeEquiposRequest" name="recibeEquiposRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:recibeEquiposResponse" name="recibeEquiposResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="ingresaEquipoSertec">
+
+         <wsdl:input message="impl:ingresaEquipoSertecRequest" name="ingresaEquipoSertecRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:ingresaEquipoSertecResponse" name="ingresaEquipoSertecResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="obtenerComentariosFolio">
+
+         <wsdl:input message="impl:obtenerComentariosFolioRequest" name="obtenerComentariosFolioRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:obtenerComentariosFolioResponse" name="obtenerComentariosFolioResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="insertaComentarioFolio">
+
+         <wsdl:input message="impl:insertaComentarioFolioRequest" name="insertaComentarioFolioRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:insertaComentarioFolioResponse" name="insertaComentarioFolioResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="getCatalogoMarcas">
+
+         <wsdl:input message="impl:getCatalogoMarcasRequest" name="getCatalogoMarcasRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:getCatalogoMarcasResponse" name="getCatalogoMarcasResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioByEsnImei">
+
+         <wsdl:input message="impl:consultaFolioByEsnImeiRequest" name="consultaFolioByEsnImeiRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaFolioByEsnImeiResponse" name="consultaFolioByEsnImeiResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="updateStatusToFolioSmart">
+
+         <wsdl:input message="impl:updateStatusToFolioSmartRequest" name="updateStatusToFolioSmartRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:updateStatusToFolioSmartResponse" name="updateStatusToFolioSmartResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="validaGarantia">
+
+         <wsdl:input message="impl:validaGarantiaRequest" name="validaGarantiaRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:validaGarantiaResponse" name="validaGarantiaResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="solicitaEquipoSertec">
+
+         <wsdl:input message="impl:solicitaEquipoSertecRequest" name="solicitaEquipoSertecRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:solicitaEquipoSertecResponse" name="solicitaEquipoSertecResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="getDatosTelcelUpPreByImei">
+
+         <wsdl:input message="impl:getDatosTelcelUpPreByImeiRequest" name="getDatosTelcelUpPreByImeiRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:getDatosTelcelUpPreByImeiResponse" name="getDatosTelcelUpPreByImeiResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="entregaEquipoSertec">
+
+         <wsdl:input message="impl:entregaEquipoSertecRequest" name="entregaEquipoSertecRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:entregaEquipoSertecResponse" name="entregaEquipoSertecResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="cancelaFolioSertec">
+
+         <wsdl:input message="impl:cancelaFolioSertecRequest" name="cancelaFolioSertecRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:cancelaFolioSertecResponse" name="cancelaFolioSertecResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="avanzaFolioSertec">
+
+         <wsdl:input message="impl:avanzaFolioSertecRequest" name="avanzaFolioSertecRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:avanzaFolioSertecResponse" name="avanzaFolioSertecResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioSertec">
+
+         <wsdl:input message="impl:consultaFolioSertecRequest" name="consultaFolioSertecRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaFolioSertecResponse" name="consultaFolioSertecResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioBES">
+
+         <wsdl:input message="impl:consultaFolioBESRequest" name="consultaFolioBESRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaFolioBESResponse" name="consultaFolioBESResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaBasicaBES">
+
+         <wsdl:input message="impl:consultaBasicaBESRequest" name="consultaBasicaBESRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaBasicaBESResponse" name="consultaBasicaBESResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaParaEditar">
+
+         <wsdl:input message="impl:consultaParaEditarRequest" name="consultaParaEditarRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaParaEditarResponse" name="consultaParaEditarResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="editaFolioSertec">
+
+         <wsdl:input message="impl:editaFolioSertecRequest" name="editaFolioSertecRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:editaFolioSertecResponse" name="editaFolioSertecResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaComentarios">
+
+         <wsdl:input message="impl:consultaComentariosRequest" name="consultaComentariosRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaComentariosResponse" name="consultaComentariosResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaOficinasDeVenta">
+
+         <wsdl:input message="impl:consultaOficinasDeVentaRequest" name="consultaOficinasDeVentaRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaOficinasDeVentaResponse" name="consultaOficinasDeVentaResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaMarcas">
+
+         <wsdl:input message="impl:consultaMarcasRequest" name="consultaMarcasRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaMarcasResponse" name="consultaMarcasResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioEnvioCorreo">
+
+         <wsdl:input message="impl:consultaFolioEnvioCorreoRequest" name="consultaFolioEnvioCorreoRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaFolioEnvioCorreoResponse" name="consultaFolioEnvioCorreoResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioHist">
+
+         <wsdl:input message="impl:consultaFolioHistRequest" name="consultaFolioHistRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaFolioHistResponse" name="consultaFolioHistResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioPDF">
+
+         <wsdl:input message="impl:consultaFolioPDFRequest" name="consultaFolioPDFRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaFolioPDFResponse" name="consultaFolioPDFResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFechasEnvioCorreo">
+
+         <wsdl:input message="impl:consultaFechasEnvioCorreoRequest" name="consultaFechasEnvioCorreoRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaFechasEnvioCorreoResponse" name="consultaFechasEnvioCorreoResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultarEsnImeiEnvioCorreo">
+
+         <wsdl:input message="impl:consultarEsnImeiEnvioCorreoRequest" name="consultarEsnImeiEnvioCorreoRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultarEsnImeiEnvioCorreoResponse" name="consultarEsnImeiEnvioCorreoResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaMarcasXML">
+
+         <wsdl:input message="impl:consultaMarcasXMLRequest" name="consultaMarcasXMLRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaMarcasXMLResponse" name="consultaMarcasXMLResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="returnVersion">
+
+         <wsdl:input message="impl:returnVersionRequest" name="returnVersionRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:returnVersionResponse" name="returnVersionResponse">
+
+       </wsdl:output>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="recargaVariables">
+
+         <wsdl:input message="impl:recargaVariablesRequest" name="recargaVariablesRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:recargaVariablesResponse" name="recargaVariablesResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaGeneral">
+
+         <wsdl:input message="impl:consultaGeneralRequest" name="consultaGeneralRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaGeneralResponse" name="consultaGeneralResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaIMEI">
+
+         <wsdl:input message="impl:consultaIMEIRequest" name="consultaIMEIRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:consultaIMEIResponse" name="consultaIMEIResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="cambioIMEI">
+
+         <wsdl:input message="impl:cambioIMEIRequest" name="cambioIMEIRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:cambioIMEIResponse" name="cambioIMEIResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="cancelacionProducto">
+
+         <wsdl:input message="impl:cancelacionProductoRequest" name="cancelacionProductoRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:cancelacionProductoResponse" name="cancelacionProductoResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="devolucionEquipo">
+
+         <wsdl:input message="impl:devolucionEquipoRequest" name="devolucionEquipoRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:devolucionEquipoResponse" name="devolucionEquipoResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="insertaCMT">
+
+         <wsdl:input message="impl:insertaCMTRequest" name="insertaCMTRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:insertaCMTResponse" name="insertaCMTResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuConsultas">
+
+         <wsdl:input message="impl:tuConsultasRequest" name="tuConsultasRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:tuConsultasResponse" name="tuConsultasResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuConsultaEquipoSAP">
+
+         <wsdl:input message="impl:tuConsultaEquipoSAPRequest" name="tuConsultaEquipoSAPRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:tuConsultaEquipoSAPResponse" name="tuConsultaEquipoSAPResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuConsultaLinea">
+
+         <wsdl:input message="impl:tuConsultaLineaRequest" name="tuConsultaLineaRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:tuConsultaLineaResponse" name="tuConsultaLineaResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuInsertaLinea">
+
+         <wsdl:input message="impl:tuInsertaLineaRequest" name="tuInsertaLineaRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:tuInsertaLineaResponse" name="tuInsertaLineaResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuBajaLinea">
+
+         <wsdl:input message="impl:tuBajaLineaRequest" name="tuBajaLineaRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:tuBajaLineaResponse" name="tuBajaLineaResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuCambioEquipo">
+
+         <wsdl:input message="impl:tuCambioEquipoRequest" name="tuCambioEquipoRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:tuCambioEquipoResponse" name="tuCambioEquipoResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="marcaModeloSAP">
+
+         <wsdl:input message="impl:marcaModeloSAPRequest" name="marcaModeloSAPRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:marcaModeloSAPResponse" name="marcaModeloSAPResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuCambioLinea">
+
+         <wsdl:input message="impl:tuCambioLineaRequest" name="tuCambioLineaRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:tuCambioLineaResponse" name="tuCambioLineaResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuConsultaPaperless">
+
+         <wsdl:input message="impl:tuConsultaPaperlessRequest" name="tuConsultaPaperlessRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:tuConsultaPaperlessResponse" name="tuConsultaPaperlessResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:ECACException" name="ECACException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaObjDat">
+
+         <wsdl:input message="impl:creaObjDatRequest" name="creaObjDatRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:creaObjDatResponse" name="creaObjDatResponse">
+
+       </wsdl:output>
+
+      </wsdl:operation>
+
+   </wsdl:portType>
+
+   <wsdl:binding name="GeneraFolioSoapBinding" type="impl:GeneraFolio">
+
+      <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+      <wsdl:operation name="creaFolioSertec">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="creaFolioSertecRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="creaFolioSertecResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaFolioSertecDesbloqueo">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="creaFolioSertecDesbloqueoRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="creaFolioSertecDesbloqueoResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaFolioSertecIn">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="creaFolioSertecInRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="creaFolioSertecInResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaFolioSertecBES">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="creaFolioSertecBESRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="creaFolioSertecBESResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaPreFolioDesbloqueoSertec">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="creaPreFolioDesbloqueoSertecRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="creaPreFolioDesbloqueoSertecResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="recibeEquipos">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="recibeEquiposRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="recibeEquiposResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="ingresaEquipoSertec">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="ingresaEquipoSertecRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="ingresaEquipoSertecResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="obtenerComentariosFolio">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="obtenerComentariosFolioRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="obtenerComentariosFolioResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="insertaComentarioFolio">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="insertaComentarioFolioRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="insertaComentarioFolioResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="getCatalogoMarcas">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="getCatalogoMarcasRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="getCatalogoMarcasResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioByEsnImei">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaFolioByEsnImeiRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaFolioByEsnImeiResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="updateStatusToFolioSmart">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="updateStatusToFolioSmartRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="updateStatusToFolioSmartResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="validaGarantia">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="validaGarantiaRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="validaGarantiaResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="solicitaEquipoSertec">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="solicitaEquipoSertecRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="solicitaEquipoSertecResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="getDatosTelcelUpPreByImei">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="getDatosTelcelUpPreByImeiRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="getDatosTelcelUpPreByImeiResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="entregaEquipoSertec">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="entregaEquipoSertecRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="entregaEquipoSertecResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="cancelaFolioSertec">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="cancelaFolioSertecRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="cancelaFolioSertecResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="avanzaFolioSertec">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="avanzaFolioSertecRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="avanzaFolioSertecResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioSertec">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaFolioSertecRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaFolioSertecResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioBES">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaFolioBESRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaFolioBESResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaBasicaBES">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaBasicaBESRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaBasicaBESResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaParaEditar">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaParaEditarRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaParaEditarResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="editaFolioSertec">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="editaFolioSertecRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="editaFolioSertecResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaComentarios">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaComentariosRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaComentariosResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaOficinasDeVenta">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaOficinasDeVentaRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaOficinasDeVentaResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaMarcas">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaMarcasRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaMarcasResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioEnvioCorreo">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaFolioEnvioCorreoRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaFolioEnvioCorreoResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioHist">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaFolioHistRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaFolioHistResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFolioPDF">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaFolioPDFRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaFolioPDFResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaFechasEnvioCorreo">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaFechasEnvioCorreoRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaFechasEnvioCorreoResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultarEsnImeiEnvioCorreo">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultarEsnImeiEnvioCorreoRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultarEsnImeiEnvioCorreoResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaMarcasXML">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaMarcasXMLRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaMarcasXMLResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="returnVersion">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="returnVersionRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="returnVersionResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="recargaVariables">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="recargaVariablesRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="recargaVariablesResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaGeneral">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaGeneralRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaGeneralResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="consultaIMEI">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="consultaIMEIRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="consultaIMEIResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="cambioIMEI">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="cambioIMEIRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="cambioIMEIResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="cancelacionProducto">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="cancelacionProductoRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="cancelacionProductoResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="devolucionEquipo">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="devolucionEquipoRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="devolucionEquipoResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="insertaCMT">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="insertaCMTRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="insertaCMTResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuConsultas">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="tuConsultasRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="tuConsultasResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuConsultaEquipoSAP">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="tuConsultaEquipoSAPRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="tuConsultaEquipoSAPResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuConsultaLinea">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="tuConsultaLineaRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="tuConsultaLineaResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuInsertaLinea">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="tuInsertaLineaRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="tuInsertaLineaResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuBajaLinea">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="tuBajaLineaRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="tuBajaLineaResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuCambioEquipo">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="tuCambioEquipoRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="tuCambioEquipoResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="marcaModeloSAP">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="marcaModeloSAPRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="marcaModeloSAPResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuCambioLinea">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="tuCambioLineaRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="tuCambioLineaResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="tuConsultaPaperless">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="tuConsultaPaperlessRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="tuConsultaPaperlessResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="ECACException">
+
+            <wsdlsoap:fault name="ECACException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="creaObjDat">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="creaObjDatRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="creaObjDatResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+      </wsdl:operation>
+
+   </wsdl:binding>
+
+   <wsdl:service name="GeneraFolioService">
+
+      <wsdl:port binding="impl:GeneraFolioSoapBinding" name="GeneraFolio">
+
+         <wsdlsoap:address location="http://localhost:9080/SertecWS/services/GeneraFolio"/>
+
+      </wsdl:port>
+
+   </wsdl:service>
+
+</wsdl:definitions>

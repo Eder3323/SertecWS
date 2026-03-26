@@ -1,0 +1,564 @@
+<ns1:deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java" xmlns:ns1="http://xml.apache.org/axis/wsdd/">
+ <ns1:globalConfiguration>
+  <ns1:parameter name="sendMultiRefs" value="true"/>
+  <ns1:parameter name="disablePrettyXML" value="true"/>
+  <ns1:parameter name="adminPassword" value="admin"/>
+  <ns1:parameter name="attachments.Directory" value="D:\edwmx_wsMX85\proyecto\SertecWS\WebContent\WEB-INF\attachments"/>
+  <ns1:parameter name="dotNetSoapEncFix" value="true"/>
+  <ns1:parameter name="enableNamespacePrefixOptimization" value="false"/>
+  <ns1:parameter name="sendXMLDeclaration" value="true"/>
+  <ns1:parameter name="attachments.implementation" value="org.apache.axis.attachments.AttachmentsImpl"/>
+  <ns1:parameter name="sendXsiTypes" value="true"/>
+  <ns1:requestFlow>
+   <ns1:handler type="soapAudit"/>
+   <ns1:handler type="java:org.apache.axis.handlers.JWSHandler">
+    <ns1:parameter name="scope" value="session"/>
+   </ns1:handler>
+   <ns1:handler type="java:org.apache.axis.handlers.JWSHandler">
+    <ns1:parameter name="scope" value="request"/>
+    <ns1:parameter name="extension" value=".jwr"/>
+   </ns1:handler>
+  </ns1:requestFlow>
+ </ns1:globalConfiguration>
+ <ns1:handler name="URLMapper" type="java:org.apache.axis.handlers.http.URLMapper"/>
+ <ns1:handler name="Authenticate" type="java:org.apache.axis.handlers.SimpleAuthenticationHandler"/>
+ <ns1:handler name="soapAudit" type="java:com.telcel.gscrm.dicrm.sertec.ws.SoapAuditHandler"/>
+ <ns1:handler name="LocalResponder" type="java:org.apache.axis.transport.local.LocalResponder"/>
+ <ns1:service name="AdminService" provider="java:MSG">
+  <ns1:parameter name="allowedMethods" value="AdminService"/>
+  <ns1:parameter name="enableRemoteAdmin" value="false"/>
+  <ns1:parameter name="className" value="org.apache.axis.utils.Admin"/>
+  <ns1:namespace>http://xml.apache.org/axis/wsdd/</ns1:namespace>
+ </ns1:service>
+ <ns1:service name="Version" provider="java:RPC">
+  <ns1:parameter name="allowedMethods" value="getVersion"/>
+  <ns1:parameter name="className" value="org.apache.axis.Version"/>
+ </ns1:service>
+ <ns1:service name="GeneraFolio" provider="java:RPC" style="wrapped" use="literal">
+  <ns2:operation name="creaFolioSertec" qname="ns1:creaFolioSertec" returnQName="ns1:creaFolioSertecReturn" returnType="xsd:string" soapAction="" xmlns:ns1="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ns2="http://xml.apache.org/axis/wsdd/">
+   <ns2:parameter qname="ns1:typeFolioSertec" type="xsd:int"/>
+   <ns2:parameter qname="ns1:ipServer" type="xsd:string"/>
+   <ns2:parameter qname="ns1:account" type="xsd:string"/>
+   <ns2:parameter qname="ns1:accountHolderName" type="xsd:string"/>
+   <ns2:parameter qname="ns1:email" type="xsd:string"/>
+   <ns2:parameter qname="ns1:mobileDeviceNumber" type="xsd:string"/>
+   <ns2:parameter qname="ns1:originalAssetIMEI" type="xsd:string"/>
+   <ns2:parameter qname="ns1:notificationType" type="xsd:string"/>
+   <ns2:parameter qname="ns1:notificationDescrption" type="xsd:string"/>
+   <ns2:parameter qname="ns1:clientProductSKU" type="xsd:string"/>
+   <ns2:parameter qname="ns1:replacedAssetIMEI" type="xsd:string"/>
+   <ns2:parameter qname="ns1:store" type="xsd:string"/>
+   <ns2:parameter qname="ns1:transactionAmount" type="xsd:double"/>
+   <ns2:parameter qname="ns1:replacedAssetICCID" type="xsd:string"/>
+   <ns2:parameter qname="ns1:manufacture" type="xsd:string"/>
+   <ns2:parameter qname="ns1:model" type="xsd:string"/>
+   <ns2:parameter qname="ns1:guiaUPS" type="xsd:string"/>
+   <ns2:parameter qname="ns1:claimid" type="xsd:string"/>
+   <ns2:parameter qname="ns1:folioAsurion" type="xsd:string"/>
+   <ns2:parameter qname="ns1:paymentStatus" type="xsd:string"/>
+   <ns2:parameter qname="ns1:paymentDate" type="xsd:string"/>
+   <ns3:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns1:fault" type="ns2:ECACException" xmlns:ns2="http://excepciones.sertec.dicrm.gscrm.telcel.com" xmlns:ns3="http://xml.apache.org/axis/wsdd/"/>
+  </ns2:operation>
+  <ns1:operation name="creaFolioSertecDesbloqueo" qname="ns3:creaFolioSertecDesbloqueo" returnQName="ns3:creaFolioSertecDesbloqueoReturn" returnType="xsd:string" soapAction="" xmlns:ns3="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns3:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns3:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns3:accountHolderName" type="xsd:string"/>
+   <ns1:parameter qname="ns3:email" type="xsd:string"/>
+   <ns1:parameter qname="ns3:mobileDeviceNumber" type="xsd:string"/>
+   <ns1:parameter qname="ns3:imei" type="xsd:string"/>
+   <ns1:parameter qname="ns3:notificationDescrption" type="xsd:string"/>
+   <ns1:parameter qname="ns3:clientProductSKU" type="xsd:string"/>
+   <ns1:parameter qname="ns3:store" type="xsd:string"/>
+   <ns1:parameter qname="ns3:manufacture" type="xsd:string"/>
+   <ns1:parameter qname="ns3:model" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns3:fault" type="ns4:ECACException" xmlns:ns4="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="creaFolioSertecIn" qname="ns5:creaFolioSertecIn" returnQName="ns5:creaFolioSertecInReturn" returnType="xsd:string" soapAction="" xmlns:ns5="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns5:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns5:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns5:account" type="xsd:string"/>
+   <ns1:parameter qname="ns5:accountHolderName" type="xsd:string"/>
+   <ns1:parameter qname="ns5:email" type="xsd:string"/>
+   <ns1:parameter qname="ns5:mobileDeviceNumber" type="xsd:string"/>
+   <ns1:parameter qname="ns5:originalAssetIMEI" type="xsd:string"/>
+   <ns1:parameter qname="ns5:notificationType" type="xsd:string"/>
+   <ns1:parameter qname="ns5:notificationDescrption" type="xsd:string"/>
+   <ns1:parameter qname="ns5:clientProductSKU" type="xsd:string"/>
+   <ns1:parameter qname="ns5:replacedAssetIMEI" type="xsd:string"/>
+   <ns1:parameter qname="ns5:store" type="xsd:string"/>
+   <ns1:parameter qname="ns5:transactionAmount" type="xsd:double"/>
+   <ns1:parameter qname="ns5:replacedAssetICCID" type="xsd:string"/>
+   <ns1:parameter qname="ns5:manufacture" type="xsd:string"/>
+   <ns1:parameter qname="ns5:model" type="xsd:string"/>
+   <ns1:parameter qname="ns5:guiaUPS" type="xsd:string"/>
+   <ns1:parameter qname="ns5:claimid" type="xsd:string"/>
+   <ns1:parameter qname="ns5:folioAsurion" type="xsd:string"/>
+   <ns1:parameter qname="ns5:paymentStatus" type="xsd:string"/>
+   <ns1:parameter qname="ns5:paymentDate" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns5:fault" type="ns6:ECACException" xmlns:ns6="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="creaFolioSertecBES" qname="ns7:creaFolioSertecBES" returnQName="ns7:creaFolioSertecBESReturn" returnType="xsd:string" soapAction="" xmlns:ns7="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns7:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns7:userBes" type="xsd:string"/>
+   <ns1:parameter qname="ns7:account" type="xsd:string"/>
+   <ns1:parameter qname="ns7:accountHolderName" type="xsd:string"/>
+   <ns1:parameter qname="ns7:email" type="xsd:string"/>
+   <ns1:parameter qname="ns7:mobileDeviceNumber" type="xsd:string"/>
+   <ns1:parameter qname="ns7:originalAssetIMEI" type="xsd:string"/>
+   <ns1:parameter qname="ns7:store" type="xsd:string"/>
+   <ns1:parameter qname="ns7:estatus" type="xsd:string"/>
+   <ns1:parameter qname="ns7:fuerzaVentas" type="xsd:string"/>
+   <ns1:parameter qname="ns7:imeiAnterior" type="xsd:string"/>
+   <ns1:parameter qname="ns7:folioSISACT" type="xsd:string"/>
+   <ns1:parameter qname="ns7:marcaAnt" type="xsd:string"/>
+   <ns1:parameter qname="ns7:modeloAnt" type="xsd:string"/>
+   <ns1:parameter qname="ns7:nombreDAT" type="xsd:string"/>
+   <ns1:parameter qname="ns7:imeiNuevo" type="xsd:string"/>
+   <ns1:parameter qname="ns7:marca" type="xsd:string"/>
+   <ns1:parameter qname="ns7:modelo" type="xsd:string"/>
+   <ns1:parameter qname="ns7:cliente" type="xsd:string"/>
+   <ns1:parameter qname="ns7:telefono" type="xsd:string"/>
+   <ns1:parameter qname="ns7:pagoADMVO" type="xsd:string"/>
+   <ns1:parameter qname="ns7:folioAsurion" type="xsd:string"/>
+   <ns1:parameter qname="ns7:costoUnificadoImeiAnterior" type="xsd:string"/>
+   <ns1:parameter qname="ns7:costoUnificadoImeiNuevo" type="xsd:string"/>
+   <ns1:parameter qname="ns7:numeroOrden" type="xsd:string"/>
+   <ns1:parameter qname="ns7:numerodeCuentaCliente" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns7:fault" type="ns8:ECACException" xmlns:ns8="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="creaPreFolioDesbloqueoSertec" qname="ns9:creaPreFolioDesbloqueoSertec" returnQName="ns9:creaPreFolioDesbloqueoSertecReturn" returnType="xsd:string" soapAction="" xmlns:ns9="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns9:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns9:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns9:accountHolderName" type="xsd:string"/>
+   <ns1:parameter qname="ns9:imei" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns9:fault" type="ns10:ECACException" xmlns:ns10="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="recibeEquipos" qname="ns11:recibeEquipos" returnQName="ns11:recibeEquiposReturn" returnType="xsd:string" soapAction="" xmlns:ns11="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns11:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns11:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns11:originalAssetIMEI" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns11:fault" type="ns12:ECACException" xmlns:ns12="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="ingresaEquipoSertec" qname="ns13:ingresaEquipoSertec" returnQName="ns13:ingresaEquipoSertecReturn" returnType="xsd:string" soapAction="" xmlns:ns13="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns13:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns13:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns13:accountHolderName" type="xsd:string"/>
+   <ns1:parameter qname="ns13:email" type="xsd:string"/>
+   <ns1:parameter qname="ns13:mobileDeviceNumber" type="xsd:string"/>
+   <ns1:parameter qname="ns13:originalAssetIMEI" type="xsd:string"/>
+   <ns1:parameter qname="ns13:store" type="xsd:string"/>
+   <ns1:parameter qname="ns13:manufacture" type="xsd:string"/>
+   <ns1:parameter qname="ns13:model" type="xsd:string"/>
+   <ns1:parameter qname="ns13:carcaza" type="xsd:string"/>
+   <ns1:parameter qname="ns13:display" type="xsd:string"/>
+   <ns1:parameter qname="ns13:teclado" type="xsd:string"/>
+   <ns1:parameter qname="ns13:antena" type="xsd:string"/>
+   <ns1:parameter qname="ns13:camarat" type="xsd:string"/>
+   <ns1:parameter qname="ns13:botonesl" type="xsd:string"/>
+   <ns1:parameter qname="ns13:sensorh" type="xsd:string"/>
+   <ns1:parameter qname="ns13:falla" type="xsd:string"/>
+   <ns1:parameter qname="ns13:accesorios" type="xsd:string"/>
+   <ns1:parameter qname="ns13:cveUsuario" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns13:fault" type="ns14:ECACException" xmlns:ns14="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="obtenerComentariosFolio" qname="ns15:obtenerComentariosFolio" returnQName="ns15:obtenerComentariosFolioReturn" returnType="xsd:string" soapAction="" xmlns:ns15="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns15:telefono" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns15:fault" type="ns16:ECACException" xmlns:ns16="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="insertaComentarioFolio" qname="ns17:insertaComentarioFolio" returnQName="ns17:insertaComentarioFolioReturn" returnType="xsd:string" soapAction="" xmlns:ns17="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns17:cveUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns17:telefono" type="xsd:string"/>
+   <ns1:parameter qname="ns17:comentario" type="xsd:string"/>
+   <ns1:parameter qname="ns17:region" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns17:fault" type="ns18:ECACException" xmlns:ns18="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="getCatalogoMarcas" qname="ns19:getCatalogoMarcas" returnQName="ns19:getCatalogoMarcasReturn" returnType="xsd:string" soapAction="" xmlns:ns19="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns19:ipServer" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns19:fault" type="ns20:ECACException" xmlns:ns20="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaFolioByEsnImei" qname="ns21:consultaFolioByEsnImei" returnQName="ns21:consultaFolioByEsnImeiReturn" returnType="xsd:string" soapAction="" xmlns:ns21="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns21:esnImei" type="xsd:string"/>
+   <ns1:parameter qname="ns21:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns21:clave" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns21:fault" type="ns22:ECACException" xmlns:ns22="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="updateStatusToFolioSmart" qname="ns23:updateStatusToFolioSmart" returnQName="ns23:updateStatusToFolioSmartReturn" returnType="xsd:string" soapAction="" xmlns:ns23="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns23:esnImei" type="xsd:string"/>
+   <ns1:parameter qname="ns23:idEstatus" type="xsd:string"/>
+   <ns1:parameter qname="ns23:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns23:clave" type="xsd:string"/>
+   <ns1:parameter qname="ns23:cveUser" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns23:fault" type="ns24:ECACException" xmlns:ns24="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="validaGarantia" qname="ns25:validaGarantia" returnQName="ns25:validaGarantiaReturn" returnType="xsd:string" soapAction="" xmlns:ns25="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns25:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns25:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns25:originalAssetIMEI" type="xsd:string"/>
+   <ns1:parameter qname="ns25:store" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns25:fault" type="ns26:ECACException" xmlns:ns26="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="solicitaEquipoSertec" qname="ns27:solicitaEquipoSertec" returnQName="ns27:solicitaEquipoSertecReturn" returnType="xsd:string" soapAction="" xmlns:ns27="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns27:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns27:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns27:cveUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns27:nombreUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns27:folio" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns27:fault" type="ns28:ECACException" xmlns:ns28="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="getDatosTelcelUpPreByImei" qname="ns29:getDatosTelcelUpPreByImei" returnQName="ns29:getDatosTelcelUpPreByImeiReturn" returnType="xsd:string" soapAction="" xmlns:ns29="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns29:imei" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns29:fault" type="ns30:ECACException" xmlns:ns30="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="entregaEquipoSertec" qname="ns31:entregaEquipoSertec" returnQName="ns31:entregaEquipoSertecReturn" returnType="xsd:string" soapAction="" xmlns:ns31="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns31:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns31:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns31:cveUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns31:comentario" type="xsd:string"/>
+   <ns1:parameter qname="ns31:folio" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns31:fault" type="ns32:ECACException" xmlns:ns32="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="cancelaFolioSertec" qname="ns33:cancelaFolioSertec" returnQName="ns33:cancelaFolioSertecReturn" returnType="xsd:string" soapAction="" xmlns:ns33="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns33:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns33:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns33:cveUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns33:comentario" type="xsd:string"/>
+   <ns1:parameter qname="ns33:folio" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns33:fault" type="ns34:ECACException" xmlns:ns34="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="avanzaFolioSertec" qname="ns35:avanzaFolioSertec" returnQName="ns35:avanzaFolioSertecReturn" returnType="xsd:string" soapAction="" xmlns:ns35="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns35:typeFolioSertec" type="xsd:int"/>
+   <ns1:parameter qname="ns35:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns35:cveUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns35:comentario" type="xsd:string"/>
+   <ns1:parameter qname="ns35:folio" type="xsd:string"/>
+   <ns1:parameter qname="ns35:idEstatus" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns35:fault" type="ns36:ECACException" xmlns:ns36="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaFolioSertec" qname="ns37:consultaFolioSertec" returnQName="ns37:consultaFolioSertecReturn" returnType="xsd:string" soapAction="" xmlns:ns37="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns37:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns37:cveUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns37:store" type="xsd:string"/>
+   <ns1:parameter qname="ns37:folio" type="xsd:string"/>
+   <ns1:parameter qname="ns37:originalAssetIMEI" type="xsd:string"/>
+   <ns1:parameter qname="ns37:mobileDeviceNumber" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns37:fault" type="ns38:ECACException" xmlns:ns38="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaFolioBES" qname="ns39:consultaFolioBES" returnQName="ns39:consultaFolioBESReturn" returnType="xsd:string" soapAction="" xmlns:ns39="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns39:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns39:cveUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns39:store" type="xsd:string"/>
+   <ns1:parameter qname="ns39:folio" type="xsd:string"/>
+   <ns1:parameter qname="ns39:originalAssetIMEI" type="xsd:string"/>
+   <ns1:parameter qname="ns39:mobileDeviceNumber" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns39:fault" type="ns40:ECACException" xmlns:ns40="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaBasicaBES" qname="ns41:consultaBasicaBES" returnQName="ns41:consultaBasicaBESReturn" returnType="xsd:string" soapAction="" xmlns:ns41="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns41:esnImei" type="xsd:string"/>
+   <ns1:parameter qname="ns41:cveUsuario" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns41:fault" type="ns42:ECACException" xmlns:ns42="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaParaEditar" qname="ns43:consultaParaEditar" returnQName="ns43:consultaParaEditarReturn" returnType="xsd:string" soapAction="" xmlns:ns43="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns43:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns43:cveUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns43:store" type="xsd:string"/>
+   <ns1:parameter qname="ns43:folio" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns43:fault" type="ns44:ECACException" xmlns:ns44="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="editaFolioSertec" qname="ns45:editaFolioSertec" returnQName="ns45:editaFolioSertecReturn" returnType="xsd:string" soapAction="" xmlns:ns45="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns45:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns45:cveUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns45:nombreUsuario" type="xsd:string"/>
+   <ns1:parameter qname="ns45:folio" type="xsd:string"/>
+   <ns1:parameter qname="ns45:cveMarca" type="xsd:string"/>
+   <ns1:parameter qname="ns45:modelo" type="xsd:string"/>
+   <ns1:parameter qname="ns45:telefono" type="xsd:string"/>
+   <ns1:parameter qname="ns45:nombre" type="xsd:string"/>
+   <ns1:parameter qname="ns45:telContacto1" type="xsd:string"/>
+   <ns1:parameter qname="ns45:telContacto2" type="xsd:string"/>
+   <ns1:parameter qname="ns45:email" type="xsd:string"/>
+   <ns1:parameter qname="ns45:iccid" type="xsd:string"/>
+   <ns1:parameter qname="ns45:falla" type="xsd:string"/>
+   <ns1:parameter qname="ns45:accesorios" type="xsd:string"/>
+   <ns1:parameter qname="ns45:carcaza" type="xsd:string"/>
+   <ns1:parameter qname="ns45:display" type="xsd:string"/>
+   <ns1:parameter qname="ns45:teclado" type="xsd:string"/>
+   <ns1:parameter qname="ns45:camarat" type="xsd:string"/>
+   <ns1:parameter qname="ns45:botonesl" type="xsd:string"/>
+   <ns1:parameter qname="ns45:sensorh" type="xsd:string"/>
+   <ns1:parameter qname="ns45:antena" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns45:fault" type="ns46:ECACException" xmlns:ns46="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaComentarios" qname="ns47:consultaComentarios" returnQName="ns47:consultaComentariosReturn" returnType="xsd:string" soapAction="" xmlns:ns47="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns47:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns47:folio" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns47:fault" type="ns48:ECACException" xmlns:ns48="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaOficinasDeVenta" qname="ns49:consultaOficinasDeVenta" returnQName="ns49:consultaOficinasDeVentaReturn" returnType="xsd:string" soapAction="" xmlns:ns49="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns49:clave" type="xsd:int"/>
+   <ns1:parameter qname="ns49:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns49:region" type="xsd:int"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns49:fault" type="ns50:ECACException" xmlns:ns50="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaMarcas" qname="ns51:consultaMarcas" returnQName="ns51:consultaMarcasReturn" returnType="xsd:string" soapAction="" xmlns:ns51="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns51:clave" type="xsd:int"/>
+   <ns1:parameter qname="ns51:ipServer" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns51:fault" type="ns52:ECACException" xmlns:ns52="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaFolioEnvioCorreo" qname="ns53:consultaFolioEnvioCorreo" returnQName="ns53:consultaFolioEnvioCorreoReturn" returnType="xsd:string" soapAction="" xmlns:ns53="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns53:folio" type="xsd:string"/>
+   <ns1:parameter qname="ns53:correos" type="xsd:string"/>
+   <ns1:parameter qname="ns53:empresa" type="xsd:string"/>
+   <ns1:parameter qname="ns53:idempresa" type="xsd:string"/>
+   <ns1:parameter qname="ns53:clave" type="xsd:int"/>
+   <ns1:parameter qname="ns53:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns53:fechaInicial" type="xsd:string"/>
+   <ns1:parameter qname="ns53:fechaFinal" type="xsd:string"/>
+   <ns1:parameter qname="ns53:ordenamiento" type="xsd:int"/>
+   <ns1:parameter qname="ns53:paginado" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns53:fault" type="ns54:ECACException" xmlns:ns54="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaFolioHist" qname="ns55:consultaFolioHist" returnQName="ns55:consultaFolioHistReturn" returnType="xsd:string" soapAction="" xmlns:ns55="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns55:folio" type="xsd:string"/>
+   <ns1:parameter qname="ns55:empresa" type="xsd:string"/>
+   <ns1:parameter qname="ns55:idempresa" type="xsd:string"/>
+   <ns1:parameter qname="ns55:clave" type="xsd:int"/>
+   <ns1:parameter qname="ns55:ipServer" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns55:fault" type="ns56:ECACException" xmlns:ns56="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaFolioPDF" qname="ns57:consultaFolioPDF" returnQName="ns57:consultaFolioPDFReturn" returnType="xsd:string" soapAction="" xmlns:ns57="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns57:folio" type="xsd:string"/>
+   <ns1:parameter qname="ns57:empresa" type="xsd:string"/>
+   <ns1:parameter qname="ns57:idempresa" type="xsd:string"/>
+   <ns1:parameter qname="ns57:correos" type="xsd:string"/>
+   <ns1:parameter qname="ns57:clave" type="xsd:int"/>
+   <ns1:parameter qname="ns57:ipServer" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns57:fault" type="ns58:ECACException" xmlns:ns58="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaFechasEnvioCorreo" qname="ns59:consultaFechasEnvioCorreo" returnQName="ns59:consultaFechasEnvioCorreoReturn" returnType="xsd:string" soapAction="" xmlns:ns59="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns59:fechaInicial" type="xsd:string"/>
+   <ns1:parameter qname="ns59:fechaFinal" type="xsd:string"/>
+   <ns1:parameter qname="ns59:correos" type="xsd:string"/>
+   <ns1:parameter qname="ns59:empresa" type="xsd:string"/>
+   <ns1:parameter qname="ns59:idempresa" type="xsd:string"/>
+   <ns1:parameter qname="ns59:clave" type="xsd:int"/>
+   <ns1:parameter qname="ns59:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns59:estatus" type="xsd:string"/>
+   <ns1:parameter qname="ns59:ordenamiento" type="xsd:int"/>
+   <ns1:parameter qname="ns59:criterioOrdenamiento" type="xsd:int"/>
+   <ns1:parameter qname="ns59:paginado" type="xsd:string"/>
+   <ns1:parameter qname="ns59:numPgina" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns59:fault" type="ns60:ECACException" xmlns:ns60="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultarEsnImeiEnvioCorreo" qname="ns61:consultarEsnImeiEnvioCorreo" returnQName="ns61:consultarEsnImeiEnvioCorreoReturn" returnType="xsd:string" soapAction="" xmlns:ns61="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns61:esnImei" type="xsd:string"/>
+   <ns1:parameter qname="ns61:correos" type="xsd:string"/>
+   <ns1:parameter qname="ns61:empresa" type="xsd:string"/>
+   <ns1:parameter qname="ns61:idempresa" type="xsd:string"/>
+   <ns1:parameter qname="ns61:clave" type="xsd:int"/>
+   <ns1:parameter qname="ns61:ipServer" type="xsd:string"/>
+   <ns1:parameter qname="ns61:fechaInicial" type="xsd:string"/>
+   <ns1:parameter qname="ns61:fechaFinal" type="xsd:string"/>
+   <ns1:parameter qname="ns61:ordenamiento" type="xsd:int"/>
+   <ns1:parameter qname="ns61:criterioOrdenamiento" type="xsd:int"/>
+   <ns1:parameter qname="ns61:paginado" type="xsd:string"/>
+   <ns1:parameter qname="ns61:numPgina" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns61:fault" type="ns62:ECACException" xmlns:ns62="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaMarcasXML" qname="ns63:consultaMarcasXML" returnQName="ns63:consultaMarcasXMLReturn" returnType="xsd:string" soapAction="" xmlns:ns63="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns63:claveUsuario" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns63:fault" type="ns64:ECACException" xmlns:ns64="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="returnVersion" qname="ns65:returnVersion" returnQName="ns65:returnVersionReturn" returnType="xsd:string" soapAction="" xmlns:ns65="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns65:cveUsuario" type="xsd:string"/>
+  </ns1:operation>
+  <ns1:operation name="recargaVariables" qname="ns66:recargaVariables" returnQName="ns66:recargaVariablesReturn" returnType="xsd:string" soapAction="" xmlns:ns66="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns66:cveUsuario" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns66:fault" type="ns67:ECACException" xmlns:ns67="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaGeneral" qname="ns68:consultaGeneral" returnQName="ns68:consultaGeneralReturn" returnType="xsd:string" soapAction="" xmlns:ns68="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns68:telefono" type="xsd:string"/>
+   <ns1:parameter qname="ns68:token" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns68:fault" type="ns69:ECACException" xmlns:ns69="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="consultaIMEI" qname="ns70:consultaIMEI" returnQName="ns70:consultaIMEIReturn" returnType="xsd:string" soapAction="" xmlns:ns70="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns70:imei" type="xsd:string"/>
+   <ns1:parameter qname="ns70:token" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns70:fault" type="ns71:ECACException" xmlns:ns71="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="cambioIMEI" qname="ns72:cambioIMEI" returnQName="ns72:cambioIMEIReturn" returnType="xsd:string" soapAction="" xmlns:ns72="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns72:telefono" type="xsd:string"/>
+   <ns1:parameter qname="ns72:imei" type="xsd:string"/>
+   <ns1:parameter qname="ns72:token" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns72:fault" type="ns73:ECACException" xmlns:ns73="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="cancelacionProducto" qname="ns74:cancelacionProducto" returnQName="ns74:cancelacionProductoReturn" returnType="xsd:string" soapAction="" xmlns:ns74="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns74:telefono" type="xsd:string"/>
+   <ns1:parameter qname="ns74:producto" type="xsd:string"/>
+   <ns1:parameter qname="ns74:token" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns74:fault" type="ns75:ECACException" xmlns:ns75="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="devolucionEquipo" qname="ns76:devolucionEquipo" returnQName="ns76:devolucionEquipoReturn" returnType="xsd:string" soapAction="" xmlns:ns76="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns76:telefono" type="xsd:string"/>
+   <ns1:parameter qname="ns76:monto" type="xsd:string"/>
+   <ns1:parameter qname="ns76:token" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns76:fault" type="ns77:ECACException" xmlns:ns77="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="insertaCMT" qname="ns78:insertaCMT" returnQName="ns78:insertaCMTReturn" returnType="xsd:string" soapAction="" xmlns:ns78="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns78:claveLegado" type="xsd:string"/>
+   <ns1:parameter qname="ns78:usuarioUniversal" type="xsd:string"/>
+   <ns1:parameter qname="ns78:folio" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns78:fault" type="ns79:ECACException" xmlns:ns79="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="tuConsultas" qname="ns80:tuConsultas" returnQName="ns80:tuConsultasReturn" returnType="xsd:string" soapAction="" xmlns:ns80="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns80:folio" type="xsd:string"/>
+   <ns1:parameter qname="ns80:linea" type="xsd:string"/>
+   <ns1:parameter qname="ns80:imeiActual" type="xsd:string"/>
+   <ns1:parameter qname="ns80:nombreCliente" type="xsd:string"/>
+   <ns1:parameter qname="ns80:appCliente" type="xsd:string"/>
+   <ns1:parameter qname="ns80:apmCliente" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns80:fault" type="ns81:ECACException" xmlns:ns81="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="tuConsultaEquipoSAP" qname="ns82:tuConsultaEquipoSAP" returnQName="ns82:tuConsultaEquipoSAPReturn" returnType="xsd:string" soapAction="" xmlns:ns82="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns82:imei" type="xsd:string"/>
+   <ns1:parameter qname="ns82:ip" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns82:fault" type="ns83:ECACException" xmlns:ns83="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="tuConsultaLinea" qname="ns84:tuConsultaLinea" returnQName="ns84:tuConsultaLineaReturn" returnType="xsd:string" soapAction="" xmlns:ns84="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns84:tipoConsulta" type="xsd:string"/>
+   <ns1:parameter qname="ns84:linea" type="xsd:string"/>
+   <ns1:parameter qname="ns84:ip" type="xsd:string"/>
+   <ns1:parameter qname="ns84:region" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns84:fault" type="ns85:ECACException" xmlns:ns85="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="tuInsertaLinea" qname="ns86:tuInsertaLinea" returnQName="ns86:tuInsertaLineaReturn" returnType="xsd:string" soapAction="" xmlns:ns86="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns86:identificador" type="xsd:string"/>
+   <ns1:parameter qname="ns86:linea" type="xsd:string"/>
+   <ns1:parameter qname="ns86:imei" type="xsd:string"/>
+   <ns1:parameter qname="ns86:mat7000" type="xsd:string"/>
+   <ns1:parameter qname="ns86:iccd" type="xsd:string"/>
+   <ns1:parameter qname="ns86:marca" type="xsd:string"/>
+   <ns1:parameter qname="ns86:modelo" type="xsd:string"/>
+   <ns1:parameter qname="ns86:color" type="xsd:string"/>
+   <ns1:parameter qname="ns86:fechaAct" type="xsd:string"/>
+   <ns1:parameter qname="ns86:concepto" type="xsd:string"/>
+   <ns1:parameter qname="ns86:prima" type="xsd:string"/>
+   <ns1:parameter qname="ns86:precio" type="xsd:string"/>
+   <ns1:parameter qname="ns86:tipoOp" type="xsd:string"/>
+   <ns1:parameter qname="ns86:cac" type="xsd:string"/>
+   <ns1:parameter qname="ns86:region" type="xsd:string"/>
+   <ns1:parameter qname="ns86:asesor" type="xsd:string"/>
+   <ns1:parameter qname="ns86:rfc" type="xsd:string"/>
+   <ns1:parameter qname="ns86:email" type="xsd:string"/>
+   <ns1:parameter qname="ns86:nombre" type="xsd:string"/>
+   <ns1:parameter qname="ns86:apat" type="xsd:string"/>
+   <ns1:parameter qname="ns86:amat" type="xsd:string"/>
+   <ns1:parameter qname="ns86:calle" type="xsd:string"/>
+   <ns1:parameter qname="ns86:numExt" type="xsd:string"/>
+   <ns1:parameter qname="ns86:numInt" type="xsd:string"/>
+   <ns1:parameter qname="ns86:cp" type="xsd:string"/>
+   <ns1:parameter qname="ns86:colonia" type="xsd:string"/>
+   <ns1:parameter qname="ns86:ciudad" type="xsd:string"/>
+   <ns1:parameter qname="ns86:estado" type="xsd:string"/>
+   <ns1:parameter qname="ns86:contacto1" type="xsd:string"/>
+   <ns1:parameter qname="ns86:contacto2" type="xsd:string"/>
+   <ns1:parameter qname="ns86:folioSertec" type="xsd:string"/>
+   <ns1:parameter qname="ns86:ip" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns86:fault" type="ns87:ECACException" xmlns:ns87="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="tuBajaLinea" qname="ns88:tuBajaLinea" returnQName="ns88:tuBajaLineaReturn" returnType="xsd:string" soapAction="" xmlns:ns88="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns88:idcliente" type="xsd:string"/>
+   <ns1:parameter qname="ns88:motivoBaja" type="xsd:string"/>
+   <ns1:parameter qname="ns88:primaDevuelta" type="xsd:string"/>
+   <ns1:parameter qname="ns88:ip" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns88:fault" type="ns89:ECACException" xmlns:ns89="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="tuCambioEquipo" qname="ns90:tuCambioEquipo" returnQName="ns90:tuCambioEquipoReturn" returnType="xsd:string" soapAction="" xmlns:ns90="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns90:idcliente" type="xsd:string"/>
+   <ns1:parameter qname="ns90:telefono" type="xsd:string"/>
+   <ns1:parameter qname="ns90:imeiAnt" type="xsd:string"/>
+   <ns1:parameter qname="ns90:marcaAnt" type="xsd:string"/>
+   <ns1:parameter qname="ns90:modeloAnt" type="xsd:string"/>
+   <ns1:parameter qname="ns90:imeiNuevo" type="xsd:string"/>
+   <ns1:parameter qname="ns90:marcaNuevo" type="xsd:string"/>
+   <ns1:parameter qname="ns90:modeloNuevo" type="xsd:string"/>
+   <ns1:parameter qname="ns90:colorNuevo" type="xsd:string"/>
+   <ns1:parameter qname="ns90:fechaAct" type="xsd:string"/>
+   <ns1:parameter qname="ns90:mat7000" type="xsd:string"/>
+   <ns1:parameter qname="ns90:folio" type="xsd:string"/>
+   <ns1:parameter qname="ns90:fechaIngreso" type="xsd:string"/>
+   <ns1:parameter qname="ns90:fechaSalida" type="xsd:string"/>
+   <ns1:parameter qname="ns90:tipo" type="xsd:string"/>
+   <ns1:parameter qname="ns90:motivo" type="xsd:string"/>
+   <ns1:parameter qname="ns90:ip" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns90:fault" type="ns91:ECACException" xmlns:ns91="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="marcaModeloSAP" qname="ns92:marcaModeloSAP" returnQName="ns92:marcaModeloSAPReturn" returnType="ns93:TelcelUpPrepagoVO" soapAction="" xmlns:ns92="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:ns93="http://vo.sertec.dicrm.gscrm.telcel.com">
+   <ns1:parameter qname="ns92:originalAssetIMEI" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns92:store" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns92:fault" type="ns94:ECACException" xmlns:ns94="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="tuCambioLinea" qname="ns95:tuCambioLinea" returnQName="ns95:tuCambioLineaReturn" returnType="xsd:string" soapAction="" xmlns:ns95="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns95:idcliente" type="xsd:string"/>
+   <ns1:parameter qname="ns95:telefonoNuevo" type="xsd:string"/>
+   <ns1:parameter qname="ns95:ip" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns95:fault" type="ns96:ECACException" xmlns:ns96="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="tuConsultaPaperless" qname="ns97:tuConsultaPaperless" returnQName="ns97:tuConsultaPaperlessReturn" returnType="xsd:string" soapAction="" xmlns:ns97="http://ws.sertec.dicrm.gscrm.telcel.com" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <ns1:parameter qname="ns97:telephone" type="xsd:string"/>
+   <ns1:parameter qname="ns97:userKey" type="xsd:string"/>
+   <ns1:parameter qname="ns97:folio" type="xsd:string"/>
+   <ns1:fault class="com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" qname="ns97:fault" type="ns98:ECACException" xmlns:ns98="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  </ns1:operation>
+  <ns1:operation name="creaObjDat" qname="ns99:creaObjDat" returnQName="ns99:creaObjDatReturn" returnType="ns100:DatVO" soapAction="" xmlns:ns100="http://vo.sertec.dicrm.gscrm.telcel.com" xmlns:ns99="http://ws.sertec.dicrm.gscrm.telcel.com">
+   <ns1:parameter qname="ns99:estatus" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:fuerzaVentas" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:imeiAnterior" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:folioSISACT" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:marcaAnt" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:modeloAnt" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:nombreDAT" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:imeiNuevo" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:marca" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:modelo" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:cliente" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:telefono" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:pagoADMVO" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:folioAsurion" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:costoUnificadoImeiAnterior" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:costoUnificadoImeiNuevo" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:numeroOrden" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+   <ns1:parameter qname="ns99:numerodeCuentaCliente" type="xsd:string" xmlns:xsd="http://www.w3.org/2001/XMLSchema"/>
+  </ns1:operation>
+  <ns1:parameter name="allowedMethods" value="consultaFolioSertec returnVersion creaFolioSertec creaFolioSertecBES consultaOficinasDeVenta solicitaEquipoSertec creaObjDat recibeEquipos tuConsultas creaFolioSertecDesbloqueo editaFolioSertec updateStatusToFolioSmart tuCambioLinea consultaIMEI tuConsultaPaperless tuConsultaLinea avanzaFolioSertec cancelaFolioSertec insertaComentarioFolio consultaFolioEnvioCorreo consultaComentarios tuBajaLinea recargaVariables obtenerComentariosFolio tuCambioEquipo consultaMarcas tuConsultaEquipoSAP entregaEquipoSertec consultaGeneral marcaModeloSAP consultaFolioPDF consultaMarcasXML creaPreFolioDesbloqueoSertec cambioIMEI devolucionEquipo creaFolioSertecIn getDatosTelcelUpPreByImei validaGarantia getCatalogoMarcas tuInsertaLinea consultaFolioHist consultarEsnImeiEnvioCorreo cancelacionProducto consultaFolioByEsnImei insertaCMT consultaBasicaBES consultaFolioBES consultaFechasEnvioCorreo ingresaEquipoSertec consultaParaEditar"/>
+  <ns1:parameter name="typeMappingVersion" value="1.2"/>
+  <ns1:parameter name="wsdlPortType" value="GeneraFolio"/>
+  <ns1:parameter name="className" value="com.telcel.gscrm.dicrm.sertec.ws.GeneraFolio"/>
+  <ns1:parameter name="wsdlServicePort" value="GeneraFolio"/>
+  <ns1:parameter name="schemaQualified" value="http://ws.sertec.dicrm.gscrm.telcel.com,http://excepciones.sertec.dicrm.gscrm.telcel.com,http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:parameter name="wsdlTargetNamespace" value="http://ws.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:parameter name="wsdlServiceElement" value="GeneraFolioService"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns101:CommandVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.CommandVO" xmlns:ns101="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns102:DatVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.DatVO" xmlns:ns102="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns103:ECACException" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" xmlns:ns103="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns104:TelcelUpPrepagoVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpPrepagoVO" xmlns:ns104="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns105:TelcelUpClienteVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpClienteVO" xmlns:ns105="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns106:TelcelUpSiniestrosVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpSiniestrosVO" xmlns:ns106="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+ </ns1:service>
+ <ns1:transport name="http">
+  <ns1:requestFlow>
+   <ns1:handler type="URLMapper"/>
+   <ns1:handler type="java:org.apache.axis.handlers.http.HTTPAuthHandler"/>
+  </ns1:requestFlow>
+  <ns1:parameter name="qs:list" value="org.apache.axis.transport.http.QSListHandler"/>
+  <ns1:parameter name="qs:wsdl" value="org.apache.axis.transport.http.QSWSDLHandler"/>
+  <ns1:parameter name="qs.list" value="org.apache.axis.transport.http.QSListHandler"/>
+  <ns1:parameter name="qs.method" value="org.apache.axis.transport.http.QSMethodHandler"/>
+  <ns1:parameter name="qs:method" value="org.apache.axis.transport.http.QSMethodHandler"/>
+  <ns1:parameter name="qs.wsdl" value="org.apache.axis.transport.http.QSWSDLHandler"/>
+ </ns1:transport>
+ <ns1:transport name="local">
+  <ns1:responseFlow>
+   <ns1:handler type="LocalResponder"/>
+  </ns1:responseFlow>
+ </ns1:transport>
+</ns1:deployment>
