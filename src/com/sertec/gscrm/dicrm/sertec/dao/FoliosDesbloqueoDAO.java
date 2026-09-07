@@ -1,6 +1,7 @@
 package com.sertec.gscrm.dicrm.sertec.dao;
  
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
  
 import java.sql.Connection;
@@ -71,8 +72,7 @@ public class FoliosDesbloqueoDAO extends CommandDAO{
         }finally { if(ps!=null){ ps.close(); } if(rs!=null){ rs.close(); } }
  
 		// strFecha = respuestaBD.get(0).substring(0);
-		logger.debug("Sale de FoliosDesbloqueoDAO.consultarFechaBD(): strFecha"+strFecha);
- 
+		logger.debug("Sale de FoliosDesbloqueoDAO.consultarFechaBD(): strFech:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: strFecha]");
 		
 		return strFecha;
 	}

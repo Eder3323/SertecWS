@@ -14,7 +14,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.telcel.gscrm.dicrm.sertec.excepciones.ECACException;
@@ -47,7 +48,7 @@ public class BusquedaFolioDAO extends CommandDAO {
      *
      * @return Una lista q contiene los folios seleccionados
      *
-     * @throws SQLException Excepción de sql
+     * @throws SQLException Excepciï¿½n de sql
      *
      * @see com.telcel.gscrm.dlyscrm.sertec.integracion.dao. BusquedaFolioDAO#consultarFoliosBD
      *      (com.telcel.gscrm.dlyscrm.sertec.integracion.vo.FolioVO)
@@ -143,10 +144,11 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        if (null != folio.getCveOficinaDeVentas() && !"".equals(folio.getCveOficinaDeVentas())) {
 	            clavesAnteriores = getHistoricoClavesOfna(con, folio.getCveOficinaDeVentas());
 	        }
-	        
-	        StringBuffer sqlConsultaFolio = prepararConsultaFolioOptimo(folio, clavesAnteriores);
-	
-	        logger.debug("consultarTodos(): QUERY ARMADO" + sqlConsultaFolio.toString());
+
+			List<String> clavesList = obtenerListaClaves(clavesAnteriores);
+			StringBuffer sqlConsultaFolio = prepararConsultaFolioOptimo(folio, clavesList);
+
+			logger.debug("consultarTodos(): Query armado correctamente");
 	        ps = con.prepareStatement(sqlConsultaFolio.toString());
 	
 	        if (folio.getFolio() != null) {
@@ -163,16 +165,19 @@ public class BusquedaFolioDAO extends CommandDAO {
 	            	agregarPs(++contador, ps, cveSony, String.class);
 		            cadenaLog = cadenaLog + cveSony + ", ";
 	            }
-	        }	        
-
-	        if (folio.getEsnImei() != null) {
-	            agregarPs(++contador, ps, folio.getFechaAlta(), Timestamp.class);
-	            agregarPs(++contador, ps, folio.getFechaFinal(), Timestamp.class);
-	            cadenaLog = cadenaLog + folio.getEsnImei() + ", ";
-	            cadenaLog = cadenaLog + folio.getEsnImei() + ", ";
-	            cadenaLog = cadenaLog + folio.getFechaAlta() + ", ";
-	            cadenaLog = cadenaLog + folio.getFechaFinal() + ", ";
 	        }
+
+			if (folio.getEsnImei() != null) {
+				agregarPs(++contador, ps, folio.getEsnImei() + "%", String.class);
+				agregarPs(++contador, ps, folio.getEsnImei() + "%", String.class);
+
+				agregarPs(++contador, ps, folio.getFechaAlta(), Timestamp.class);
+				agregarPs(++contador, ps, folio.getFechaFinal(), Timestamp.class);
+
+				cadenaLog = cadenaLog + folio.getEsnImei() + ", ";
+				cadenaLog = cadenaLog + folio.getFechaAlta() + ", ";
+				cadenaLog = cadenaLog + folio.getFechaFinal() + ", ";
+			}
 	
 	        if (folio.getTelefono() != null) {
 	            agregarPs(++contador, ps, folio.getTelefono(), String.class);
@@ -211,7 +216,15 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        if (folio.getCveOficinaDeVentas() != null) {
 	            agregarPs(++contador, ps, folio.getCveOficinaDeVentas(), String.class);
 	            cadenaLog = cadenaLog + folio.getCveOficinaDeVentas() + ", ";
-	        } 
+	        }
+
+			// AGREGAR CLAVES DEL IN
+			if (clavesList != null && !clavesList.isEmpty()) {
+				for (String clave : clavesList) {
+					agregarPs(++contador, ps, clave, String.class);
+					cadenaLog = cadenaLog + clave + ", ";
+				}
+			}
 	        
 	        if (folio.getFolioMasivo() != null) {
 	            agregarPs(++contador, ps, folio.getFolioMasivo(), String.class);
@@ -298,9 +311,9 @@ public class BusquedaFolioDAO extends CommandDAO {
 	                cadenaLog = cadenaLog.substring(0, cadenaLog.length() - 1);
 	            }
 	        }
-	        
-	        logger.debug("consultarTodos() - qry= " + sqlConsultaFolio + " -- Valores: " + cadenaLog);
-	        logger.debug("consultarTodos() - qry= " + sqlConsultaFolio + " -- Valores: " + cadenaLog);
+
+			logger.debug("consultarTodos() - ejecuciÃ³n de query completada");
+			logger.debug("consultarTodos() - ejecuciÃ³n de query completada");
 	        ps.setQueryTimeout(Settings.TIMEOUT_QUERIES);
 	        rs = ps.executeQuery();
 	        logger.debug("consultarTodos() - YA SE EJECUTO" );
@@ -362,7 +375,7 @@ public class BusquedaFolioDAO extends CommandDAO {
 
 			while (iterInicial.hasNext()) {
 				String indice = (String) iterInicial.next();
-				logger.debug("listaAux::" + indice);
+				logger.debug("listaAux:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: indice]");
 				claves.append("'");
 
 				claves.append(indice);
@@ -400,119 +413,120 @@ public class BusquedaFolioDAO extends CommandDAO {
 	}   
     
     /**
-     * Método que crea el query para la busqueda de folios de acuerdo a los criterios de busqueda
+     * Mï¿½todo que crea el query para la busqueda de folios de acuerdo a los criterios de busqueda
      * introducidos por el usuario.
      * @param folio Objeto FolioVO con los criterios de busqueda.
      * @param clavesAnteriores historico de oficinas de venta
      * @return El string del query formado dentro de un StringBuffer.
      */
-    private StringBuffer prepararConsultaFolioOptimo(FolioVO folio, String clavesAnteriores) {
-        StringBuffer sqlConsultaFolio = new StringBuffer(" SELECT F.FOLIOASURION, F.PAYMENTS, F.PAYMENTD, F.CLAIMID, F.CLIENTE, F.FOLIO AS FOLIO, F.IDESTATUS AS IDESTATUS, F.ESNIMEI AS ESNIMEI,  ");
-        sqlConsultaFolio.append(" F.MATERIAL AS MATERIAL, F.CVEOFICINADEVENTAS  AS IDCAC, F.CVEMARCA AS MARCA, F.CVEMODELO AS MODELO, ");
-        sqlConsultaFolio.append(" F.TELEFONO AS TELEFONO, F.ACCESORIOS, F.DESCEDOFISICO, F.FALLA AS FALLA, ");
-        sqlConsultaFolio.append(" TO_CHAR(F.FECHAALTA,'DD/MM/YYYY HH:MI:SS') AS FECHAALTA, ");
-        sqlConsultaFolio.append(" F.FOLIOPADRE, F.FOLIOMASIVO, F.EMAIL, ");
-        sqlConsultaFolio.append(" M.DESCRIPCION AS DESCMARCA, ");
-        sqlConsultaFolio.append(" D.NUEVOESNIMEI AS ESNIMEINUEVO, D.IDFALLA AS IDFALLA, ");
-        sqlConsultaFolio.append(" CE.IDESTATUS AS IDESTATUS, CE.DESCRIPCION AS ESTATUS,  ");
-        sqlConsultaFolio.append(" CC.NOMBRE AS CAC, F.IDEQUIPODEPRESTAMO, F.FECHAPRESTAMO ");
-        sqlConsultaFolio.append(" FROM FOLIOS F LEFT OUTER JOIN CATSMARCA M ON F.CVEMARCA = M.CVEMARCA, ");
-        sqlConsultaFolio.append(" DIAGNOSTICO D, CATESTATUS CE, CATSOFICINADEVENTAS CC ");
-        sqlConsultaFolio.append(" WHERE (F.FOLIO = D.FOLIO) ");
-        sqlConsultaFolio.append(" AND ( F.IDESTATUS = CE.IDESTATUS ) ");
-        sqlConsultaFolio.append(" AND ( F.CVEOFICINADEVENTAS  = CC.CVEOFICINADEVENTAS ) ");
-        sqlConsultaFolio.append(" AND ( F.REGION = CC.REGION )  ");
-        
-        // Consulta por Folio
-        if (folio.getFolio() != null) {
-            sqlConsultaFolio.append(" AND F.FOLIO =?");
-        }
-        
-        /*
-         * Revision de Marcas en caso que sea usuario de STT.
-         */
+	private StringBuffer prepararConsultaFolioOptimo(FolioVO folio, List<String> clavesList) {
+		StringBuffer sqlConsultaFolio = new StringBuffer(
+				" SELECT F.FOLIOASURION, F.PAYMENTS, F.PAYMENTD, F.CLAIMID, F.CLIENTE, F.FOLIO AS FOLIO, F.IDESTATUS AS IDESTATUS, F.ESNIMEI AS ESNIMEI, ");
+
+		sqlConsultaFolio.append(" F.MATERIAL AS MATERIAL, F.CVEOFICINADEVENTAS  AS IDCAC, F.CVEMARCA AS MARCA, F.CVEMODELO AS MODELO, ");
+		sqlConsultaFolio.append(" F.TELEFONO AS TELEFONO, F.ACCESORIOS, F.DESCEDOFISICO, F.FALLA AS FALLA, ");
+		sqlConsultaFolio.append(" TO_CHAR(F.FECHAALTA,'DD/MM/YYYY HH:MI:SS') AS FECHAALTA, ");
+		sqlConsultaFolio.append(" F.FOLIOPADRE, F.FOLIOMASIVO, F.EMAIL, ");
+		sqlConsultaFolio.append(" M.DESCRIPCION AS DESCMARCA, ");
+		sqlConsultaFolio.append(" D.NUEVOESNIMEI AS ESNIMEINUEVO, D.IDFALLA AS IDFALLA, ");
+		sqlConsultaFolio.append(" CE.IDESTATUS AS IDESTATUS, CE.DESCRIPCION AS ESTATUS, ");
+		sqlConsultaFolio.append(" CC.NOMBRE AS CAC, F.IDEQUIPODEPRESTAMO, F.FECHAPRESTAMO ");
+		sqlConsultaFolio.append(" FROM FOLIOS F LEFT OUTER JOIN CATSMARCA M ON F.CVEMARCA = M.CVEMARCA, ");
+		sqlConsultaFolio.append(" DIAGNOSTICO D, CATESTATUS CE, CATSOFICINADEVENTAS CC ");
+		sqlConsultaFolio.append(" WHERE (F.FOLIO = D.FOLIO) ");
+		sqlConsultaFolio.append(" AND ( F.IDESTATUS = CE.IDESTATUS ) ");
+		sqlConsultaFolio.append(" AND ( F.CVEOFICINADEVENTAS  = CC.CVEOFICINADEVENTAS ) ");
+		sqlConsultaFolio.append(" AND ( F.REGION = CC.REGION ) ");
+
+		if (folio.getFolio() != null) {
+			sqlConsultaFolio.append(" AND F.FOLIO = ?");
+		}
+
 		if (folio.getCveMarca() != null) {
-			if(folio.getCveMarca().equals(Settings.CVEMARCASONYERIC)){
+			if (folio.getCveMarca().equals(Settings.CVEMARCASONYERIC)) {
 				sqlConsultaFolio.append(" AND (M.CVEMARCA=? OR M.CVEMARCA=?)");
-			}
-			else{
+			} else {
 				sqlConsultaFolio.append(" AND M.CVEMARCA=?");
 			}
-        }         
+		}
 
-        // Consulta por ESNIMEI
-        if (folio.getEsnImei() != null) {
-            sqlConsultaFolio.append(" AND (( F.ESNIMEI like '" + folio.getEsnImei() + "%') OR ( D.NUEVOESNIMEI like '" + folio.getEsnImei() +  "%')) ");
-            sqlConsultaFolio.append(" AND ( F.FECHAALTA BETWEEN ? AND ? ) ");
-            logger.debug("FECHA UNO");
-        }
-        
-        // Consulta por Telefono
-        if (folio.getTelefono() != null) { 
-            sqlConsultaFolio.append(" AND F.TELEFONO = ?");
-        }
+		// FIX SQL INJECTION
+		if (folio.getEsnImei() != null) {
+			sqlConsultaFolio.append(" AND ((F.ESNIMEI LIKE ?) OR (D.NUEVOESNIMEI LIKE ?)) ");
+			sqlConsultaFolio.append(" AND ( F.FECHAALTA BETWEEN ? AND ? ) ");
+		}
 
-        // Consulta por Estatus
-        if (folio.getIdEstatus() != null) {
-            sqlConsultaFolio.append(" AND F.IDESTATUS= ?");
-        }
-        
-        if (folio.getParamEstatus() != null) {
-            List listEstatus = folio.getParamEstatus();
-            int tamano;
+		if (folio.getTelefono() != null) {
+			sqlConsultaFolio.append(" AND F.TELEFONO = ?");
+		}
 
-            //Consulta por Estatus
-            sqlConsultaFolio.append(" AND F.IDESTATUS IN (");
+		if (folio.getIdEstatus() != null) {
+			sqlConsultaFolio.append(" AND F.IDESTATUS= ?");
+		}
 
-            for (int i = 0; i < listEstatus.size(); i++) {
-                if (i != (listEstatus.size() - 1)) {
-                    sqlConsultaFolio.append("?,");
-                } 
-                else {
-                    sqlConsultaFolio.append("?");
-                }
-            }
+		if (folio.getParamEstatus() != null) {
+			List listEstatus = folio.getParamEstatus();
+			sqlConsultaFolio.append(" AND F.IDESTATUS IN (");
 
-            sqlConsultaFolio.append(" )");
-        }
+			for (int i = 0; i < listEstatus.size(); i++) {
+				sqlConsultaFolio.append("?");
+				if (i < listEstatus.size() - 1) {
+					sqlConsultaFolio.append(",");
+				}
+			}
 
-        // Consulta por Nombre de Cliente
-        if (folio.getCliente() != null) {
-            sqlConsultaFolio.append(" AND F.CLIENTE LIKE ?");
-        }
+			sqlConsultaFolio.append(")");
+		}
 
-        // Consulta por Fechas iniciales y finales
-        logger.debug("FECHA DOS");
-        if ((folio.getFechaAlta() != null) && (folio.getFechaFinal() != null) && 
-               (folio.getEsnImei() == null)) {
-            sqlConsultaFolio.append(" AND (F.FECHAALTA BETWEEN ? AND ? )");
-            logger.debug("FECHA DOS");
-        }
+		if (folio.getCliente() != null) {
+			sqlConsultaFolio.append(" AND F.CLIENTE LIKE ?");
+		}
 
-        // Consulta por CAC
-        if (folio.getCveOficinaDeVentas() != null) {
-            if (null == clavesAnteriores || "".equals(clavesAnteriores)) {
-                sqlConsultaFolio.append(" AND (F.CVEOFICINADEVENTAS = ?)");
-            }
-            else {
-                sqlConsultaFolio.append(" AND (F.CVEOFICINADEVENTAS = ?");            
-                sqlConsultaFolio.append(" OR F.CVEOFICINADEVENTAS IN ( ");                
-                sqlConsultaFolio.append(clavesAnteriores);
-                sqlConsultaFolio.append(")) ");
-            }
-        }
+		if ((folio.getFechaAlta() != null) && (folio.getFechaFinal() != null) && (folio.getEsnImei() == null)) {
+			sqlConsultaFolio.append(" AND (F.FECHAALTA BETWEEN ? AND ? )");
+		}
 
-        // Consulta por Folio Masivo
-        if (folio.getFolioMasivo() != null) {
-            sqlConsultaFolio.append(" AND F.FOLIOMASIVO =?");
-        }     
+		//  FIX CLAVES
+		if (folio.getCveOficinaDeVentas() != null) {
+			if (clavesList == null || clavesList.isEmpty()) {
+				sqlConsultaFolio.append(" AND (F.CVEOFICINADEVENTAS = ?)");
+			} else {
+				sqlConsultaFolio.append(" AND (F.CVEOFICINADEVENTAS = ? OR F.CVEOFICINADEVENTAS IN (");
 
-        //Agregar UNION [SILVIA]
-        sqlConsultaFolio = llenarCadenaConsultaUnionOptimo(sqlConsultaFolio, 
-                clavesAnteriores, folio);
-        return sqlConsultaFolio;
-    }
-    
+				for (int i = 0; i < clavesList.size(); i++) {
+					sqlConsultaFolio.append("?");
+					if (i < clavesList.size() - 1) {
+						sqlConsultaFolio.append(",");
+					}
+				}
+
+				sqlConsultaFolio.append("))");
+			}
+		}
+
+		if (folio.getFolioMasivo() != null) {
+			sqlConsultaFolio.append(" AND F.FOLIOMASIVO =?");
+		}
+
+		return sqlConsultaFolio;
+	}
+
+	private List<String> obtenerListaClaves(String clavesAnteriores) {
+		List<String> lista = new ArrayList<>();
+
+		if (clavesAnteriores != null && !clavesAnteriores.trim().isEmpty()) {
+			String[] claves = clavesAnteriores.replace("'", "").split(",");
+
+			for (String clave : claves) {
+				if (!clave.trim().isEmpty()) {
+					lista.add(clave.trim());
+				}
+			}
+		}
+
+		return lista;
+	}
+
     /**
      * @param sqlConsultaFolio
      * @param clavesAnteriores Historico de oficinas de venta
@@ -642,7 +656,7 @@ public class BusquedaFolioDAO extends CommandDAO {
      * Funcion para llenar del Mapa los folios
      * @param mapaRecibido Mapa recibido  
      * @param rs El Resultset de la consulta
-     * @param con Conexión a la base de Datos
+     * @param con Conexiï¿½n a la base de Datos
      * @return Map Mapa con el Folio Vo Folio obtenido del Mapa
      */
     private Map llenarMapaFoliosOptimo(Map mapaRecibido, ResultSet rs, Connection con) 
@@ -829,10 +843,9 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        
 	        agregarPs(1, ps, filtroFolio, String.class);
 	        agregarPs(2, ps, filtroEstatus, Integer.class);
-	        
-	        logger.debug("consultarFechaEntrega(): " +
-	                sqlConsultaHistorico.toString() + " -- Valores: " + filtroFolio + ", " + filtroEstatus); 
-	        rs = ps.executeQuery();
+
+			logger.debug("consultarFechaEntrega():: DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): filtroFolio,filtroEstatus]");
+			rs = ps.executeQuery();
 	
 	        while (rs.next()) {
 	            fechaEntrega = DateUtil.stringToDateLarge(rs.getString("FECHA"));
@@ -914,10 +927,10 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        
 	        agregarPs(1, ps, cveUsuario, String.class);
 	        agregarPs(2, ps, cveOficina, String.class);
-	        
-	        logger.debug("consultaEsJefe(): " +
-	                sqlConsultaHistorico.toString() + " -- Valores: " + cveUsuario + ", " + cveOficina); 
-	        rs = ps.executeQuery();
+
+			logger.debug("ConsultaEsJefe():: DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): cveUsuario,cveOficina]");
+
+			rs = ps.executeQuery();
 	
 	        if (rs.next()) {
 	        	if (Integer.parseInt(rs.getString("ESJEFE")) > 0) {
@@ -1173,9 +1186,10 @@ public class BusquedaFolioDAO extends CommandDAO {
     	        	 contador++;
     	        	 ps.setString(contador, fechaFinal);
     	        }
-    	        logger.debug("consultaFolioMail(): " +
-    	                sqlConsultaHistorico.toString() + " -- Valores: " +  esnImei + " " + empresa); 
-    	        rs = ps.executeQuery();
+				logger.debug("consultaFolioMail() - valores: {}, {}",
+						LogUtils.sanitize(esnImei),
+						LogUtils.sanitize(empresa));
+				rs = ps.executeQuery();
     	        Integer registro = inicio;
     	        Integer numeracion = 1;
     	        while (rs.next()) {
@@ -1302,9 +1316,8 @@ public class BusquedaFolioDAO extends CommandDAO {
     	        	contar++;
     	        	ps.setString(contar, idempresa);
     	        }
-    	        
-    	        logger.debug("consultaFechasMail(): " +
-    	                sqlConsultaHistorico.toString() + " -- Valores: " + fechaInicial + fechaFinal + idempresa ); 
+
+				logger.debug("consultaFolioMail(): ejecuciÃ³n de consulta exitosa");
     	        rs = ps.executeQuery();
     	        Integer registro = inicio;
     	        Integer numeracion = 1;
@@ -1457,9 +1470,8 @@ public class BusquedaFolioDAO extends CommandDAO {
     	        	contar++;
     	        	ps.setString(contar, idempresa);
     	        }
-    	        
-    	        logger.debug("consultaFechasMail(): " +
-    	                sqlConsultaHistorico.toString() + " -- Valores: " + 1 ); 
+
+				logger.debug("consultaFechasMail(): ejecuciÃ³n de consulta");
     	        rs = ps.executeQuery();
     	 
     	        while (rs.next()) {
@@ -1526,15 +1538,15 @@ public class BusquedaFolioDAO extends CommandDAO {
     	        	contar++;
     	        	ps.setString(contar, idempresa);
     	        }
-    	        
-    	        logger.debug("consultaFechasMail(): " + sqlConsultaHistorico.toString() + " -- Valores: " + folio); 
+
+				logger.debug("consultaFechasMail(): ejecuciÃ³n de consulta");
     	        rs = ps.executeQuery();
     	 
     	        while (rs.next()) {
     	        	folioMTE = new FolioMTE();    
     	        	folioMTE.setFechaAlta(rs.getString("FECHA"));  
     	        	if(rs.getString("COMENTARIO").contains("null")){
-    	        		folioMTE.setFalla("Equipo ingresado para revisión");
+    	        		folioMTE.setFalla("Equipo ingresado para revisiï¿½n");
     	        	}else{
     	        		folioMTE.setFalla(rs.getString("COMENTARIO"));
     	        	}    	        	
@@ -1589,15 +1601,15 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        	contar++;
 	        	ps.setString(contar, idempresa);
 	        }
-	        
-	        logger.debug("consultaFechasMail(): " + sqlConsultaHistorico.toString() + " -- Valores: " + folio); 
-	        rs = ps.executeQuery();
+
+			logger.debug("consultaFechasMail(): ejecuciÃ³n de consulta");
+			rs = ps.executeQuery();
 	 
 	        while (rs.next()) {
 	        	folioMTE = new FolioMTE();    
 	        	folioMTE.setFechaHist(rs.getDate("FECHA"));   
 	        	if(rs.getString("COMENTARIO").contains("null")){
-	        		folioMTE.setFalla("Equipo ingresado para revisión");
+	        		folioMTE.setFalla("Equipo ingresado para revisiï¿½n");
 	        	}else{
 	        		folioMTE.setFalla(rs.getString("COMENTARIO"));
 	        	}
@@ -1992,8 +2004,9 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        
 	        ps.setString(1, esnImei);
 	        ps.setString(2, folio);
-	        
-	        logger.debug("consultarFolioSmart(): " + sqlConsultaHistorico.toString() + " -- Valores: " + esnImei); 
+
+			logger.debug("consultarFolioSmart() - esnImei: {}",
+					LogUtils.sanitize(esnImei));
 	        rs = ps.executeQuery();
 	 
 	        while (rs.next()) {
@@ -2033,8 +2046,9 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        ps = con.prepareStatement(sql.toString());
 	        
 	        ps.setString(1, esnImei);
-	        
-	        logger.debug("consultarFolioSmart(): " + sql.toString() + " -- Valores: " + esnImei); 
+
+			logger.debug("consultarFolioSmart() - esnImei: {}",
+					LogUtils.sanitize(esnImei));
 	        rs = ps.executeQuery();
 	 
 	        while (rs.next()) {
@@ -2150,8 +2164,9 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        ps = connection.prepareStatement(sqlConsultaHistorico.toString());
 	        
 	        ps.setString(1, esnImei);
-	        
-	        logger.debug("searchLastEsnImei(): " + sqlConsultaHistorico.toString() + " -- Valores: " + esnImei); 
+
+			logger.debug("searchLastEsnImei() - esnImei: {}",
+					LogUtils.sanitize(esnImei));
 	        rs = ps.executeQuery();
 	 
 	        while (rs.next()) {
@@ -2181,8 +2196,9 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        ps = connection.prepareStatement(sqlConsultaHistorico.toString());
 	        
 	        ps.setString(1, folio);
-	        
-	        logger.debug("getComentario(): " + sqlConsultaHistorico.toString() + " -- Valores: " + folio); 
+
+			logger.debug("getComentario():: DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): folio]");
+
 	        rs = ps.executeQuery();
 	 
 	        while (rs.next()) {
@@ -2200,8 +2216,9 @@ public class BusquedaFolioDAO extends CommandDAO {
     }
     
     public void updateStatusToSmart(Connection connection, String esnImei, String idEstatus, String folio, String cveUser) throws SQLException{
-    	logger.debug("Entra a updateStatusToSmart Se actualizara el imei: "+ esnImei+" con folio: "+folio+" y el idEstatus: "+idEstatus);
-    	String claveCadena = null;
+		logger.debug("Entra a updateStatusToSmart Se actualizara el imei con folio y el idEstatus:: " +
+				"DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): esnImei, folio, idEstatus]");
+		String claveCadena = null;
     	
     	String query = " UPDATE FOLIOS SET IDESTATUS = ? WHERE ESNIMEI = ? AND FOLIO = ? ";
     	PreparedStatement ps = connection.prepareStatement(query.toString());    	
@@ -2212,7 +2229,7 @@ public class BusquedaFolioDAO extends CommandDAO {
     	
     	
         logger.debug("insertar updateStatusToSmart() - Resultado Query: " + intResp);   
-        String comentario = "ACTUALIZACIÓN DE ESTATUS BY SISTEMAS R9";
+        String comentario = "ACTUALIZACIï¿½N DE ESTATUS BY SISTEMAS R9";
         query = " INSERT INTO HISTESTATUS (FOLIO,FECHA,IDESTATUS,USUARIO,COMENTARIO,IDHISTUSUARIO) " +
         		" VALUES (?,SYSDATE, ?, ?, ?,null) ";
     	ps = connection.prepareStatement(query.toString());    	
@@ -2241,8 +2258,9 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        ps = connection.prepareStatement(sqlConsultaHistorico.toString());
 	        
 	        ps.setString(1, folio);
-	        
-	        logger.debug("activeUser(): " + sqlConsultaHistorico.toString() + " -- Valores: " + folio); 
+
+			logger.debug("activeUser():: " +
+					"DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): folio]");
 	        rs = ps.executeQuery();
 	 
 	        while (rs.next()) {
@@ -2276,8 +2294,9 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        ps = connection.prepareStatement(sqlConsultaHistorico.toString());
 	        
 	        ps.setString(1, cveUsuario.toUpperCase());
-	        
-	        logger.debug("activeUser(): " + sqlConsultaHistorico.toString() + " -- Valores: " + cveUsuario); 
+
+			logger.debug("activeUser():: " +
+					"DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): cveUsuario]");
 	        rs = ps.executeQuery();
 	 
 	        while (rs.next()) {
@@ -2312,8 +2331,8 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        ps = connection.prepareStatement(sqlConsultaHistorico.toString());
 	        
 	        ps.setString(1, esnImei);
-	        
-	        logger.debug("imeiExist(): " + sqlConsultaHistorico.toString() + " -- Valores: " + esnImei); 
+
+			logger.debug("imeiExist() - esnImei: {}", LogUtils.sanitize(esnImei));
 	        rs = ps.executeQuery();
 	 
 	        while (rs.next()) {
@@ -2342,7 +2361,7 @@ public class BusquedaFolioDAO extends CommandDAO {
     	int intResp = ps.executeUpdate();
     	
    
-        logger.debug("Actualiza última fecha de log in updateLastLogIn - Resultado Query: " + intResp);
+        logger.debug("Actualiza ï¿½ltima fecha de log in updateLastLogIn - Resultado Query: " + intResp);
     }
     
     
@@ -2391,8 +2410,7 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        ps = connection.prepareStatement(sqlConsultaHistorico.toString());
 	        
 	        ps.setString(1, cveUsuario);
-	        
-	        logger.debug("activeUser(): " + sqlConsultaHistorico.toString() + " -- Valores: " + cveUsuario); 
+			logger.debug("activeUser() - cveUsuario:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas:cveUsuario]");
 	        rs = ps.executeQuery();
 	 
 	        while (rs.next()) {
@@ -2546,15 +2564,15 @@ public class BusquedaFolioDAO extends CommandDAO {
      	        	while (ms.next()) {
      	        		String [] sin= new String[2];
      	        		sin[0]=ms.getString("fechapago");
-     	        		sin[1]=ms.getString("foliosertec");	
-     	        		logger.debug("PAGODATE: "+sin[0]);
-     	        		logger.debug("FOLIO: "+sin[1]);
+     	        		sin[1]=ms.getString("foliosertec");
+						logger.debug("PAGODATE():: DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): sin[0]]");
+						logger.debug("FOLIO():: DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): sin[1])]");
      	        		lista.add(sin);
      	        	}
     	 	   		
      	        	if(lista.size()>0){
      	        		if(lista.size()==1){
-        	 	   			logger.debug("1 Siniestro. "+lista.get(0)[0]+" "+lista.get(0)[1]);
+							logger.debug("1 Siniestro:: DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): lista.get(0)[0], lista.get(0)[1]");
         	 	   			siniestro1.setFechaSiniestro(lista.get(0)[0]);
         	 	   			siniestro1.setFolioSertec(lista.get(0)[1]);
         	 	   			siniestro2.setFechaSiniestro("");
@@ -2563,8 +2581,8 @@ public class BusquedaFolioDAO extends CommandDAO {
         	 	   			equipo.setSiniestro2(siniestro2); 
         	 	   		}
         	 	   		else{
-        	 	   			logger.debug("2 Siniestros. "+lista.get(0)[0]+" "+lista.get(0)[1]+" y "+lista.get(1)[0]+" "+lista.get(1)[1]);
-        		 	   		siniestro1.setFechaSiniestro(lista.get(0)[0]);
+							logger.debug("2 Siniestro:: DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): lista.get(0)[0], lista.get(0)[1], lista.get(1)[0], lista.get(1)[1]");
+							siniestro1.setFechaSiniestro(lista.get(0)[0]);
         	 	   			siniestro1.setFolioSertec(lista.get(0)[1]);
         		 	   		siniestro2.setFechaSiniestro(lista.get(1)[0]);
         	 	   			siniestro2.setFolioSertec(lista.get(1)[1]);
@@ -2614,10 +2632,10 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        }
         }
         sqlConsultaFolio.append(" ORDER BY FECHAALTA ASC ");
-        logger.debug(sqlConsultaFolio.toString());
+		logger.debug("FOLIO :: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: folio.getFolio()]");
         ps = con.prepareStatement(sqlConsultaFolio.toString());
         if (folio.getFolio()!=null) {
-        	logger.debug("FOLIO" + folio.getFolio());
+			logger.debug("FOLIO():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folio.getFolio()]");
         	ps.setString(1, folio.getFolio());        		       	        
 	        if(folio.getTelefono()!=null){
 	        	logger.debug("FOLIO + TELEFONO");
@@ -2625,7 +2643,7 @@ public class BusquedaFolioDAO extends CommandDAO {
 	        }	        
         }else{        	
 	        if(folio.getTelefono()!=null){
-	        		logger.debug("TELEFONO " + folio.getTelefono());
+				logger.debug("TELEFONO():: DATO NO IMPRIMIBLE POR VERACODE [variable(s) omitida(s): folio.getTelefono(]");
 	        		ps.setString(1, folio.getTelefono());	        
 	        }
         }        
@@ -2652,10 +2670,10 @@ public class BusquedaFolioDAO extends CommandDAO {
     
 
 
-// Método para revisar si el folio tiene un nuevo IMEI asignado en BD y devuelve su valor
+// Mï¿½todo para revisar si el folio tiene un nuevo IMEI asignado en BD y devuelve su valor
 public String consultaNuevoESNImei (Connection con, String folio) throws SQLException{
     	
-    	logger.debug("Entra al método validateNuevoESNImei()");
+    	logger.debug("Entra al mï¿½todo validateNuevoESNImei()");
     	
     	PreparedStatement ps = null;
     	ResultSet rs = null;
@@ -2673,7 +2691,7 @@ public String consultaNuevoESNImei (Connection con, String folio) throws SQLExce
 			
 			if (rs.next()) {
 			    nuevoesimei = rs.getString("NUEVOESNIMEI");
-			    logger.debug("NUEVO IMEI asignado: " + nuevoesimei);
+				logger.debug("NUEVO IMEI asignado():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: nuevoesimei]");
 			}
 			
 		} catch (SQLException e) {
@@ -2688,7 +2706,7 @@ public String consultaNuevoESNImei (Connection con, String folio) throws SQLExce
         	}
 		}
     	 
-    	 logger.debug("Saliendo del método validateNuevoESNImei()");
+    	 logger.debug("Saliendo del mï¿½todo validateNuevoESNImei()");
     	 
     	 return nuevoesimei;
     }

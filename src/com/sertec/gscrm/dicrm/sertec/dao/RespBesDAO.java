@@ -14,7 +14,7 @@ public class RespBesDAO extends CommandDAO {
 	
 	
 	public void insertarLog(Connection con, String folio, String request,  String response) throws SQLException {
-    	logger.debug("Info: " + folio);
+
     	
     	String claveCadena = null; 
     	String query = "INSERT INTO RESPBES (FOLIO,REQUEST,RESPONSE) VALUES (?, ?, ?)";

@@ -33,7 +33,7 @@ import org.apache.logging.log4j.Logger;
 import com.telcel.gscrm.dicrm.sertec.db.Conexion;
 
 /**
- * Configuraci&oacute;n estática de la aplicación, como 
+ * Configuraci&oacute;n estï¿½tica de la aplicaciï¿½n, como 
  * puede ser el IVA, configuraci&oacute;n por default para el acceso a 
  * SAP, etc. Los valores de esta clase se cargan solamente la primera vez que 
  * se hace referencia a la misma, para que cualquier cambio en la base de datos
@@ -50,47 +50,47 @@ public class Settings {
 
 	public static final String PREFIJO_ESQUEMA_BD = "ECAC";
 	/**
-	 * Discriminador del catalogo LISTAVALORES para el estado físico de la ANTENA = "ANTENA"
+	 * Discriminador del catalogo LISTAVALORES para el estado fï¿½sico de la ANTENA = "ANTENA"
 	 */
 	public static final String ANTENA = "ANTENA";
 	
 	/**
-	 * Discriminador del catalogo LISTAVALORES para el estado físico de la CARCAZA = "CARCAZA"
+	 * Discriminador del catalogo LISTAVALORES para el estado fï¿½sico de la CARCAZA = "CARCAZA"
 	 */
 	public static final String CARCAZA = "CARCAZA";
 	
 	/**
-	 * Discriminador del catalogo LISTAVALORES para el estado físico del DISPLAY = "DISPLAY"
+	 * Discriminador del catalogo LISTAVALORES para el estado fï¿½sico del DISPLAY = "DISPLAY"
 	 */
 	public static final String DISPLAY = "DISPLAY";
 	
 	/**
-	 * Discriminador del catalogo LISTAVALORES para el estado físico del TECLADO = "TECLADO"
+	 * Discriminador del catalogo LISTAVALORES para el estado fï¿½sico del TECLADO = "TECLADO"
 	 */
 	public static final String TECLADO = "TECLADO";
 	
 	/**
-	* Discriminador del catalogo LISTAVALORES para el estado físico de la CAMARA = "CAMARA"
+	* Discriminador del catalogo LISTAVALORES para el estado fï¿½sico de la CAMARA = "CAMARA"
 	 */
 	public static final String CAMARA = "CAMARA";
 	
 	/**
-	 * Discriminador del catalogo LISTAVALORES para el estado físico de la BOTONES = "BOTONES"
+	 * Discriminador del catalogo LISTAVALORES para el estado fï¿½sico de la BOTONES = "BOTONES"
 	 */
 	public static final String BOTONES = "BOTONES";
 	
 	/**
-	 * Discriminador del catalogo LISTAVALORES para el estado físico de la SENSOR = "SENSOR"
+	 * Discriminador del catalogo LISTAVALORES para el estado fï¿½sico de la SENSOR = "SENSOR"
 	 */
 	public static final String SENSOR = "SENSOR";
 	
 	/**
-	 * Nombre del usuario en sesión, USUARIO = "user"
+	 * Nombre del usuario en sesiï¿½n, USUARIO = "user"
 	 */
 	public static final String USUARIO = "user";
 	
 	/**
-	 * Nombre del usuario en sesión, USER = "oficinaDeVenta"
+	 * Nombre del usuario en sesiï¿½n, USER = "oficinaDeVenta"
 	 */
 	public static final String OFICINA_DE_VENTA = "oficinaDeVenta";
     	
@@ -121,7 +121,7 @@ public class Settings {
 	public static String CONTINGENCIA_SAP_MENSAJE = "";
 	
 	/**
-	 * VAariables agregadas para calculo de días
+	 * VAariables agregadas para calculo de dï¿½as
 	 */
 	public static String REGION_9 = "09";
 	public static int DIAS_NOKIA=9;
@@ -251,6 +251,10 @@ public class Settings {
      * Identificador del estatus del folio PENDIENTE_RECIBIR_PMT = "1076"
      */
     public static final String PENDIENTE_RECIBIR_PMT = "1076";
+	/**
+	 * Identificador del estatus del folio PENDIENTE_RECIBIR_PMT = "1076"
+	 */
+	public static final String PENDIENTE_TRADE_IN = "984";
     /**
      * Identificador del estatus del folio RECIBIDO_PMT = "1077"
      */
@@ -991,11 +995,11 @@ public class Settings {
     // DATOS DE LA CUENTA DE CORREO DE SERTEC
     
     /**
-     * Identificador del E-mail de sertec que se utiliza para mandar correos automáticos
+     * Identificador del E-mail de sertec que se utiliza para mandar correos automï¿½ticos
      */
     public static final String EMAILSERTEC = "sertec.info";
     /**
-     * Identificador del password del E-mail de sertec que se utiliza para mandar correos automáticos
+     * Identificador del password del E-mail de sertec que se utiliza para mandar correos automï¿½ticos
      */
     public static final String PWDEMAILSERTEC = "XXX";
         
@@ -1037,17 +1041,17 @@ public class Settings {
     public static final String TIPOCLIENTE_TIP = "35";
     
     /**
-     * Identificador para el Garantía = Si 
+     * Identificador para el Garantï¿½a = Si 
      */
     public static final String GARANTIA_SI = "41";
     
     /**
-     * Identificador para el Garantía = No 
+     * Identificador para el Garantï¿½a = No 
      */
     public static final String GARANTIA_NO = "42";
     
     /**
-     * Identificador para el Garantía = Otro 
+     * Identificador para el Garantï¿½a = Otro 
      */
     public static final String GARANTIA_OTRO = "43";
     
@@ -1178,119 +1182,119 @@ public class Settings {
     public static final String EQUIPOS_CON_90_DIAS = "EQUIPOS CON MAS DE 180 DIAS DE INGRESO";
     
     /**
-     * Nombre para el reporte general de Información Operativa CACs y Marcas 
+     * Nombre para el reporte general de Informaciï¿½n Operativa CACs y Marcas 
      */
     public static final String INFORMACION_OPERATIVA = "INFORMACION_OPERATIVA";
 
 //  COMIENZAN NUMERO DE REPORTES DE SERTEC
     
     /**
-     * Número para el reporte general de "INCUMPLIMIENTOS"
+     * Nï¿½mero para el reporte general de "INCUMPLIMIENTOS"
      */
     public static final int INCUMPLIMIENTOS_NUM = 51;
     
     /**
-     * Número para el reporte general de "FALLA_FUERA_DE_CAJA"
+     * Nï¿½mero para el reporte general de "FALLA_FUERA_DE_CAJA"
      */
     public static final int FALLA_FUERA_DE_CAJA_NUM = 52;
     
     /**
-     * Número para el reporte general de "INGRESADOS"
+     * Nï¿½mero para el reporte general de "INGRESADOS"
      */
     public static final int INGRESADOS_NUM = 53;
     
     /**
-     * Número para el reporte general de "TOTAL_DE_GARANTIAS_INGRESADOS"
+     * Nï¿½mero para el reporte general de "TOTAL_DE_GARANTIAS_INGRESADOS"
      */
     public static final int TOTAL_DE_GARANTIAS_INGRESADOS_NUM = 54;
     
     /**
-     * Número para el reporte general de "TOTAL_DE_EQUIPOS_FUERA_DE_GARANTIA"
+     * Nï¿½mero para el reporte general de "TOTAL_DE_EQUIPOS_FUERA_DE_GARANTIA"
      */
     public static final int TOTAL_DE_EQUIPOS_FUERA_DE_GARANTIA_NUM = 55;
     
     /**
-     * Número para el reporte general de "REPARACIONES_CON_COSTO"
+     * Nï¿½mero para el reporte general de "REPARACIONES_CON_COSTO"
      */
     public static final int REPARACIONES_CON_COSTO_NUM = 56;
     
     /**
-     * Número para el reporte general de "EQUIPOS_ENVIADOS_A_CSA"
+     * Nï¿½mero para el reporte general de "EQUIPOS_ENVIADOS_A_CSA"
      */
     public static final int EQUIPOS_ENVIADOS_A_CSA_NUM = 57;
     
     /**
-     * Número para el reporte general de "CAMBIOS_ESN_O_IMEI"
+     * Nï¿½mero para el reporte general de "CAMBIOS_ESN_O_IMEI"
      */
     public static final int CAMBIOS_ESN_O_IMEI_NUM = 58;
     
     /**
-     * Número para el reporte general de "ESTATUS_DE_EQUIPOS"
+     * Nï¿½mero para el reporte general de "ESTATUS_DE_EQUIPOS"
      */
     public static final int ESTATUS_DE_EQUIPOS_NUM = 59;
     
     /**
-     * Número para el reporte general de "EQUIPOS_EN_PRESTAMO"
+     * Nï¿½mero para el reporte general de "EQUIPOS_EN_PRESTAMO"
      */
     public static final int EQUIPOS_EN_PRESTAMO_NUM = 60;
     
     /**
-     * Número para el reporte general de "FALLAS"
+     * Nï¿½mero para el reporte general de "FALLAS"
      */
     public static final int FALLAS_NUM = 61;
     
     /**
-     * Número para el reporte general de "TIEMPOS_TOTALES"
+     * Nï¿½mero para el reporte general de "TIEMPOS_TOTALES"
      */
     public static final int TIEMPOS_TOTALES_NUM = 62;
     
     /**
-     * Número para el reporte general de "EQUIPOS_REINCIDENTES"
+     * Nï¿½mero para el reporte general de "EQUIPOS_REINCIDENTES"
      */
     public static final int EQUIPOS_REINCIDENTES_NUM = 63;
 
     /**
-     * Número para el reporte general de "CAMBIOS_CSA Y/O DIAS DE COMPENSACION"
+     * Nï¿½mero para el reporte general de "CAMBIOS_CSA Y/O DIAS DE COMPENSACION"
      */
     public static final int CAMBIOS_CSA_DIAS_COMPENSACION_NUM = 64;
 
     /**
-     * Número para el reporte general de "FOLIOS_INGRESADOS"
+     * Nï¿½mero para el reporte general de "FOLIOS_INGRESADOS"
      */
     public static final int FOLIOS_INGRESADOS_NUM = 182;
     
     /**
-     * Número para el reporte general de "PLANEACION EQUIPOS PRESTAMO ENVIADOS AL CSA"
+     * Nï¿½mero para el reporte general de "PLANEACION EQUIPOS PRESTAMO ENVIADOS AL CSA"
      */    
     public static final int PLANEACION_EQUIPOS_PRES_NUM = 207;
     
     /**
-     * Número para el reporte general de "PLANEACION EQUIPOS PRESTAMO EN EL CAC"
+     * Nï¿½mero para el reporte general de "PLANEACION EQUIPOS PRESTAMO EN EL CAC"
      */    
     public static final int PLANEACION_EQUIPOS_PRES_CAC_NUM = 208;
     
     /**
-     * Número para el reporte general de "SIMBOX"
+     * Nï¿½mero para el reporte general de "SIMBOX"
      */
     public static final int SIMBOX_NUM = 197;
     
     /**
-     * Número para el reporte general de "EQUIPOS CON MAS DE 90 DIAS"
+     * Nï¿½mero para el reporte general de "EQUIPOS CON MAS DE 90 DIAS"
      */
     public static final int EQUIPOS_CON_90_DIAS_NUM = 145;
     
     /**
-     * Número para el reporte general de "EQUIPOS ENTREGADOS EL MISMO DIA"
+     * Nï¿½mero para el reporte general de "EQUIPOS ENTREGADOS EL MISMO DIA"
      */    
     public static final int EQUIPOS_ENTREGADOS_MISMO_DIA_NUM = 211;
     
     /**
-     * Número para el reporte general de "EQUIPOS NO ENTREGADOS EL MISMO DIA"
+     * Nï¿½mero para el reporte general de "EQUIPOS NO ENTREGADOS EL MISMO DIA"
      */    
     public static final int EQUIPOS_NO_ENTREGADOS_MISMO_DIA_NUM = 212;
     
     /**
-     * Número para el reporte general de "INFORMACION OPERATIVA"
+     * Nï¿½mero para el reporte general de "INFORMACION OPERATIVA"
      */
     public static final int INFORMACION_OPERATIVA_NUM = 214;
     
@@ -1458,7 +1462,7 @@ public class Settings {
     
     /**
      * Constante para almacenar el valor del End Point para Facturacion C/Costo,
-     *  Seed Stock e Intercambio Swap a través de ECAC en Sertec
+     *  Seed Stock e Intercambio Swap a travï¿½s de ECAC en Sertec
      */
     public static String WS_FACTURACION_ECAC = "";
     
@@ -1545,43 +1549,43 @@ public class Settings {
     public static HashMap<String, String> mapListaPerfiles = new HashMap<String, String>();
     
     /**
-     * Constante para el tipo de envío a CSA 
+     * Constante para el tipo de envï¿½o a CSA 
      */
     public static String TIPO_ENVIO_CSA = "ENVIO_A_CSA";
     
     /**
-     * Constante para el tipo de envío TIPO_ENVIO_ALMACEN = "ENVIO_A_ALMACEN" 
+     * Constante para el tipo de envï¿½o TIPO_ENVIO_ALMACEN = "ENVIO_A_ALMACEN" 
      */
     public static String TIPO_ENVIO_ALMACEN = "ENVIO_A_ALMACEN";
     
     /**
-     * Constante para el tipo de envío TIPO_ENVIO_PROVEEDOR = "ENVIO_A_PROVEEDOR" 
+     * Constante para el tipo de envï¿½o TIPO_ENVIO_PROVEEDOR = "ENVIO_A_PROVEEDOR" 
      */
     public static String TIPO_ENVIO_PROVEEDOR = "ENVIO_A_PROVEEDOR";
     
     /**
-     * Constante para el tipo de envío TIPO_ENVIO_PROVEEDOR_ACC = "ENVIO_A_PROVEEDOR_ACC" 
+     * Constante para el tipo de envï¿½o TIPO_ENVIO_PROVEEDOR_ACC = "ENVIO_A_PROVEEDOR_ACC" 
      */
     public static String TIPO_ENVIO_PROVEEDOR_ACC = "ENVIO_A_PROVEEDOR_ACC";
     
     /**
-     * Constante para el tipo de envío a FOLIO_GENERICO 
+     * Constante para el tipo de envï¿½o a FOLIO_GENERICO 
      */
     public static String TIPO_DE_ENVIOS = "FOLIO_GENERICO";
         
     /**
-     * Constante para el tipo de envío a CSA de comentario 1
+     * Constante para el tipo de envï¿½o a CSA de comentario 1
      */
     public static String ENVIO_CSA_COMENTARIO1 = "ENVIO1";
 
     /**
-     * Constante para el tipo de envío a CSA de comentario 2
+     * Constante para el tipo de envï¿½o a CSA de comentario 2
      */
     public static String ENVIO_CSA_COMENTARIO2 = "ENVIO2";
     
     
     /**
-     * Constante para el tipo de envío TIPO_ENVIO_SIGADE = "ENVIO_SIGADE" 
+     * Constante para el tipo de envï¿½o TIPO_ENVIO_SIGADE = "ENVIO_SIGADE" 
      */
     public static String TIPO_ENVIO_SIGADE = "ENVIO_SIGADE";
     /*********************************************************************************************/
@@ -1759,12 +1763,12 @@ public class Settings {
 	public static String SUBSIDY_SERVLET;
 	
 	/**
-	 * Dirección a la que hay que redireccionar. Si tiene NO_REDIRECT como valor entonces no debe redireccionar
+	 * Direcciï¿½n a la que hay que redireccionar. Si tiene NO_REDIRECT como valor entonces no debe redireccionar
 	 */
 	public static String IP_REDIRECT="NO_REDIRECT";
 	
 	/**
-	 * Dirección a la que hay que redireccionar para la dirección de 
+	 * Direcciï¿½n a la que hay que redireccionar para la direcciï¿½n de 
 	 */
 	public static String URL_INTRANET_SERVCLIENTES="NO_REDIRECT";
 	
@@ -1775,23 +1779,23 @@ public class Settings {
 	public static String PUERTO_DEFAULT_WAS;
 	
 	/**
-	 * Determina cual sera el servicio que se usara para la generación de las facturas SAP.
-	 * Se tiene vía JCO o JCAPS.
+	 * Determina cual sera el servicio que se usara para la generaciï¿½n de las facturas SAP.
+	 * Se tiene vï¿½a JCO o JCAPS.
 	 */
 	public static String SERVICIO_SAP_GENERAR_FACTURA;
 	
 	/**
-	 * Valor del action para la invocación del Web Service en BPM de GenerarFactura.
+	 * Valor del action para la invocaciï¿½n del Web Service en BPM de GenerarFactura.
 	 */
 	public static String WS_BPM_GENERAFACTURA_ACTION;
 	
 	/**
-	 * Valor del end point para la invocación del Web Service en BPM de GenerarFactura.
+	 * Valor del end point para la invocaciï¿½n del Web Service en BPM de GenerarFactura.
 	 */
 	public static String WS_BPM_GENERAFACTURA_ENDPOINT;
 	
 	/**
-	 * Valor del end point para la invocación del Web Service en Scheduler.
+	 * Valor del end point para la invocaciï¿½n del Web Service en Scheduler.
 	 */
 	public static String WS_SCHEDULER_ENDPOINT;
 
@@ -1815,7 +1819,7 @@ public class Settings {
 	public static String WS_PASSWORD_ECAC;
 	
 	/**
-	 * Anticipación minima de programación para una contingencia en minutos
+	 * Anticipaciï¿½n minima de programaciï¿½n para una contingencia en minutos
 	 */
 	public static int ANTICIPACION_CONTINGENCIA;
 
@@ -1850,7 +1854,7 @@ public class Settings {
 	public static String CONDICION_DE_PAGO_DEFAULT;
 
 	/**
-	 * Identificador de Rotación EN LINEA.
+	 * Identificador de Rotaciï¿½n EN LINEA.
 	 */
 	public static String ROTACION_EN_LINEA;
 	
@@ -1892,51 +1896,51 @@ public class Settings {
 	public static Map<String, String> ESQUEMAS = new TreeMap<String, String>();
 	
 	/**
-	 * Server y puerto de Java MQ para el envío de mensajeria JMS.
+	 * Server y puerto de Java MQ para el envï¿½o de mensajeria JMS.
 	 */
 	public static String JMS_SERVER_PUERTO;
 	
 	/**
-	 * Queue de entrada para Java MQ para el envío de mensajeria JMS
-	 * del proceso de facturación SAP.
+	 * Queue de entrada para Java MQ para el envï¿½o de mensajeria JMS
+	 * del proceso de facturaciï¿½n SAP.
 	 */
 	public static String JMS_QUEUE_IN_FACTURACION_SAP;
 	
 	/**
-	 * Queue de salida para Java MQ para el envío de mensajeria JMS
-	 * del proceso de facturación SAP.
+	 * Queue de salida para Java MQ para el envï¿½o de mensajeria JMS
+	 * del proceso de facturaciï¿½n SAP.
 	 */
 	public static String JMS_QUEUE_OUT_FACTURACION_SAP;
 	
 	/**
-	 * Queue de contingencia para Java MQ para el envío de mensajeria JMS
-	 * del proceso de facturación SAP.
+	 * Queue de contingencia para Java MQ para el envï¿½o de mensajeria JMS
+	 * del proceso de facturaciï¿½n SAP.
 	 */
 	public static String JMS_QUEUE_CONTINGECIA_SAP;
 	
 	/**
-	 * Queue de cancelacion de solicitud para Java MQ para el envío de mensajeria JMS
-	 * del proceso de facturación SAP.
+	 * Queue de cancelacion de solicitud para Java MQ para el envï¿½o de mensajeria JMS
+	 * del proceso de facturaciï¿½n SAP.
 	 */
 	public static String JMS_QUEUE_CANCEL_SOLICITUD_SAP;
 
 	/**
-	 * Teléfono del administrador, que puede ser usado para el envío de SMS.
+	 * Telï¿½fono del administrador, que puede ser usado para el envï¿½o de SMS.
 	 */
 	public static String ADMON_TELEFONO;
 	
 	/**
-	 * Número de días de vigencia para folios e-cac del tipo Contratación/redención.
+	 * Nï¿½mero de dï¿½as de vigencia para folios e-cac del tipo Contrataciï¿½n/redenciï¿½n.
 	 */
 	public static int VIGENCIA_CONTRATACION;
 	
 	/**
-	 * Número de días de vigencia para folios e-cac del tipo Cambio de equipo / Garantía.
+	 * Nï¿½mero de dï¿½as de vigencia para folios e-cac del tipo Cambio de equipo / Garantï¿½a.
 	 */
 	public static int VIGENCIA_GARANTIA;
 
 	/**
-	 * Número de días de vigencia para folios e-cac del tipo Ventas postpago.
+	 * Nï¿½mero de dï¿½as de vigencia para folios e-cac del tipo Ventas postpago.
 	 */
 	public static int VIGENCIA_POSTPAGO;
 
@@ -2127,7 +2131,7 @@ public class Settings {
 	}
 
 	private static void loadLoggerLevel() {
-		//			Establece el nivel de depuración para el logger
+		//			Establece el nivel de depuraciï¿½n para el logger
 		//			a partir de lo guardado en el setting
 		//			debug 0, info 1, warn 2, error 3, fatal 4
 		Level nivel = null;
@@ -2819,7 +2823,7 @@ public class Settings {
 				if (rs != null) rs.close();
 				ps.close();
 			} catch (SQLException e) {
-				// TODO Bloque catch generado automáticamente
+				// TODO Bloque catch generado automï¿½ticamente
 				e.printStackTrace();
 			}
         }
@@ -2885,7 +2889,7 @@ public class Settings {
 				ps.close();
 				if (rs != null) rs.close();
 			} catch (SQLException e) {
-				// TODO Bloque catch generado automáticamente
+				// TODO Bloque catch generado automï¿½ticamente
 				e.printStackTrace();
 			}
 		}
@@ -3057,75 +3061,75 @@ public class Settings {
 	 */
 	public static String SERIE_REPETIDA = "E-58";
 	/*
-	 * Medición de Servicios, Entrada a Almacen en Estatus Entregado Asesor con cambio de Equipo
+	 * Mediciï¿½n de Servicios, Entrada a Almacen en Estatus Entregado Asesor con cambio de Equipo
 	 */
 	public static Integer MS_SAP_ENTRADA_ENTREGADO_ASESOR = 126;
 	/*
-	 * Medición de Servicios, Entrada a Almacen en Estatus Asignación de Serie
+	 * Mediciï¿½n de Servicios, Entrada a Almacen en Estatus Asignaciï¿½n de Serie
 	 */
 	public static Integer MS_SAP_ENTRADA_ASIGNACION_SERIE = 127;
 	/*
-	 * Medición de Servicios, Traspaso al Almacen de Garantías Regionales
+	 * Mediciï¿½n de Servicios, Traspaso al Almacen de Garantï¿½as Regionales
 	 */
 	public static Integer MS_SAP_TRASPASO_ALMACEN_GARANTIAS_REGIONALES = 128;
 	/*
-	 * Medición de Servicios, Traspaso al Almacen Central de R9
+	 * Mediciï¿½n de Servicios, Traspaso al Almacen Central de R9
 	 */
 	public static Integer MS_SAP_TRASPASO_ALMACEN_R9 = 129;
 	/*
-	 * Medición de Servicios, Traspaso al Almacen de Garantías de R9
+	 * Mediciï¿½n de Servicios, Traspaso al Almacen de Garantï¿½as de R9
 	 */
 	public static Integer MS_SAP_TRASPASO_ALMACEN_GARANTIAS_R9 = 130;
 	/*
-	 * Medición de Servicios, Traspaso al Almacen de Costos
+	 * Mediciï¿½n de Servicios, Traspaso al Almacen de Costos
 	 */
 	public static Integer MS_SAP_TRASPASO_ALMACEN_COSTOS = 131;
 	/*
-	 * Medición de Servicios, Traspaso al Almacen de Costos
+	 * Mediciï¿½n de Servicios, Traspaso al Almacen de Costos
 	 */
 	public static Integer MS_SAP_OBTEN_CLAVE9000 = 132;
 	/*
-	 * Medición de Servicios, Validación Entrada al Almacen en Estatus Entregado a Asesor
+	 * Mediciï¿½n de Servicios, Validaciï¿½n Entrada al Almacen en Estatus Entregado a Asesor
 	 */
 	public static Integer MS_SAP_VAL_ENTRADA_ENTREGADO_ASESOR = 133;
 	/*
-	 * Medición de Servicios, Validación Entrada al Almacen en Estatus Asignación de Serie
+	 * Mediciï¿½n de Servicios, Validaciï¿½n Entrada al Almacen en Estatus Asignaciï¿½n de Serie
 	 */
 	public static Integer MS_SAP_VAL_ENTRADA_ASIGNACION_SERIE = 134;
 	/*
-	 * Medición de Servicios, Validación Traspaso al Almacen de Garantias Regiones 1 a 8
+	 * Mediciï¿½n de Servicios, Validaciï¿½n Traspaso al Almacen de Garantias Regiones 1 a 8
 	 */
 	public static Integer MS_SAP_VAL_TRASPASO_ALMACEN_GARANTIAS_REGIONALES = 135;
 	/*
-	 * Medición de Servicios, Validación Traspaso al Almacen Central de R9
+	 * Mediciï¿½n de Servicios, Validaciï¿½n Traspaso al Almacen Central de R9
 	 */
 	public static Integer MS_SAP_VAL_TRASPASO_ALMACEN_R9 = 136;
 	/*
-	 * Medición de Servicios, Validación Traspaso al Almacen de Garantias de R9
+	 * Mediciï¿½n de Servicios, Validaciï¿½n Traspaso al Almacen de Garantias de R9
 	 */
 	public static Integer MS_SAP_VAL_TRASPASO_ALMACEN_GARANTIAS_R9 = 137;
 	/*
-	 * Medición de Servicios, Validación Traspaso al Almacen de Costos
+	 * Mediciï¿½n de Servicios, Validaciï¿½n Traspaso al Almacen de Costos
 	 */
 	public static Integer MS_SAP_VAL_TRASPASO_ALMACEN_COSTOS = 138;
 	/*
-	 * Medición de Servicios, Entrada al Almacen del CAC
+	 * Mediciï¿½n de Servicios, Entrada al Almacen del CAC
 	 */
 	public static Integer MS_SAP_ENTRADA969_ENVIO_DESCUENTO = 139;
 	/*
-	 * Medición de Servicios, Validación Entrada al Almacen del CAC
+	 * Mediciï¿½n de Servicios, Validaciï¿½n Entrada al Almacen del CAC
 	 */
 	public static Integer MS_SAP_VAL_ENTRADA969_ENVIO_DESCUENTO = 140;
 	/*
-	 * Medición de Servicios, Validación de la Garantía
+	 * Mediciï¿½n de Servicios, Validaciï¿½n de la Garantï¿½a
 	 */
 	public static Integer MS_SAP_VALIDA_GARANTIA = 141;
 	/*
-	 * Medición de Servicios, Validación del Traspaso al Almacén R9 de Equipo Recibido Físicamente
+	 * Mediciï¿½n de Servicios, Validaciï¿½n del Traspaso al Almacï¿½n R9 de Equipo Recibido Fï¿½sicamente
 	 */
 	public static Integer MS_SAP_VAL_TRASPASO_ALMACEN_R9_RECEPCION = 142;
 	/*
-	 * Medición de Servicios, Traspaso al Almacén R9 de Equipo Recibido Físicamente
+	 * Mediciï¿½n de Servicios, Traspaso al Almacï¿½n R9 de Equipo Recibido Fï¿½sicamente
 	 */
 	public static Integer MS_SAP_TRASPASO911_ALMACEN_R9_RECEPCION = 143;
 	/**

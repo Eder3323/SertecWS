@@ -8,7 +8,8 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.telcel.gscrm.dicrm.sertec.util.DateUtil;
@@ -21,15 +22,15 @@ public class HistoricoEstatusDAO extends CommandDAO {
     private static Logger logger = LogManager.getLogger(HistoricoEstatusDAO.class);
 	
     /**
-     * Metodo que invoca a la función que inserta en el Histórico de estatus el registro del folio
+     * Metodo que invoca a la funciï¿½n que inserta en el Histï¿½rico de estatus el registro del folio
      *
-     * @param con : Conexión actual a la base de datos
+     * @param con : Conexiï¿½n actual a la base de datos
      * @param vo :  vo con los datos para insertar el registro
      *
-     * @return Object que contiene la cadena del número de folio insertado
+     * @return Object que contiene la cadena del nï¿½mero de folio insertado
      *
-     * @throws SQLException Excepción de Sql
-     * @throws NullPointerException Excepción de para validar nulos
+     * @throws SQLException Excepciï¿½n de Sql
+     * @throws NullPointerException Excepciï¿½n de para validar nulos
      *
      * @see insertaEstatus
      *      (java.sql.Connection, java.lang.String)
@@ -39,8 +40,8 @@ public class HistoricoEstatusDAO extends CommandDAO {
 
         HistoricoEstatusVO historicoEstatusVo = (HistoricoEstatusVO) vo;
         logger.debug("VO: " + historicoEstatusVo);
-        logger.debug("Folio: " + historicoEstatusVo.getFolio());
-        PreparedStatement ps = null;
+		logger.debug("Folio:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: historicoEstatusVo.getFolio()]");
+		PreparedStatement ps = null;
         String cadenaLog = "";
         try {
 	        String sqlInsertaEstatusFolio = "INSERT INTO HISTESTATUS ( FOLIO, FECHA, IDESTATUS, " +
@@ -50,7 +51,7 @@ public class HistoricoEstatusDAO extends CommandDAO {
 	        cadenaLog = cadenaLog + historicoEstatusVo.getFolio() + ", ";
 	
 	        if (historicoEstatusVo.getFechaHistorico() != null) {
-	            //para capacitación
+	            //para capacitaciï¿½n
 	            agregarPs(2, ps, historicoEstatusVo.getFechaHistorico(), Timestamp.class);
 	            cadenaLog = cadenaLog + historicoEstatusVo.getFechaHistorico() + ", ";
 	        } 
@@ -67,9 +68,8 @@ public class HistoricoEstatusDAO extends CommandDAO {
 	        cadenaLog = cadenaLog + historicoEstatusVo.getUsuario() + ", ";
 	        agregarPs(5, ps, historicoEstatusVo.getComentario(), String.class);
 	        cadenaLog = cadenaLog + historicoEstatusVo.getComentario();
-	
-	        logger.debug("insertar() - Query generado: " + sqlInsertaEstatusFolio + " -- Valores: " +
-	            cadenaLog);
+
+			logger.debug("insertar() - operaciÃ³n ejecutada correctamente");
 	
 	        try {
 	            Thread.sleep(1000); 

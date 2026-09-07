@@ -14,6 +14,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager; 
 import org.apache.logging.log4j.Logger;
 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
 import com.telcel.gscrm.dicrm.sertec.vo.TelcelUpClienteVO;
 import com.telcel.gscrm.dicrm.sertec.vo.TelcelUpPrepagoVO;
 import com.telcel.gscrm.dicrm.sertec.vo.TelcelUpSiniestrosVO;
@@ -22,7 +23,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 	private static Logger logger = LogManager.getLogger(TelcelUpPrepagoDAO.class);
 
 	/**
-	 * @author Joaquín Meraz Alcántar VEAXXDP
+	 * @author Joaquï¿½n Meraz Alcï¿½ntar VEAXXDP
 	 * @version 1.0
 	 * @throws SQLException 
 	 *
@@ -30,14 +31,14 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 	 */
   
 	public int foliosMesTU(Connection con, String imei, String fechaActivacion) throws SQLException {
-		// TODO Apéndice de método generado automáticamente 
+		// TODO Apï¿½ndice de mï¿½todo generado automï¿½ticamente 
 		int conteo= 0;
 		StringBuffer query = new StringBuffer();
 		//Tenemos FORMATO FECHAACTIVACION 02/01/2019, necesitamos FORMATO QUERY 2020/01/28 
 	    String [] order = fechaActivacion.split("/");
 	    fechaActivacion=order[2]+"/"+order[1]+"/"+order[0];
 	    
-        //Este método cuenta si existen folios Sertec en los ultimos 30menos1 días asociados al IMEI del equipoCandidato.
+        //Este mï¿½todo cuenta si existen folios Sertec en los ultimos 30menos1 dï¿½as asociados al IMEI del equipoCandidato.
 		query.append ("SELECT COUNT (folio) FROM FOLIOS WHERE esnimei = ? and fechaalta >{ts ?} and fechaalta <{ts ?} and idestatus!= 1099");
 		PreparedStatement ps = null;        
         ResultSet rs = null;
@@ -51,9 +52,9 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 	         ps.setString(1, imei);
 			 ps.setString(2, fechaActivacion);
 			 ps.setString(3, hoy);
-			 logger.debug("foliosMesTU(): " +query.toString()+"values: "+imei+" "+fechaActivacion+" "+hoy);
-	        rs = ps.executeQuery();
-	        logger.debug("SE EJECUTÓ QUERY");
+			logger.debug("foliosMesTU() - IMEI: {}, fecha: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: imei, fechaActivacion]");
+			 rs = ps.executeQuery();
+	        logger.debug("SE EJECUTÃ“ QUERY");
 	        if (rs.next()) {
 	        	conteo = rs.getInt(1);
 	        }
@@ -70,7 +71,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 		return conteo;
 	}
 	
-	//Este método busca un Folio Sertec asociado al IMEI del equipoCandidato con fecha de HOY
+	//Este mï¿½todo busca un Folio Sertec asociado al IMEI del equipoCandidato con fecha de HOY
 	public String foliosHoy(Connection con, String imei) throws SQLException{
 		String folio= "";
 		StringBuffer query = new StringBuffer();
@@ -89,10 +90,9 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 			 ps.setString(1, hoy);
 			 ps.setString(2, imei);
 			 ps.setString(3, imei);
-			 logger.debug("foliosHoy(): " +query.toString()+"values: "+hoy+" "+imei+" "+imei);
-	        
+			logger.debug("foliosHoy() ejecutada para fecha: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: hoy,imei");
 	        rs = ps.executeQuery();
-	        logger.debug("SE EJECUTÓ QUERY");
+	        logger.debug("SE EJECUTï¿½ QUERY");
 	        
 	        if (rs.next()) {
 	        	folio=(rs.getString("FOLIO"));
@@ -108,9 +108,9 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 		return folio;
 	}
 	
-	//Este método busca el Folio de Hoy y verifica su seguimiento como TUP y su estatus
+	//Este mï¿½todo busca el Folio de Hoy y verifica su seguimiento como TUP y su estatus
 	public String checkFolio(Connection con, String folioSertec) throws SQLException {
-		// TODO Apéndice de método generado automáticamente 
+		// TODO Apï¿½ndice de mï¿½todo generado automï¿½ticamente 
 		int check= 0;
 		String diagnostico= "";
 		String res ="";
@@ -123,14 +123,14 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         try {
 	        ps = con.prepareStatement(query.toString()); 
 	        ps.setString(1, folioSertec);
-	        logger.debug("checkFolio(): " +query.toString()+"values: "+folioSertec);
+			logger.debug("checkFolio() ejecutada para folio: {}\" :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioSertec]");
 	        rs = ps.executeQuery();
-	        logger.debug("SE EJECUTÓ QUERY");
+	        logger.debug("SE EJECUTÃ“ QUERY");
 	        
 	        if (rs.next()) {
 	        	check=(rs.getInt("TELCELUP"));
-	        	diagnostico=(rs.getString("DIAGNOSTICO"));	        	 
-	        	 logger.debug("Folio: "+folioSertec+" con diagnostico: "+diagnostico+" y VoBo de ServicioTecnico: "+check); 
+	        	diagnostico=(rs.getString("DIAGNOSTICO"));
+				logger.debug("Folio: con diagnostico:  y VoBo de ServicioTecnico: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioSertec,diagnostico,check]");
 	        	 res= check+diagnostico;
 	        }    
         } finally {
@@ -150,7 +150,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 
         int maxIdCliente = 0;
         StringBuffer query = new StringBuffer();	        
-        //Este Query obtiene y verifica la sanidad de los datos y el indice maestro IDCLIENTE cuyo máximo debe ser igual para todas las tablas.
+        //Este Query obtiene y verifica la sanidad de los datos y el indice maestro IDCLIENTE cuyo mï¿½ximo debe ser igual para todas las tablas.
 	    //query.append ("SELECT MAX(IDCLIENTE) FROM TUPREPAGO");
 	    //ZZZQuery Productivo
 	    query.append ("SELECT MAX(IDCLIENTE) FROM TUPREPAGOZ");
@@ -162,7 +162,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 	        logger.debug("obtenMaxIdCliente(): " +query.toString());
 	        
 	        rs = ps.executeQuery();
-	        logger.debug("SE EJECUTÓ QUERY");
+	        logger.debug("SE EJECUTï¿½ QUERY");
 	        
 	        if (rs.next()) {
 	        	maxIdCliente = rs.getInt(1);
@@ -181,9 +181,9 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         return maxIdCliente;
 	}
 	
-	//Este método devuelve los datos más vigentes en tabla de un cliente TUP (cliente y equipo)
+	//Este mï¿½todo devuelve los datos mï¿½s vigentes en tabla de un cliente TUP (cliente y equipo)
 	public TelcelUpPrepagoVO tuConsultaLinea(Connection con, String linea) throws SQLException {
-    	logger.debug("Entrando a tuConsultaLinea (DAO) con linea: "+linea);
+    	logger.debug("Entrando a tuConsultaLinea (DAO) con linea: {}", LogUtils.sanitize(linea));
 
         TelcelUpPrepagoVO equipo = null;
         TelcelUpClienteVO cliente = null;
@@ -191,7 +191,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         TelcelUpSiniestrosVO siniestro2 = null;
         StringBuffer query = new StringBuffer();
          	        
-	    //Este Query garantiza un retorno único siempre, y que además es el último poseedor de la linea 
+	    //Este Query garantiza un retorno ï¿½nico siempre, y que ademï¿½s es el ï¿½ltimo poseedor de la linea 
         //query.append ("SELECT C.NOMBRE, C.APELLIDOPATERNO, C.APELLIDOMATERNO, C.CALLE, C.NUMEXTERIOR, C.NUMINTERIOR, C.CP, C.COLONIA, C.CIUDAD, C.ESTADO, C.EMAIL, C.RFC, C.TELCONTACTO1, C.TELCONTACTO2,"+
         //			" E.IDCLIENTE, E.TELEFONO, E.ESNIMEI, E.ICCID, E.MATERIAL7000, E.MARCA, E.MODELO, E.COLOR, E.FECHAACTIMEI, E.FECHAALTASEGURO, E.FECHABAJASEGURO, E.CONCEPTOPAGO, E.IMPORTEPRIMA, E.PRIMADEVUELTA, E.PRECIO, E.USUARIOUNIVERSALALTA, E.CAC, E.REGION, E.ACTIVO, E.TIPO_OPERACION, E.MOTIVOBAJA, E.NUMEROSINIESTROS, E.FOLIO"+
         //			" FROM TUDATOSCLIENTE C JOIN TUPREPAGO E ON C.IDCLIENTE=E.IDCLIENTE where E.IDCLIENTE= (SELECT MAX (C.IDCLIENTE) FROM TUDATOSCLIENTE C JOIN TUPREPAGO E ON C.IDCLIENTE=E.IDCLIENTE where E.TELEFONO=?)");
@@ -207,10 +207,10 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         try {
 	        ps = con.prepareStatement(query.toString());    	        
 	        ps.setString(1, linea);
-	        logger.debug("tuConsultaLinea(): " +query.toString() + " -- Valores: " + linea );
+			logger.debug("tuConsultaLinea() ejecutada para linea :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: linea]");
 	        
 	        rs = ps.executeQuery();
-	        logger.debug("SE EJECUTÓ QUERY");
+	        logger.debug("SE EJECUTÃ“ QUERY");
 	        while (rs.next()) {
 	        	equipo = new TelcelUpPrepagoVO();  
 	        	cliente = new TelcelUpClienteVO();
@@ -277,23 +277,24 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
  	        	while (rs.next()) {
  	        		String [] sin= new String[2];
  	        		sin[0]=rs.getString("fechapago");
- 	        		sin[1]=rs.getString("foliosertec");	
- 	        		logger.debug("PAGODATE: "+sin[0]);
- 	        		logger.debug("FOLIO: "+sin[1]);
+ 	        		sin[1]=rs.getString("foliosertec");
+					logger.debug("Siniestro recuperado - fechaPago y folio:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: sin[0],sin[1]]");
  	   			lista.add(sin);
  	        	}
 	 	   		if (lista.isEmpty()) {
 	 	   		logger.debug("NO tiene siniestros registrados!");
 	 	   		}
-	 	   		else{logger.debug("SÍ tiene siniestros registrados!");
+	 	   		else{logger.debug("SÃ­ tiene siniestros registrados!");
 	 	   		if(lista.size()==1){
-	 	   			logger.debug("1 Siniestro. "+lista.get(0)[0]+" "+lista.get(0)[1]);
-	 	   			siniestro1.setFechaSiniestro(lista.get(0)[0]);
+					logger.debug("1 Siniestro - fechaPago: {}, folio::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: " +
+							"lista.get(0)[0]], lista.get(0)[1]");
+					siniestro1.setFechaSiniestro(lista.get(0)[0]);
 	 	   			siniestro1.setFolioSertec(lista.get(0)[1]);
 	 	   			}
 	 	   		else{
-	 	   			logger.debug("2 Siniestros. "+lista.get(0)[0]+" "+lista.get(0)[1]+" y "+lista.get(1)[0]+" "+lista.get(1)[1]);
-		 	   		siniestro1.setFechaSiniestro(lista.get(0)[0]);
+					logger.debug("2 Siniestros - fechaPago: {}, folio::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida:" +
+							" lista.get(0)[0]], lista.get(0)[1], lista.get(1)[0],lista.get(1)[1]");
+					siniestro1.setFechaSiniestro(lista.get(0)[0]);
 	 	   			siniestro1.setFolioSertec(lista.get(0)[1]);
 		 	   		siniestro2.setFechaSiniestro(lista.get(1)[0]);
 	 	   			siniestro2.setFolioSertec(lista.get(1)[1]);
@@ -317,17 +318,17 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         return equipo;
 	}
 	
-	//Este método inserta el registro de un cliente TUP (cliente y equipo)
+	//Este mï¿½todo inserta el registro de un cliente TUP (cliente y equipo)
 	public String tuInsertaLinea (Connection con, TelcelUpPrepagoVO equipo) throws SQLException {
 		logger.debug("Entrando a tuInsertaLinea (DAO) con TUprepago completo: ");
 		String resp=null;
 		StringBuffer query1 = new StringBuffer();
 		StringBuffer query2 = new StringBuffer();
 		
-		//Esta Función obtiene el indice maestro IDCLIENTE máximo
+		//Esta Funciï¿½n obtiene el indice maestro IDCLIENTE mï¿½ximo
 	    int idcliente = obtenMaxIdCliente(con)+1;
 	    logger.debug("ID cliente a Asignar: "+idcliente);
-	    //Se setea el IDCLIENTE que tendrá el registro (tanto para TUDATOSCLIENTE como para TUPREPAGO debe ser el mismo) 
+	    //Se setea el IDCLIENTE que tendrï¿½ el registro (tanto para TUDATOSCLIENTE como para TUPREPAGO debe ser el mismo) 
 	    equipo.setIdCliente(idcliente);
          							 
         PreparedStatement psc = null;    
@@ -374,10 +375,10 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 	        System.out.println("FECHA DATE"+now);
 	        //psl.setDate(18, now);
 	        
-	        //Ejecutamos inserción linea
+	        //Ejecutamos inserciï¿½n linea
     	        if (psl.executeUpdate() == 1){
-    	        	logger.debug("Se insertó equipo/linea con ID: "+equipo.getIdCliente());
-    	        	//Si la inserción de linea/equipo fue exitosa, procedemos a la inserción de cliente
+    	        	logger.debug("Se insertï¿½ equipo/linea con ID: "+equipo.getIdCliente());
+    	        	//Si la inserciï¿½n de linea/equipo fue exitosa, procedemos a la inserciï¿½n de cliente
     	        	try { 
     	        		//query2.append ("INSERT INTO TUDATOSCLIENTE C (C.NOMBRE, C.APELLIDOPATERNO, C.APELLIDOMATERNO, C.CALLE, C.NUMEXTERIOR, C.NUMINTERIOR, C.CP, C.COLONIA, C.CIUDAD, C.ESTADO,  C.EMAIL, C.RFC, C.IDCLIENTE, C.TELCONTACTO1, C.TELCONTACTO2) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ");
     	        		//ZZZ query productivo
@@ -403,7 +404,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
     	    	        
     	    	        
     	        	        if (psc.executeUpdate() == 1){
-    	        	        	//Si la inserción de cliente fue exitosa, podemos devolver el idcliente
+    	        	        	//Si la inserciï¿½n de cliente fue exitosa, podemos devolver el idcliente
     	        	        	resp="CORRECTO:  se inserto con ID: "+Integer.toString(obtenMaxIdCliente(con));
     	        	        	logger.debug(resp); 
     	        	        	
@@ -413,7 +414,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
     	        	 finally {
     	             	psc.close();
     	             }
-    	        	//Si la inserción de linea/equipo fue exitosa, procedemos a la inserción de cliente
+    	        	//Si la inserciï¿½n de linea/equipo fue exitosa, procedemos a la inserciï¿½n de cliente
     	        }else{resp="ERROR: INSERCION 1 y 2 FALLIDA";}
         }
         finally {
@@ -427,7 +428,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
     	logger.debug("Entrando a tuBajaLinea (DAO)");
         int ejecucion = 0;
         StringBuffer query = new StringBuffer();	        
-        //Este Query obtiene y verifica la sanidad de los datos y el indice maestro IDCLIENTE cuyo máximo debe ser igual para todas las tablas.
+        //Este Query obtiene y verifica la sanidad de los datos y el indice maestro IDCLIENTE cuyo mï¿½ximo debe ser igual para todas las tablas.
 	    //query.append ("UPDATE TUPREPAGO SET ACTIVO=0, MOTIVOBAJA=?, PRIMADEVUELTA=?, FECHABAJASEGURO=sysdate WHERE IDCLIENTE=?");
 	    //ZZZQuery Productivo
 	    query.append ("UPDATE TUPREPAGOZ SET ACTIVO=0, MOTIVOBAJA=?, PRIMADEVUELTA=?, FECHABAJASEGURO=sysdate WHERE IDCLIENTE=?");
@@ -442,7 +443,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 	        ps.setInt(3, equipo.getIdCliente());
 
 	        ejecucion=ps.executeUpdate();
-	        logger.debug("SE EJECUTÓ QUERY");  
+	        logger.debug("SE EJECUTï¿½ QUERY");  
         } finally {
         	if(ps!=null){
         		ps.close();
@@ -451,7 +452,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         return ejecucion;
 	}
 
-	//Este método inserta el registro de un cambio de equipo y actualiza TUP (cliente y equipo)
+	//Este mï¿½todo inserta el registro de un cambio de equipo y actualiza TUP (cliente y equipo)
 	public String tuCambioIMEI (Connection con, TelcelUpPrepagoVO actual, String imeiN, TelcelUpPrepagoVO nuevo) throws SQLException {
 		logger.debug("Entrando a tuCambioIMEI (DAO) con TUprepago completo: ");
 		String resp=null;
@@ -461,7 +462,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         PreparedStatement psc = null;    
         PreparedStatement psl = null;   
         ResultSet rs = null;
-        //Inserción de registro en tabla TUCAMBIOSIMEI 
+        //Inserciï¿½n de registro en tabla TUCAMBIOSIMEI 
         //Datos Cliente
      	//equipoOld.setIdCliente(Integer.valueOf(idcliente));
      	//equipoNew.setIdCliente(Integer.valueOf(idcliente));
@@ -488,18 +489,8 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         	    		///ZZZ Query productivo
         	        	query1.append ("INSERT INTO TUCAMBIOSIMEIZ (IDCLIENTE,TELEFONO,IMEIANTERIOR,MARCAANTERIOR,MODELOANTERIOR,IMEIACTUAL,MARCAACTUAL,MODELOACTUAL,FECHACAMBIO,FECHAINGRESO,FOLIO,CAMBIOPOR,MOTIVO) VALUES (?,?,?,?,?,?,?,?,sysdate,{ts ?},?,?,?)");
         	    		
-        	        	psl = con.prepareStatement(query1.toString()); 	
-        	    		logger.debug("idCliente: "+actual.getIdCliente());
-        	    		logger.debug("lineaCliente: "+actual.getLineaCliente());
-        	    		logger.debug("imeiViejo: "+actual.getEsnImei());
-        	    		logger.debug("marcaViejo: "+actual.getMarca());
-        	    		logger.debug("modeloViejo: "+actual.getModelo());
-        	    		logger.debug("imeiNuevo: "+nuevo.getEsnImei());
-        	    		logger.debug("marcaNuevo: "+nuevo.getMarca());
-        	    		logger.debug("modeloNuevo: "+nuevo.getModelo());
-        	    		logger.debug("Folio: "+nuevo.getFolioSertec());
-        	    		logger.debug("Tipo: "+nuevo.getTipoOperacion());
-        	    		logger.debug("motivoBaja: "+nuevo.getMotivoBaja());
+        	        	psl = con.prepareStatement(query1.toString());
+			logger.debug("Cambio IMEI:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: cliente, imeiAnterior, imeiNuevo, folio, tipoOperacion]");
 
         		           psl.setInt(1, actual.getIdCliente());
         		        psl.setString(2, actual.getLineaCliente());
@@ -528,24 +519,19 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         		        boolean respuestaEJe = psl.execute();
         		        System.out.println("Respuesta Insert 1: "+respuestaEJe);
         		        
-        		        //Ejecutamos inserción linea            		        
+        		        //Ejecutamos inserciï¿½n linea            		        
         	    	        if (!respuestaEJe){
-        	    	        	logger.debug("Se insertó actualización de equipo del cliente: "+actual.getIdCliente());
-        	    	        	//Si la inserción del cambio de equipo fue exitosa, procedemos a la actualización de datos vigentes
+        	    	        	logger.debug("Se insertï¿½ actualizaciï¿½n de equipo del cliente: "+actual.getIdCliente());
+        	    	        	//Si la inserciï¿½n del cambio de equipo fue exitosa, procedemos a la actualizaciï¿½n de datos vigentes
         	    	        	try { 
         	    	        		// UPDATE TUPREPAGO SET ESNIMEI='352546098999999',MARCA='SAFIA',MODELO='KYOGRE',COLOR='PLATA', MATERIAL7000='70013512',FECHAACTIMEI={ts '0017-08-20 17:55:41'} WHERE IDCLIENTE = 19
         	    	        		//query2.append ("UPDATE TUPREPAGO SET ESNIMEI=?,MARCA=?,MODELO=?,COLOR=?, MATERIAL7000=?,FECHAACTIMEI=sysdate WHERE IDCLIENTE = ?");
         	    	        		//ZZZ query productivo
         	    	        		query2.append ("UPDATE TUPREPAGOZ SET ESNIMEI=?,MARCA=?,MODELO=?,COLOR=?, MATERIAL7000=?,FECHAACTIMEI=sysdate WHERE IDCLIENTE = ?");
-        	    	        		
-        	    	        		logger.debug("nuevoIMEI: "+nuevo.getEsnImei());
-        	    	        		logger.debug("nuevoMarca: "+nuevo.getMarca());
-        	    	        		logger.debug("nuevoModelo: "+nuevo.getModelo());
-        	    	        		logger.debug("nuevoColor: "+nuevo.getColor());
-        	    	        		logger.debug("nuevoMaterial: "+nuevo.getMaterial7000());
-        	    	        		logger.debug("Cliente: "+nuevo.getIdCliente());
-        	    	        		
-        	    	        		psc = con.prepareStatement(query2.toString()); 
+
+									logger.debug("Datos equipo nuevo:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: " +
+											"nuevoIMEI, nuevoMarca, nuevoModelo, nuevoColor, nuevoMaterial, cliente]");
+									psc = con.prepareStatement(query2.toString());
         	    	    	        psc.setString(1, nuevo.getEsnImei());
         	    	    	        psc.setString(2, nuevo.getMarca());
         	    	    	        psc.setString(3, nuevo.getModelo());
@@ -564,7 +550,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         	    	        	 finally {
         	    	             	psc.close();
         	    	             }
-        	    	        	//Si la inserción de linea/equipo fue exitosa, procedemos a la actualización de datos equioi en tabla TUPREPAGO
+        	    	        	//Si la inserciï¿½n de linea/equipo fue exitosa, procedemos a la actualizaciï¿½n de datos equioi en tabla TUPREPAGO
         	    	        }else{resp="ERROR: INSERCION Y ACTUALIZACION FALLIDA";}
         	        }
         	        finally {
@@ -597,10 +583,10 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         		        boolean respuestaEJe = psl.execute();
         		        System.out.println("Respuesta Insert 1: "+respuestaEJe);
         		        
-        		        //Ejecutamos inserción linea            		        
+        		        //Ejecutamos inserciï¿½n linea            		        
         	    	        if (!respuestaEJe){
-        	    	        	logger.debug("Se insertó actualización de telefono del cliente: "+idCliente);
-        	    	        	//Si la inserción del cambio de telefono fue exitosa, procedemos a la actualización de datos vigentes
+        	    	        	logger.debug("Se insertï¿½ actualizaciï¿½n de telefono del cliente: "+idCliente);
+        	    	        	//Si la inserciï¿½n del cambio de telefono fue exitosa, procedemos a la actualizaciï¿½n de datos vigentes
         	    	        	try { 
         	    	        		
         	    	        		query2.append ("UPDATE TUPREPAGOZ SET TELEFONO=? WHERE IDCLIENTE = ?");
@@ -621,7 +607,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         	    	        	 finally {
         	    	             	psc.close();
         	    	             }
-        	    	        	//Si la inserción de linea/equipo fue exitosa, procedemos a la actualización de datos equioi en tabla TUPREPAGO
+        	    	        	//Si la inserciï¿½n de linea/equipo fue exitosa, procedemos a la actualizaciï¿½n de datos equioi en tabla TUPREPAGO
         	    	        }else{resp="ERROR: INSERCION Y ACTUALIZACION FALLIDA";}
         	        }
         	        finally {
@@ -631,7 +617,7 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
 	}
 	
 	public TelcelUpPrepagoVO tuConsultaCliente(Connection con, String idCliente) throws SQLException {
-    	logger.debug("Entrando a tuConsultaCliente (DAO) con IdCliente: "+idCliente);
+    	logger.debug("Entrando a tuConsultaCliente (DAO) con IdCliente: {}", LogUtils.sanitize(idCliente));
 
         TelcelUpPrepagoVO equipo = null;
         StringBuffer query = new StringBuffer();
@@ -644,10 +630,10 @@ public class TelcelUpPrepagoDAO extends CommandDAO {
         try {
 	        ps = con.prepareStatement(query.toString());    	        
 	        ps.setString(1, idCliente);
-	        logger.debug("tuConsultaCliente(): " +query.toString() + " -- Valores: " + idCliente );
+	        logger.debug("tuConsultaCliente() ejecutada para IdCliente: {}", LogUtils.sanitize(idCliente));
 	        
 	        rs = ps.executeQuery();
-	        logger.debug("SE EJECUTÓ QUERY");
+	        logger.debug("SE EJECUTï¿½ QUERY");
 	        while (rs.next()) {
 	        	equipo = new TelcelUpPrepagoVO();  	        		        	
  	        	equipo.setLineaCliente(rs.getString("TELEFONO"));

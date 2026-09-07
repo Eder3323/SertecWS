@@ -9,7 +9,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.telcel.gscrm.dicrm.sertec.util.DateUtil;
@@ -26,22 +27,22 @@ public class ComentariosDAO extends CommandDAO {
      * @param con , la conexion a utilizar
      * @param vo , El comentario a insertar
      * @return Object que contiene un string con el No. de folio insertado
-     * @throws SQLException Excepción de Sql
-     * @throws NullPointerException Excepción de para validar nulos
+     * @throws SQLException Excepciï¿½n de Sql
+     * @throws NullPointerException Excepciï¿½n de para validar nulos
      */
     public Object insertar(Connection con, Object vo) throws SQLException, NullPointerException {
         logger.debug("Entra a insertar()");
 
         ComentarioVO comentarioVO = (ComentarioVO) vo;
         logger.debug("VO: " + comentarioVO);
-        logger.debug("Folio: " + comentarioVO.getFolio());
-        logger.debug("Comentarios: " + comentarioVO.getDescripcion());
-        logger.debug("Usuario: " + comentarioVO.getUsuarioCrea());
+		logger.debug("Folio:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: comentarioVO.getFolio()]");
+		logger.debug("Comentarios:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: comentarioVO.getDescripcion()]");
+		logger.debug("Usuario:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: comentarioVO.getUsuarioCrea()]");
 
         PreparedStatement ps = null;
         boolean indicadorInsert = false;
         Date fecha = DateUtil.getFechaActualDate(comentarioVO.getDiferenciaHoraria());
-        logger.debug("datos en insercón de comentario:"+fecha+comentarioVO.getDiferenciaHoraria());
+        logger.debug("datos en insercï¿½n de comentario:"+fecha+comentarioVO.getDiferenciaHoraria());
         try {
 	        String sqlInsertaComentario = 
 	            "INSERT INTO COMENTARIOS ( FOLIO, FECHA, DESCRIPCION, USUARIOCREA ) VALUES (?,?,?,? )";
@@ -51,12 +52,8 @@ public class ComentariosDAO extends CommandDAO {
 	                comentarioVO.getDiferenciaHoraria())), Timestamp.class);
 	        agregarPs(3, ps, comentarioVO.getDescripcion(), String.class);
 	        agregarPs(4, ps, comentarioVO.getUsuarioCrea(), String.class);
-	
-	        logger.debug("Query de Insert de Comentarios: " + sqlInsertaComentario + 
-	            " -- Valores: " + comentarioVO.getFolio() + ", " + 
-	            new java.sql.Date(DateUtil.getFechaActualMillis(comentarioVO.getDiferenciaHoraria())) +
-	            ", " + comentarioVO.getDescripcion() +
-	            ", " + comentarioVO.getUsuarioCrea());
+
+			logger.debug("Insert Comentario:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: comentarioVO.getFolio(), DateUtil.getFechaActualMillis(comentarioVO.getDiferenciaHoraria()), comentarioVO.getUsuarioCrea(), comentarioVO.getDescripcion().length()]");
 	        
 	        ps.executeUpdate();
         } 

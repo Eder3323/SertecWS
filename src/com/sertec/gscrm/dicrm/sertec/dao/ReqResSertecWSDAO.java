@@ -23,19 +23,19 @@ public class ReqResSertecWSDAO extends CommandDAO {
         logger.debug("Entra a insertar()");
 
         ReqResSertecWSVO reqResSertecWSVO = (ReqResSertecWSVO) vo;
-        logger.debug("VO: " + reqResSertecWSVO);
-        logger.debug("tipoFolioSertec: " + reqResSertecWSVO.getTipoFolioSertec());
-        logger.debug("ipServer: " + reqResSertecWSVO.getIpServer());
-        logger.debug("metodo: " + reqResSertecWSVO.getMetodo());
-        logger.debug("request: " + reqResSertecWSVO.getRequest());
-        logger.debug("response: " + reqResSertecWSVO.getResponse());
+        logger.debug("VO ReqResSertecWS:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: reqResSertecWSVO]");
+        logger.debug("tipoFolioSertec:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: reqResSertecWSVO.getTipoFolioSertec()]");
+        logger.debug("ipServer:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: reqResSertecWSVO.getIpServer()]");
+        logger.debug("metodo:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: reqResSertecWSVO.getMetodo()]");
+        logger.debug("request:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: reqResSertecWSVO.getRequest()]");
+        logger.debug("response:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: reqResSertecWSVO.getResponse()]");
         
       
 
         PreparedStatement ps = null;
         boolean indicadorInsert = false;
         Date fecha = DateUtil.getFechaActualDate(reqResSertecWSVO.getDiferenciaHoraria());
-        logger.debug("datos en insercón de comentario:"+fecha+reqResSertecWSVO.getDiferenciaHoraria());
+        logger.debug("datos en insercï¿½n de comentario:"+fecha+reqResSertecWSVO.getDiferenciaHoraria());
         Timestamp ts = new Timestamp(DateUtil.getFechaActualMillis(reqResSertecWSVO.getDiferenciaHoraria()));
         try {
 	        String sqlInsertaReqRes = 
@@ -47,12 +47,8 @@ public class ReqResSertecWSDAO extends CommandDAO {
 	        agregarPs(4, ps, ts, Timestamp.class);
 	        agregarPs(5, ps, reqResSertecWSVO.getRequest(), String.class);
 	        agregarPs(6, ps, reqResSertecWSVO.getResponse(), String.class);
-	
-	        logger.debug("Query de Insert de sqlInsertaReqRes: " + sqlInsertaReqRes + 
-	            " -- Valores: " + reqResSertecWSVO.getTipoFolioSertec() + ", "  + reqResSertecWSVO.getIpServer() +  ", " + reqResSertecWSVO.getMetodo() +
-	            new java.sql.Date(DateUtil.getFechaActualMillis(reqResSertecWSVO.getDiferenciaHoraria())) +
-	            ", " + reqResSertecWSVO.getRequest() +
-	            ", " + reqResSertecWSVO.getResponse());
+
+            logger.debug("Query Insert ReqResSertecWS:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: sqlInsertaReqRes, tipoFolioSertec, ipServer, metodo, fechaActual, request, response]");
 	        
 	        ps.executeUpdate();
         } 

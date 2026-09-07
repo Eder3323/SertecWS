@@ -8,6 +8,7 @@ package com.telcel.gscrm.dicrm.sertec.sap.functions;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager; 
 import org.apache.logging.log4j.Logger;
@@ -70,7 +71,7 @@ public class SAPConnectionPool {
 	 */
 	public synchronized static JCO.Client getConexion(SAPLogonProperties settings) throws JCO.Exception{
 		JCO.Client respClient = null;
-		log.debug("Get Conexión JCO");
+		log.debug("Get Conexiï¿½n JCO");
 		try{
 			addPool(settings);
 		}catch(JCO.Exception e1){
@@ -78,9 +79,9 @@ public class SAPConnectionPool {
 		}
 		
 		
-		log.debug("regresa con configuración"); 
+		log.debug("regresa con configuraciï¿½n"); 
 		try {
-			log.debug("intenta obtener client" + settings.getEnv()); 
+
 			respClient = JCO.getClient(settings.getEnv());
 		} catch (Exception e) {
 			log.debug("Error al obtener client AbapException: " + e.getMessage()); 
@@ -138,7 +139,7 @@ public class SAPConnectionPool {
 	public static void addPool(SAPLogonProperties settings) throws JCO.Exception {
 		log.debug("addPool");		
 		String idAmbiente;
-		log.debug(settings.getEnv());	
+
 		if( StringUtils.isEmpty(settings.getEnv()) ){
 			LogManager.getLogger(SAPConnectionPool.class).debug("No se ha configurado " +
 				"un nombre de ambiente para pool de conexiones. Tomando valor " +
@@ -146,7 +147,8 @@ public class SAPConnectionPool {
 				idAmbiente = ID_POOL_GENERICO;
 		}else{
 			idAmbiente = settings.getEnv();
-			LogManager.getLogger(SAPConnectionPool.class).debug("Se conectara al ambiente: "+idAmbiente);
+			LogManager.getLogger(SAPConnectionPool.class)
+					.debug("SAPConnectionPool:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: idAmbiente]");
 		}
 							
 		
@@ -167,13 +169,13 @@ public class SAPConnectionPool {
 			JCO.getClientPoolManager().getPool(idAmbiente).setConnectionTimeout(Settings.CONNECTIONTIMEOUT_SAP);
 			JCO.getClientPoolManager().getPool(idAmbiente).setMaxWaitTime(Settings.MAXWAITTIME_SAP);
 			JCO.getClientPoolManager().getPool(idAmbiente).setTimeoutCheckPeriod(Settings.TIMEOUTCHECKPERIOD_SAP);
-		}	*/	
-		
-	
-		log.debug("INICIANDO ALTA DEL POOL " +
-				"PARA EL AMBIENTE: "+settings.getEnv()+" CON LOS SIGUIENTES DATOS: " +
-				settings.toString() + "Información especifica" + idAmbiente + settings.getConnections() + settings.getLogonProps());
-	
+		}	*/
+
+
+		log.debug("INICIANDO ALTA DEL POOL:: DATO NO IMPRIMIBLE POR VERACODE " +
+				"[variables omitidas: settings.getEnv(), settings.toString(), idAmbiente, settings.getConnections(), " +
+				"settings.getLogonProps()]");
+
 			log.debug("addcliente");						
 			try{
 				JCO.addClientPool(idAmbiente, settings.getConnections(), settings.getLogonProps());
@@ -209,7 +211,7 @@ public class SAPConnectionPool {
 			try {
 				addPool(settings);
 			} catch (Exception e) {
-				// TODO Bloque catch generado automáticamente
+				// TODO Bloque catch generado automï¿½ticamente
 				e.printStackTrace();
 			}
 		}
@@ -227,8 +229,9 @@ public class SAPConnectionPool {
 	public static void removePool(String idAmbiente) throws JCO.Exception{
 	    JCO.Pool pool = JCO.getClientPoolManager().getPool(idAmbiente);
 	    if( pool != null ){
-	        LogManager.getLogger(SAPConnectionPool.class).debug("Dando de baja pool "+idAmbiente);
-	        JCO.removeClientPool(idAmbiente);
+			LogManager.getLogger(SAPConnectionPool.class)
+					.debug("Dando de baja pool:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: idAmbiente]");
+			JCO.removeClientPool(idAmbiente);
 	    }
 	}
 
@@ -265,7 +268,7 @@ public class SAPConnectionPool {
 	    try {
 			addPool(settings);
 		} catch (Exception e) {
-			// TODO Bloque catch generado automáticamente
+			// TODO Bloque catch generado automï¿½ticamente
 			e.printStackTrace();
 		}
 	}

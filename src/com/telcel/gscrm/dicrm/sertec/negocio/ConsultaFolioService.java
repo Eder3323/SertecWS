@@ -4,7 +4,8 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.sertec.gscrm.dicrm.sertec.dao.BusquedaFolioDAO;
@@ -23,7 +24,7 @@ public class ConsultaFolioService extends CommandService {
      *
      * @param folio folioVO
      * @return List lista con los folios consultados 
-     * @throws ECACException Excepción de Ecac
+     * @throws ECACException Excepciï¿½n de Ecac
      */
     public List consultarFoliosBD(FolioVO folio) throws ECACException {
         logger.debug("Entra a consultarFoliosBD");
@@ -46,10 +47,7 @@ public class ConsultaFolioService extends CommandService {
         finally {
             try { if (consertec != null) consertec.close(); } catch (SQLException e) { e.printStackTrace(); }
         }
-        logger.debug("Lista generada: " +
-            (listFolios.isEmpty() ? ":( No se encontro nada..." :
-                                  (((FolioVO) listFolios.get(0)).getFolio() + ", el tamaño es: " +
-            listFolios.size())));
+        logger.debug("Lista generada:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: ((FolioVO) listFolios.get(0)).getFolio(), listFolios.size()]");
 
         return listFolios;
     }
@@ -74,11 +72,8 @@ public class ConsultaFolioService extends CommandService {
         } 
         finally {
             try { if (consertec != null) consertec.close(); } catch (SQLException e) { e.printStackTrace(); }
-        }
-        logger.debug("Lista generada: " +
-            (listFolios.isEmpty() ? ":( No se encontro nada..." :
-                                  (((FolioVO) listFolios.get(0)).getFolio() + ", el tamaño es: " +
-            listFolios.size())));
+        };
+        logger.debug("Lista generada:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: ((FolioVO) listFolios.get(0)).getFolio(), listFolios.size()]");
 
         return listFolios;
     }
@@ -103,10 +98,8 @@ public class ConsultaFolioService extends CommandService {
         finally {
             try { if (consertec != null) consertec.close(); } catch (SQLException e) { e.printStackTrace(); }
         }
-        logger.debug("Lista generada: " +
-            (listFolios.isEmpty() ? ":( No se encontro nada..." :
-                                  (((FolioVO) listFolios.get(0)).getFolio() + ", el tamaño es: " +
-            listFolios.size())));
+
+        logger.debug("Lista generada:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: ((FolioVO) listFolios.get(0)).getFolio(), listFolios.size()]");
 
         return listFolios;
     }

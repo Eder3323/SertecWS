@@ -518,32 +518,8 @@
 
       <typeMapping
         xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com"
-        qname="ns:DatVO"
-        type="java:com.telcel.gscrm.dicrm.sertec.vo.DatVO"
-        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
-        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
-        encodingStyle=""
-      />
-      <typeMapping
-        xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com"
-        qname="ns:TelcelUpPrepagoVO"
-        type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpPrepagoVO"
-        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
-        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
-        encodingStyle=""
-      />
-      <typeMapping
-        xmlns:ns="http://excepciones.sertec.dicrm.gscrm.telcel.com"
-        qname="ns:ECACException"
-        type="java:com.telcel.gscrm.dicrm.sertec.excepciones.ECACException"
-        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
-        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
-        encodingStyle=""
-      />
-      <typeMapping
-        xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com"
-        qname="ns:TelcelUpSiniestrosVO"
-        type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpSiniestrosVO"
+        qname="ns:TelcelUpClienteVO"
+        type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpClienteVO"
         serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
         deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
         encodingStyle=""
@@ -558,8 +534,32 @@
       />
       <typeMapping
         xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com"
-        qname="ns:TelcelUpClienteVO"
-        type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpClienteVO"
+        qname="ns:DatVO"
+        type="java:com.telcel.gscrm.dicrm.sertec.vo.DatVO"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://excepciones.sertec.dicrm.gscrm.telcel.com"
+        qname="ns:ECACException"
+        type="java:com.telcel.gscrm.dicrm.sertec.excepciones.ECACException"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com"
+        qname="ns:TelcelUpPrepagoVO"
+        type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpPrepagoVO"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="http://vo.sertec.dicrm.gscrm.telcel.com"
+        qname="ns:TelcelUpSiniestrosVO"
+        type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpSiniestrosVO"
         serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
         deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
         encodingStyle=""

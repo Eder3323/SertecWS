@@ -52,8 +52,8 @@ public class Conexion {
     private static void init() throws MissingResourceException {
         try {
             initCtx = new InitialContext();
-            //String dsSertecName = "jdbc/e-cac";//Desarrollo
-            String dsSertecName = "jdbc/sertec";//Producción
+            String dsSertecName = "jdbc/ecac";//Desarrollo
+            //String dsSertecName = "jdbc/sertec";//Producciï¿½n
             dsSertec = (DataSource) initCtx.lookup(dsSertecName);
             logger.debug("dsSertec:" + dsSertec);
         }
@@ -67,7 +67,7 @@ public class Conexion {
     /**
      * Obtiene una conexi&oacute;n del <code>DataSource</code> SERTEC,
      *  
-     * @return Una conexión a la base de datos, <code>null</code> si ocurre algún error.
+     * @return Una conexiï¿½n a la base de datos, <code>null</code> si ocurre algï¿½n error.
      */
     public static Connection getConnectionSertec() {
         Connection con = null;
@@ -86,7 +86,7 @@ public class Conexion {
     /**
      * Obtiene una conexi&oacute;n del <code>DataSource</code> SERTEC,
      *  
-     * @return Una conexión a la base de datos, <code>null</code> si ocurre algún error.
+     * @return Una conexiï¿½n a la base de datos, <code>null</code> si ocurre algï¿½n error.
      */
 //    public static Connection getConnectionInformix() {
 //        Connection con = null;

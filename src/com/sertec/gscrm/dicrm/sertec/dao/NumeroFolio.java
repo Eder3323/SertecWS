@@ -14,21 +14,21 @@ public class NumeroFolio extends CommandDAO{
     private static Logger logger = LogManager.getLogger(NumeroFolio.class);
 
     /**
-     * Método: getnumeroFolio
+     * Mï¿½todo: getnumeroFolio
      *
      * @param con : Conexion a la Base de Datos
-     * @param cac : Representa el numero del CAC donde se realizará la inserción
-     * @param region : Representa la Región del Cac
+     * @param cac : Representa el numero del CAC donde se realizarï¿½ la inserciï¿½n
+     * @param region : Representa la Regiï¿½n del Cac
      *
      * @return Regresa el numero de folio generado en una string
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public String getNumeroFolio(Connection con, String cac, String region)
         throws SQLException {
-        logger.debug("Entrando al método getNumeroFolio()");
+        logger.debug("Entrando al mï¿½todo getNumeroFolio()");
 
-        // Inicialización de variables
+        // Inicializaciï¿½n de variables
         String strFolio = null;
         PreparedStatement ps = null;
         ResultSet rs = null;
@@ -53,15 +53,13 @@ public class NumeroFolio extends CommandDAO{
         ps = con.prepareStatement(sqlConsulta.toString());
         agregarPs(1, ps, cac, String.class);
 
-        logger.debug("getNumeroFolio() -- Consulta de consecutivo: " + sqlConsulta.toString());
-        logger.debug("getNumeroFolio() -- Valores: " + cac + ", " + region);
         rs = ps.executeQuery();
         
         while (rs.next()) {
 
             //Primera parte del Folio
             strFolio = rs.getString("CVEOFICINADEVENTAS");
-            //Validación de la longitud del MES
+            //Validaciï¿½n de la longitud del MES
             if (rs.getString("MESBASE").length() < 2) {
                 strFolio = strFolio + "0" + rs.getString("MESBASE");
             } 
@@ -74,9 +72,7 @@ public class NumeroFolio extends CommandDAO{
             //Valida que el mes actual sea igual al mes de la tabla
             String strMesBase = null; 
             //Variables de Ayuda
-            logger.debug("CAMPO MESBASE: " + rs.getString("MESBASE"));
-            logger.debug("CAMPO MES: " + rs.getString("MES"));
-            
+
             if (rs.getString("MESBASE").toString().startsWith("0")) {
                 strMesBase = rs.getString("MESBASE").substring(1);
             }
@@ -94,19 +90,21 @@ public class NumeroFolio extends CommandDAO{
         }
         if (rs != null) rs.close();
         ps.close();
-        logger.debug("Valor del consecutivo: " + strFolio);
-
+        if (strFolio == null) {
+            logger.debug("getNumeroFolio() - No existe registro en CATSOFICINADEVENTAS para CAC ::" +
+                    " DATO NO IMPRIMIBLE POR VERACODE [variable omitida: cac, region]");
+        }
         return strFolio;
     }
 
     /**
-     * Método: setConsecutivo Actualiza el campo de consecutivo y mes de la Tabla CAC
+     * Mï¿½todo: setConsecutivo Actualiza el campo de consecutivo y mes de la Tabla CAC
      *
      * @param con : Conexion a la Base de Datos
-     * @param numFolio : número de folio generado 
+     * @param numFolio : nï¿½mero de folio generado 
      *
-     * @return Regresa si la operación fue exitosa (True)
-     * @throws SQLException Excepción de Sql
+     * @return Regresa si la operaciï¿½n fue exitosa (True)
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public boolean setConsecutivo(Connection con, String numFolio)
         throws SQLException {
@@ -123,7 +121,7 @@ public class NumeroFolio extends CommandDAO{
         int intResp = 0;
         boolean booRes = false;
 
-        //Separación de los campos que tiene el folio
+        //Separaciï¿½n de los campos que tiene el folio
         strRegion = numFolio.substring(0, 2);
         strCac = numFolio.substring(0, 4);
         strMes = numFolio.substring(4, 6);
@@ -134,7 +132,6 @@ public class NumeroFolio extends CommandDAO{
         sqlUpdate.append(" UPDATE CATSOFICINADEVENTAS  SET CONSECUTIVO = ?, MES = ? ");
         sqlUpdate.append(" WHERE CVEOFICINADEVENTAS = ? ");
         
-        logger.debug("setConsecutivo() - Update de consecutivo: " + sqlUpdate.toString());
 
         ps = con.prepareStatement(sqlUpdate.toString());
         
@@ -142,9 +139,6 @@ public class NumeroFolio extends CommandDAO{
         agregarPs(2, ps, intMesFinal, Integer.class);
         agregarPs(3, ps, strCac, String.class);
 
-        logger.debug("setConsecutivo() - sql: " + sqlUpdate.toString() + " -- Valores: " +
-            strConsecutivo + ", " + intMesFinal + ", " + strCac + ", " + strRegion);
-        
         //Realiza el update a la tabla de Centros 
         intResp = ps.executeUpdate();
         logger.debug("Termina el Metodo setConsecutivo()");
@@ -158,12 +152,12 @@ public class NumeroFolio extends CommandDAO{
     }
 
     /**
-     * Método: getConsecutivo Arma el consecutivo con la longitud de 5
+     * Mï¿½todo: getConsecutivo Arma el consecutivo con la longitud de 5
      *
      * @param consecutivo : Numero de consecutivo
      *
      * @return Regresa el consecutivo en formac de cadena
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public String getConsecutivo(int consecutivo) throws SQLException {
         // Declaracion de Variables
@@ -172,7 +166,7 @@ public class NumeroFolio extends CommandDAO{
         int ltemp;
         int ltemp2 = 0;
         String strCons = "";
-        logger.debug("CONSECUTIVO PRIMERO: " + consecutivo);
+
 
         //Aumenta el consecutivo
         intCons = consecutivo + 1;
@@ -188,7 +182,7 @@ public class NumeroFolio extends CommandDAO{
             ltemp2++;
         }
 
-        logger.debug("CONSECUTIVO: " + (strCons + intCons));
+
         return strCons + intCons;
     }
 }

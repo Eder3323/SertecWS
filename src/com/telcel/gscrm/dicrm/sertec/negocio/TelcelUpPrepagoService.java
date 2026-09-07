@@ -17,54 +17,55 @@ import com.telcel.gsa.dsaf.imeiccidws.ws.ConsultaIccidImeiProxy;
 import com.telcel.gsa.dsaf.imeiccidws.ws.ConsultaIccidImeiSoapBindingStub;
 import com.telcel.gscrm.dicrm.sertec.excepciones.ECACException;
 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
 import com.telcel.gscrm.dicrm.sertec.util.Settings;
 import com.telcel.gscrm.dicrm.sertec.vo.OficinaDeVenta;
 import com.telcel.gscrm.dicrm.sertec.vo.TelcelUpPrepagoVO;
 /**
- * @author Francisco Chávez Echeverría VEAXXDS
+ * @author Francisco Chï¿½vez Echeverrï¿½a VEAXXDS
  * @version .
  *
  * @since 07/10/2019
  */
 public class TelcelUpPrepagoService extends CommandService {
 
-    //Declaración de Variables
+    //Declaraciï¿½n de Variables
     private static Logger logger = LogManager.getLogger(TelcelUpPrepagoService.class);
     private TelcelUpPrepagoDAO telcelUpPrepagoDAO = new TelcelUpPrepagoDAO();
   	
   	/**
-	 * @author Joaquín Meraz Alcántar VEAXXDP
+	 * @author Joaquï¿½n Meraz Alcï¿½ntar VEAXXDP
 	 * @version 1.0
 	 * @throws SQLException 
 	 *
 	 * @since 27/12/2019
 	 */
   	
-    //Este método efectua todas las validaciones pertinentes previo a autorizar TUP en posventa
+    //Este mï¿½todo efectua todas las validaciones pertinentes previo a autorizar TUP en posventa
   	public String validacionesTUP(TelcelUpPrepagoVO tup) throws SQLException {
   		String resp="";
 		logger.debug("VALIDANDO: Periodo 30 dias.");
 		//DEBE CORREGIRSE, solo se puso porque en desarrollo no hay permisos para leer la fechadeActivacion
 		String enTiempo=expiracionCandidatoTUP(tup.getFechaActivacionString());		
 		
-		if (enTiempo=="EN TIEMPO"){
+		if ("EN TIEMPO".equals(enTiempo)){
 			logger.debug("CORRECTO: Equipo dentro del periodo de 30 dias.");
 			logger.debug("VALIDANDO: Sin folios previos al dia de hoy en SERTEC.");
-			//Está en el periodo válido, procedemos a validar folios de los últimos 30 dias.
+			//Estï¿½ en el periodo vï¿½lido, procedemos a validar folios de los ï¿½ltimos 30 dias.
 			int foliosMes= foliosMesTU(tup.getEsnImei(), tup.getFechaActivacionString());
 			if(foliosMes==0){
 				logger.debug("CORRECTO: Equipo sin Folios Sertec Previos a Hoy.");
 				logger.debug("VALIDANDO: Existencia de FolioSertec con el IMEI asociado a la LINEA fechado HOY.");
-				//No cuenta con foliosSERTEC desde su activación y hasta ayer, proceder a validar un folioSertec de hoy
+				//No cuenta con foliosSERTEC desde su activaciï¿½n y hasta ayer, proceder a validar un folioSertec de hoy
 				String folio = foliosHoy(tup.getEsnImei());
 				if (folio!=null && !folio.equals("")){
-					logger.debug("CORRECTO: Existe un folio emitido hoy asociado al IMEI. "+folio);
+					logger.debug("Folio existente para IMEI en dÃ­a actual:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folio]");
 					tup.setFolioSertec(folio);
-					logger.debug("VALIDANDO: VistoBueno del FolioSertecHoy para aplicación de TelcelUp.");
-					//Verificamos que SERTEC dio seguimiento a folioRevisión para TelcelUp
+					logger.debug("VALIDANDO: VistoBueno del FolioSertecHoy para aplicaciï¿½n de TelcelUp.");
+					//Verificamos que SERTEC dio seguimiento a folioRevisiï¿½n para TelcelUp
 					String aprobacionTUP = checkAprobatorio(tup.getFolioSertec());
 					if (aprobacionTUP.startsWith("1")){
-						//Cumplió satisfactoriamente con todas las validaciones. 
+						//Cumpliï¿½ satisfactoriamente con todas las validaciones. 
 						 	//Integridad de Datos Cliente y Equipo.
 							//Validaciones
 						logger.debug("CORRECTO: Usuario aprobado para TelcelUp Prepago.");
@@ -72,32 +73,32 @@ public class TelcelUpPrepagoService extends CommandService {
 					}
 					else if (aprobacionTUP.startsWith("0")){
 						logger.debug("ERROR: El folio no tuvo seguimiento como TelcelUp Prepago");						
-						//7 " MensajeService: El folio aún no ha recibido seguimiento TelcelUp Prepago"};
+						//7 " MensajeService: El folio aï¿½n no ha recibido seguimiento TelcelUp Prepago"};
 						resp = "7";	
 					} 
 					else{
 						logger.debug("ERROR: Usuario rechazado para TelcelUp Prepago.");
-						//6 " MensajeService: SERTEC no aprobó TelcelUP para el equipo"
+						//6 " MensajeService: SERTEC no aprobï¿½ TelcelUP para el equipo"
 						resp = "6"+aprobacionTUP.substring(1);
 						}
 				}
 				else{
 					//El equipo no cuenta con un Folio SERTEC de hoy.
 					logger.debug("ERROR: No existe un folio emitido hoy asociado al IMEI.");
-					//5 " MensajeService: El equipo necesita un folio SERTEC del día de hoy"
+					//5 " MensajeService: El equipo necesita un folio SERTEC del dï¿½a de hoy"
 					resp = "5";
 				}	
 			}
 			else{
-				//No cumple con el criterio de 0 incidentes de Servicio Técnico en el último mes.
+				//No cumple con el criterio de 0 incidentes de Servicio Tï¿½cnico en el ï¿½ltimo mes.
 				//resp=rechazadoTUPrepago(errorTUP[0],errorTUP[1],errorTUP[4]+foliosMes);
 				logger.debug("ERROR: Equipo con Folios SERTEC previos a hoy.");
-				//4 " MensajeService: El equipo ya recibió Servicio Técnico en el último mes"
+				//4 " MensajeService: El equipo ya recibiï¿½ Servicio Tï¿½cnico en el ï¿½ltimo mes"
 				resp = "4"+Integer.toString(foliosMes);
 			}
 		}
 		else {
-			//No cumple con los 30 dias de límite para ActivacionPosventa
+			//No cumple con los 30 dias de lï¿½mite para ActivacionPosventa
 			//resp=rechazadoTUPrepago(errorTUP[0],errorTUP[1],errorTUP[3]+expiracion);
 			logger.debug("ERROR: Equipo fuera del periodo de 30 dias.");
 			//3 "MensajeService: Fuera del periodo de 30 dias."
@@ -108,12 +109,11 @@ public class TelcelUpPrepagoService extends CommandService {
 		return resp;
 	}
 
-  	//Valida periodo de maximo 30 dias posteriores a la activación
+  	//Valida periodo de maximo 30 dias posteriores a la activaciï¿½n
   	public String expiracionCandidatoTUP(String fechaActivacionIMEI){
   		String expiracion="";
   		String ahora="";
-  		logger.debug("Entrando a expiracionCandidatoTUP (Service) con FechaActivacionIMEI: "+fechaActivacionIMEI);
-  		
+		logger.debug("expiracionCandidatoTUP:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: fechaActivacionIMEI]");
   		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
   		Calendar fechalimite = Calendar.getInstance();
   		Calendar hoy = Calendar.getInstance();
@@ -123,15 +123,13 @@ public class TelcelUpPrepagoService extends CommandService {
   		}catch(ParseException e){
   			e.printStackTrace();
   		 }
-  			//Añadimos 31 dias a partir de la fecha de activación. significa al 31 expira, el 30 aun en periodo
-  			//Sería la fecha límite de contratación 
+  			//Aï¿½adimos 31 dias a partir de la fecha de activaciï¿½n. significa al 31 expira, el 30 aun en periodo
+  			//Serï¿½a la fecha lï¿½mite de contrataciï¿½n 
   		fechalimite.add(Calendar.DAY_OF_MONTH, 31);  
   	
   		expiracion = sdf.format(fechalimite.getTime());
   		ahora= sdf.format(hoy.getTime());
-  		logger.debug("Fecha de activación: "+fechaActivacionIMEI);
-  		logger.debug("Fecha de expiración: "+expiracion);
-  		logger.debug("Fecha de hoy: "+ahora);
+		logger.debug("Fechas calculadas:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: fechaActivacionIMEI, expiracion, ahora]");
 
   		int filtroMes= fechalimite.compareTo(hoy);
   		
@@ -145,8 +143,8 @@ public class TelcelUpPrepagoService extends CommandService {
   	
   	//Valida que el equipo no cuente con folios previos a hoy
   	public int foliosMesTU(String imei, String fechaActivacion) throws SQLException {
-		logger.debug("Entrando a foliosMesTU (Service) con IMEI: "+imei);
-			//fechaActivacion="02/01/2020";
+		logger.debug("foliosMesTU:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: imei]");
+		//fechaActivacion="02/01/2020";
 			Connection connection = null;
 			int conteo = 0;
 			try {
@@ -166,7 +164,7 @@ public class TelcelUpPrepagoService extends CommandService {
   	
   	//Valida y devuelve el folio asociado que debe existir hoy
   	public String foliosHoy(String imei) throws SQLException {
-			logger.debug("Entrando a foliosHoy (Service) con IMEI: "+imei);
+		logger.debug("foliosHoy:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: imei]");
 				Connection connection = null;
 				String folio = null;
 				try {
@@ -184,10 +182,10 @@ public class TelcelUpPrepagoService extends CommandService {
 			return folio;
 	}
   	
-  	//Valida que SERTEC dio seguimiento como TUP y la Aprobación o Rechazo que da
+  	//Valida que SERTEC dio seguimiento como TUP y la Aprobaciï¿½n o Rechazo que da
 	public String checkAprobatorio(String folioSertec) throws SQLException {
-		// TODO Apéndice de método generado automáticamente
-					logger.debug("Entrando a checkAprobatorio (Service) con folioSertec: "+folioSertec);
+		// TODO Apï¿½ndice de mï¿½todo generado automï¿½ticamente
+		logger.debug("checkAprobatorio entrada:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioSertec]");
 						Connection connection = null;
 						String estatus = null;
 						try {
@@ -197,7 +195,7 @@ public class TelcelUpPrepagoService extends CommandService {
 						}
 						try {
 							estatus=telcelUpPrepagoDAO.checkFolio(connection, folioSertec);
-							logger.debug("Saliendo de checkAprobatorio (Service) con Estatus de ServicioTecnico: "+estatus);
+							logger.debug("checkAprobatorio salida:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: estatus]");
 						} finally {
 								if (connection != null)
 									connection.close();	
@@ -206,10 +204,10 @@ public class TelcelUpPrepagoService extends CommandService {
 
 	}
 	
-	//Este método devuelve todos los datos de un registro de TELCEL UP, activo o inactivo
+	//Este mï¿½todo devuelve todos los datos de un registro de TELCEL UP, activo o inactivo
   	public TelcelUpPrepagoVO tuConsultaLinea(String linea) throws SQLException {
-		// TODO Apéndice de método generado automáticamente
-			logger.debug("Entrando a tuConsultaLinea (Service) con linea: "+linea);
+		// TODO Apï¿½ndice de mï¿½todo generado automï¿½ticamente
+		logger.debug("tuConsultaLinea entrada:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: linea]");
 				Connection connection = null;
 				TelcelUpPrepagoVO tup = null;
 				try {
@@ -219,7 +217,7 @@ public class TelcelUpPrepagoService extends CommandService {
 				}
 				try {
 					tup=telcelUpPrepagoDAO.tuConsultaLinea(connection, linea);
-					logger.debug("Saliendo de tuConsultaLinea (Service) con linea: "+linea+" y IMEI: "+tup.getEsnImei());
+					logger.debug("tuConsultaLinea resultado:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: linea, IMEI]");
 				} finally {
 						if (connection != null)
 							connection.close();	
@@ -227,9 +225,9 @@ public class TelcelUpPrepagoService extends CommandService {
 			return tup;
 	}
 
-  	//Este método permite la inserción de un nuevo cliente TUP
+  	//Este mï¿½todo permite la inserciï¿½n de un nuevo cliente TUP
 	public String tuInsertaLinea(TelcelUpPrepagoVO equipo) throws SQLException {
-		// TODO Apéndice de método generado automáticamente
+		// TODO Apï¿½ndice de mï¿½todo generado automï¿½ticamente
 					logger.debug("Entrando a tuInsertaLinea (Service) con TUprepago completo: ");
 						Connection connection = null;
 						
@@ -258,9 +256,9 @@ public class TelcelUpPrepagoService extends CommandService {
 	}
 
 	
-	//Este método permite la inserción de un nuevo cliente TUP
+	//Este mï¿½todo permite la inserciï¿½n de un nuevo cliente TUP
 		public String tuBajaLinea(TelcelUpPrepagoVO equipo) throws SQLException {
-			// TODO Apéndice de método generado automáticamente
+			// TODO Apï¿½ndice de mï¿½todo generado automï¿½ticamente
 						logger.debug("Entrando a tuBajaLinea (Service) con TUprepago completo: ");
 							Connection connection = null;
 							String ejecucion = "BAJA FALLIDA";
@@ -289,7 +287,7 @@ public class TelcelUpPrepagoService extends CommandService {
 		
 		
 		public String tuCambioImei(TelcelUpPrepagoVO equipoV, String imeiNuevo, TelcelUpPrepagoVO equipoN) throws SQLException {
-			// TODO Apéndice de método generado automáticamente
+			// TODO Apï¿½ndice de mï¿½todo generado automï¿½ticamente
 						logger.debug("Entrando a tuCambioImei (Service) con TUprepago completo: ");
 							Connection connection = null;		
 							String resp = "";
@@ -311,7 +309,7 @@ public class TelcelUpPrepagoService extends CommandService {
 							return resp;
 		}
 		public String tuCambioLinea(Integer idCliente, String telefono) throws SQLException {
-			// TODO Apéndice de método generado automáticamente
+			// TODO Apï¿½ndice de mï¿½todo generado automï¿½ticamente
 						logger.debug("Entrando a tuCambioLinea (Service) con TUprepago completo: ");
 							Connection connection = null;		
 							String resp = "";
@@ -334,8 +332,8 @@ public class TelcelUpPrepagoService extends CommandService {
 		}
 		
 		public TelcelUpPrepagoVO tuConsultaIdCliente(String idCliente) throws SQLException {
-			// TODO Apéndice de método generado automáticamente
-				logger.debug("Entrando a tuConsultaIdCliente (Service) con linea: "+idCliente);
+			// TODO Apï¿½ndice de mï¿½todo generado automï¿½ticamente
+			logger.debug("tuConsultaIdCliente salida:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: idCliente]");
 					Connection connection = null;
 					TelcelUpPrepagoVO tup = null;
 					try {
@@ -345,7 +343,7 @@ public class TelcelUpPrepagoService extends CommandService {
 					}
 					try {
 						tup=telcelUpPrepagoDAO.tuConsultaCliente(connection, idCliente);
-						logger.debug("Saliendo de tuConsultaIdCliente (Service) con linea: "+idCliente+" y IMEI: "+tup.getEsnImei());
+						logger.debug("Saliendo de tuConsultaIdCliente (Service) con linea + IMEI:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: idCliente, tup.getEsnImei()]");
 					} finally {
 							if (connection != null)
 								connection.close();	

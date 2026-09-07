@@ -1115,529 +1115,9 @@ Built on Apr 22, 2006 (06:55:48 PDT)-->
   </schema>
  </wsdl:types>
 
-   <wsdl:message name="consultaFolioByEsnImeiRequest">
-
-      <wsdl:part element="impl:consultaFolioByEsnImei" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="solicitaEquipoSertecRequest">
-
-      <wsdl:part element="impl:solicitaEquipoSertec" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="entregaEquipoSertecRequest">
-
-      <wsdl:part element="impl:entregaEquipoSertec" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="recibeEquiposRequest">
-
-      <wsdl:part element="impl:recibeEquipos" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="returnVersionResponse">
-
-      <wsdl:part element="impl:returnVersionResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaBasicaBESResponse">
-
-      <wsdl:part element="impl:consultaBasicaBESResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaIMEIResponse">
-
-      <wsdl:part element="impl:consultaIMEIResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuCambioLineaRequest">
-
-      <wsdl:part element="impl:tuCambioLinea" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="avanzaFolioSertecResponse">
-
-      <wsdl:part element="impl:avanzaFolioSertecResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaIMEIRequest">
-
-      <wsdl:part element="impl:consultaIMEI" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaPreFolioDesbloqueoSertecRequest">
-
-      <wsdl:part element="impl:creaPreFolioDesbloqueoSertec" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaParaEditarRequest">
-
-      <wsdl:part element="impl:consultaParaEditar" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="getDatosTelcelUpPreByImeiResponse">
-
-      <wsdl:part element="impl:getDatosTelcelUpPreByImeiResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="editaFolioSertecResponse">
-
-      <wsdl:part element="impl:editaFolioSertecResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="insertaCMTResponse">
-
-      <wsdl:part element="impl:insertaCMTResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="editaFolioSertecRequest">
-
-      <wsdl:part element="impl:editaFolioSertec" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuInsertaLineaRequest">
-
-      <wsdl:part element="impl:tuInsertaLinea" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="insertaComentarioFolioResponse">
-
-      <wsdl:part element="impl:insertaComentarioFolioResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="entregaEquipoSertecResponse">
-
-      <wsdl:part element="impl:entregaEquipoSertecResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuBajaLineaResponse">
-
-      <wsdl:part element="impl:tuBajaLineaResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultarEsnImeiEnvioCorreoResponse">
-
-      <wsdl:part element="impl:consultarEsnImeiEnvioCorreoResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaFolioSertecInRequest">
-
-      <wsdl:part element="impl:creaFolioSertecIn" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="cancelaFolioSertecResponse">
-
-      <wsdl:part element="impl:cancelaFolioSertecResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFechasEnvioCorreoResponse">
-
-      <wsdl:part element="impl:consultaFechasEnvioCorreoResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="cambioIMEIRequest">
-
-      <wsdl:part element="impl:cambioIMEI" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="marcaModeloSAPRequest">
-
-      <wsdl:part element="impl:marcaModeloSAP" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaBasicaBESRequest">
-
-      <wsdl:part element="impl:consultaBasicaBES" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuConsultaPaperlessResponse">
-
-      <wsdl:part element="impl:tuConsultaPaperlessResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaGeneralResponse">
-
-      <wsdl:part element="impl:consultaGeneralResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFechasEnvioCorreoRequest">
-
-      <wsdl:part element="impl:consultaFechasEnvioCorreo" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaObjDatRequest">
-
-      <wsdl:part element="impl:creaObjDat" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaFolioSertecResponse">
-
-      <wsdl:part element="impl:creaFolioSertecResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="returnVersionRequest">
-
-      <wsdl:part element="impl:returnVersion" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="ingresaEquipoSertecResponse">
-
-      <wsdl:part element="impl:ingresaEquipoSertecResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaComentariosResponse">
-
-      <wsdl:part element="impl:consultaComentariosResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuConsultaLineaRequest">
-
-      <wsdl:part element="impl:tuConsultaLinea" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioEnvioCorreoRequest">
-
-      <wsdl:part element="impl:consultaFolioEnvioCorreo" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="cambioIMEIResponse">
-
-      <wsdl:part element="impl:cambioIMEIResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="marcaModeloSAPResponse">
-
-      <wsdl:part element="impl:marcaModeloSAPResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuConsultasResponse">
-
-      <wsdl:part element="impl:tuConsultasResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
    <wsdl:message name="recibeEquiposResponse">
 
       <wsdl:part element="impl:recibeEquiposResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioHistRequest">
-
-      <wsdl:part element="impl:consultaFolioHist" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuCambioLineaResponse">
-
-      <wsdl:part element="impl:tuCambioLineaResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="validaGarantiaResponse">
-
-      <wsdl:part element="impl:validaGarantiaResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaMarcasRequest">
-
-      <wsdl:part element="impl:consultaMarcas" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="devolucionEquipoRequest">
-
-      <wsdl:part element="impl:devolucionEquipo" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuCambioEquipoRequest">
-
-      <wsdl:part element="impl:tuCambioEquipo" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaParaEditarResponse">
-
-      <wsdl:part element="impl:consultaParaEditarResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuConsultaLineaResponse">
-
-      <wsdl:part element="impl:tuConsultaLineaResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuInsertaLineaResponse">
-
-      <wsdl:part element="impl:tuInsertaLineaResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="devolucionEquipoResponse">
-
-      <wsdl:part element="impl:devolucionEquipoResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="recargaVariablesResponse">
-
-      <wsdl:part element="impl:recargaVariablesResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaFolioSertecBESResponse">
-
-      <wsdl:part element="impl:creaFolioSertecBESResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioEnvioCorreoResponse">
-
-      <wsdl:part element="impl:consultaFolioEnvioCorreoResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaOficinasDeVentaRequest">
-
-      <wsdl:part element="impl:consultaOficinasDeVenta" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaFolioSertecRequest">
-
-      <wsdl:part element="impl:creaFolioSertec" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="ingresaEquipoSertecRequest">
-
-      <wsdl:part element="impl:ingresaEquipoSertec" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioByEsnImeiResponse">
-
-      <wsdl:part element="impl:consultaFolioByEsnImeiResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="recargaVariablesRequest">
-
-      <wsdl:part element="impl:recargaVariables" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="validaGarantiaRequest">
-
-      <wsdl:part element="impl:validaGarantia" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuConsultaEquipoSAPRequest">
-
-      <wsdl:part element="impl:tuConsultaEquipoSAP" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="insertaComentarioFolioRequest">
-
-      <wsdl:part element="impl:insertaComentarioFolio" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultarEsnImeiEnvioCorreoRequest">
-
-      <wsdl:part element="impl:consultarEsnImeiEnvioCorreo" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioSertecRequest">
-
-      <wsdl:part element="impl:consultaFolioSertec" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="updateStatusToFolioSmartResponse">
-
-      <wsdl:part element="impl:updateStatusToFolioSmartResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="cancelacionProductoRequest">
-
-      <wsdl:part element="impl:cancelacionProducto" name="parameters">
 
       </wsdl:part>
 
@@ -1651,193 +1131,33 @@ Built on Apr 22, 2006 (06:55:48 PDT)-->
 
    </wsdl:message>
 
-   <wsdl:message name="consultaMarcasResponse">
+   <wsdl:message name="recargaVariablesRequest">
 
-      <wsdl:part element="impl:consultaMarcasResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaObjDatResponse">
-
-      <wsdl:part element="impl:creaObjDatResponse" name="parameters">
+      <wsdl:part element="impl:recargaVariables" name="parameters">
 
       </wsdl:part>
 
    </wsdl:message>
 
-   <wsdl:message name="consultaMarcasXMLRequest">
+   <wsdl:message name="consultaFechasEnvioCorreoResponse">
 
-      <wsdl:part element="impl:consultaMarcasXML" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioBESResponse">
-
-      <wsdl:part element="impl:consultaFolioBESResponse" name="parameters">
+      <wsdl:part element="impl:consultaFechasEnvioCorreoResponse" name="parameters">
 
       </wsdl:part>
 
    </wsdl:message>
 
-   <wsdl:message name="avanzaFolioSertecRequest">
+   <wsdl:message name="ingresaEquipoSertecRequest">
 
-      <wsdl:part element="impl:avanzaFolioSertec" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioSertecResponse">
-
-      <wsdl:part element="impl:consultaFolioSertecResponse" name="parameters">
+      <wsdl:part element="impl:ingresaEquipoSertec" name="parameters">
 
       </wsdl:part>
 
    </wsdl:message>
 
-   <wsdl:message name="obtenerComentariosFolioRequest">
+   <wsdl:message name="consultarEsnImeiEnvioCorreoRequest">
 
-      <wsdl:part element="impl:obtenerComentariosFolio" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="insertaCMTRequest">
-
-      <wsdl:part element="impl:insertaCMT" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="ECACException">
-
-      <wsdl:part element="impl:fault" name="fault">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaFolioSertecInResponse">
-
-      <wsdl:part element="impl:creaFolioSertecInResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuCambioEquipoResponse">
-
-      <wsdl:part element="impl:tuCambioEquipoResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="solicitaEquipoSertecResponse">
-
-      <wsdl:part element="impl:solicitaEquipoSertecResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaFolioSertecBESRequest">
-
-      <wsdl:part element="impl:creaFolioSertecBES" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioPDFResponse">
-
-      <wsdl:part element="impl:consultaFolioPDFResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaComentariosRequest">
-
-      <wsdl:part element="impl:consultaComentarios" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="obtenerComentariosFolioResponse">
-
-      <wsdl:part element="impl:obtenerComentariosFolioResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioHistResponse">
-
-      <wsdl:part element="impl:consultaFolioHistResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuBajaLineaRequest">
-
-      <wsdl:part element="impl:tuBajaLinea" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="getCatalogoMarcasRequest">
-
-      <wsdl:part element="impl:getCatalogoMarcas" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaGeneralRequest">
-
-      <wsdl:part element="impl:consultaGeneral" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuConsultasRequest">
-
-      <wsdl:part element="impl:tuConsultas" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaFolioSertecDesbloqueoResponse">
-
-      <wsdl:part element="impl:creaFolioSertecDesbloqueoResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaOficinasDeVentaResponse">
-
-      <wsdl:part element="impl:consultaOficinasDeVentaResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="getDatosTelcelUpPreByImeiRequest">
-
-      <wsdl:part element="impl:getDatosTelcelUpPreByImei" name="parameters">
+      <wsdl:part element="impl:consultarEsnImeiEnvioCorreo" name="parameters">
 
       </wsdl:part>
 
@@ -1851,57 +1171,57 @@ Built on Apr 22, 2006 (06:55:48 PDT)-->
 
    </wsdl:message>
 
-   <wsdl:message name="creaPreFolioDesbloqueoSertecResponse">
+   <wsdl:message name="cambioIMEIRequest">
 
-      <wsdl:part element="impl:creaPreFolioDesbloqueoSertecResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="consultaFolioPDFRequest">
-
-      <wsdl:part element="impl:consultaFolioPDF" name="parameters">
+      <wsdl:part element="impl:cambioIMEI" name="parameters">
 
       </wsdl:part>
 
    </wsdl:message>
 
-   <wsdl:message name="tuConsultaEquipoSAPResponse">
+   <wsdl:message name="insertaComentarioFolioRequest">
 
-      <wsdl:part element="impl:tuConsultaEquipoSAPResponse" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="creaFolioSertecDesbloqueoRequest">
-
-      <wsdl:part element="impl:creaFolioSertecDesbloqueo" name="parameters">
+      <wsdl:part element="impl:insertaComentarioFolio" name="parameters">
 
       </wsdl:part>
 
    </wsdl:message>
 
-   <wsdl:message name="updateStatusToFolioSmartRequest">
+   <wsdl:message name="tuConsultasRequest">
 
-      <wsdl:part element="impl:updateStatusToFolioSmart" name="parameters">
-
-      </wsdl:part>
-
-   </wsdl:message>
-
-   <wsdl:message name="tuConsultaPaperlessRequest">
-
-      <wsdl:part element="impl:tuConsultaPaperless" name="parameters">
+      <wsdl:part element="impl:tuConsultas" name="parameters">
 
       </wsdl:part>
 
    </wsdl:message>
 
-   <wsdl:message name="consultaFolioBESRequest">
+   <wsdl:message name="obtenerComentariosFolioResponse">
 
-      <wsdl:part element="impl:consultaFolioBES" name="parameters">
+      <wsdl:part element="impl:obtenerComentariosFolioResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="insertaComentarioFolioResponse">
+
+      <wsdl:part element="impl:insertaComentarioFolioResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cancelaFolioSertecRequest">
+
+      <wsdl:part element="impl:cancelaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaIMEIResponse">
+
+      <wsdl:part element="impl:consultaIMEIResponse" name="parameters">
 
       </wsdl:part>
 
@@ -1915,9 +1235,689 @@ Built on Apr 22, 2006 (06:55:48 PDT)-->
 
    </wsdl:message>
 
-   <wsdl:message name="cancelaFolioSertecRequest">
+   <wsdl:message name="consultaFolioSertecRequest">
 
-      <wsdl:part element="impl:cancelaFolioSertec" name="parameters">
+      <wsdl:part element="impl:consultaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="entregaEquipoSertecRequest">
+
+      <wsdl:part element="impl:entregaEquipoSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaLineaResponse">
+
+      <wsdl:part element="impl:tuConsultaLineaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="avanzaFolioSertecResponse">
+
+      <wsdl:part element="impl:avanzaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecBESResponse">
+
+      <wsdl:part element="impl:creaFolioSertecBESResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultarEsnImeiEnvioCorreoResponse">
+
+      <wsdl:part element="impl:consultarEsnImeiEnvioCorreoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuCambioEquipoRequest">
+
+      <wsdl:part element="impl:tuCambioEquipo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getCatalogoMarcasRequest">
+
+      <wsdl:part element="impl:getCatalogoMarcas" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaParaEditarResponse">
+
+      <wsdl:part element="impl:consultaParaEditarResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="recibeEquiposRequest">
+
+      <wsdl:part element="impl:recibeEquipos" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="returnVersionRequest">
+
+      <wsdl:part element="impl:returnVersion" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaIMEIRequest">
+
+      <wsdl:part element="impl:consultaIMEI" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="entregaEquipoSertecResponse">
+
+      <wsdl:part element="impl:entregaEquipoSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecBESRequest">
+
+      <wsdl:part element="impl:creaFolioSertecBES" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="solicitaEquipoSertecRequest">
+
+      <wsdl:part element="impl:solicitaEquipoSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cambioIMEIResponse">
+
+      <wsdl:part element="impl:cambioIMEIResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaPaperlessRequest">
+
+      <wsdl:part element="impl:tuConsultaPaperless" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="insertaCMTRequest">
+
+      <wsdl:part element="impl:insertaCMT" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="editaFolioSertecRequest">
+
+      <wsdl:part element="impl:editaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="avanzaFolioSertecRequest">
+
+      <wsdl:part element="impl:avanzaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaParaEditarRequest">
+
+      <wsdl:part element="impl:consultaParaEditar" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaBasicaBESRequest">
+
+      <wsdl:part element="impl:consultaBasicaBES" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioBESRequest">
+
+      <wsdl:part element="impl:consultaFolioBES" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuBajaLineaResponse">
+
+      <wsdl:part element="impl:tuBajaLineaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuCambioLineaResponse">
+
+      <wsdl:part element="impl:tuCambioLineaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecRequest">
+
+      <wsdl:part element="impl:creaFolioSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaGeneralResponse">
+
+      <wsdl:part element="impl:consultaGeneralResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecInResponse">
+
+      <wsdl:part element="impl:creaFolioSertecInResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="ECACException">
+
+      <wsdl:part element="impl:fault" name="fault">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioSertecResponse">
+
+      <wsdl:part element="impl:consultaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaGeneralRequest">
+
+      <wsdl:part element="impl:consultaGeneral" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecResponse">
+
+      <wsdl:part element="impl:creaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaEquipoSAPResponse">
+
+      <wsdl:part element="impl:tuConsultaEquipoSAPResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaBasicaBESResponse">
+
+      <wsdl:part element="impl:consultaBasicaBESResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioEnvioCorreoResponse">
+
+      <wsdl:part element="impl:consultaFolioEnvioCorreoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="editaFolioSertecResponse">
+
+      <wsdl:part element="impl:editaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="returnVersionResponse">
+
+      <wsdl:part element="impl:returnVersionResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="devolucionEquipoRequest">
+
+      <wsdl:part element="impl:devolucionEquipo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaObjDatRequest">
+
+      <wsdl:part element="impl:creaObjDat" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="recargaVariablesResponse">
+
+      <wsdl:part element="impl:recargaVariablesResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaEquipoSAPRequest">
+
+      <wsdl:part element="impl:tuConsultaEquipoSAP" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="ingresaEquipoSertecResponse">
+
+      <wsdl:part element="impl:ingresaEquipoSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="marcaModeloSAPResponse">
+
+      <wsdl:part element="impl:marcaModeloSAPResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getDatosTelcelUpPreByImeiResponse">
+
+      <wsdl:part element="impl:getDatosTelcelUpPreByImeiResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getDatosTelcelUpPreByImeiRequest">
+
+      <wsdl:part element="impl:getDatosTelcelUpPreByImei" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecDesbloqueoResponse">
+
+      <wsdl:part element="impl:creaFolioSertecDesbloqueoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultasResponse">
+
+      <wsdl:part element="impl:tuConsultasResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioBESResponse">
+
+      <wsdl:part element="impl:consultaFolioBESResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="updateStatusToFolioSmartResponse">
+
+      <wsdl:part element="impl:updateStatusToFolioSmartResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="updateStatusToFolioSmartRequest">
+
+      <wsdl:part element="impl:updateStatusToFolioSmart" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaLineaRequest">
+
+      <wsdl:part element="impl:tuConsultaLinea" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuConsultaPaperlessResponse">
+
+      <wsdl:part element="impl:tuConsultaPaperlessResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="insertaCMTResponse">
+
+      <wsdl:part element="impl:insertaCMTResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="validaGarantiaResponse">
+
+      <wsdl:part element="impl:validaGarantiaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaOficinasDeVentaRequest">
+
+      <wsdl:part element="impl:consultaOficinasDeVenta" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaComentariosRequest">
+
+      <wsdl:part element="impl:consultaComentarios" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaOficinasDeVentaResponse">
+
+      <wsdl:part element="impl:consultaOficinasDeVentaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cancelacionProductoRequest">
+
+      <wsdl:part element="impl:cancelacionProducto" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="cancelaFolioSertecResponse">
+
+      <wsdl:part element="impl:cancelaFolioSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaMarcasXMLRequest">
+
+      <wsdl:part element="impl:consultaMarcasXML" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFechasEnvioCorreoRequest">
+
+      <wsdl:part element="impl:consultaFechasEnvioCorreo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaPreFolioDesbloqueoSertecResponse">
+
+      <wsdl:part element="impl:creaPreFolioDesbloqueoSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="devolucionEquipoResponse">
+
+      <wsdl:part element="impl:devolucionEquipoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuInsertaLineaRequest">
+
+      <wsdl:part element="impl:tuInsertaLinea" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaMarcasRequest">
+
+      <wsdl:part element="impl:consultaMarcas" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaComentariosResponse">
+
+      <wsdl:part element="impl:consultaComentariosResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="validaGarantiaRequest">
+
+      <wsdl:part element="impl:validaGarantia" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuBajaLineaRequest">
+
+      <wsdl:part element="impl:tuBajaLinea" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="obtenerComentariosFolioRequest">
+
+      <wsdl:part element="impl:obtenerComentariosFolio" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuInsertaLineaResponse">
+
+      <wsdl:part element="impl:tuInsertaLineaResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecDesbloqueoRequest">
+
+      <wsdl:part element="impl:creaFolioSertecDesbloqueo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaPreFolioDesbloqueoSertecRequest">
+
+      <wsdl:part element="impl:creaPreFolioDesbloqueoSertec" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaObjDatResponse">
+
+      <wsdl:part element="impl:creaObjDatResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioPDFRequest">
+
+      <wsdl:part element="impl:consultaFolioPDF" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="solicitaEquipoSertecResponse">
+
+      <wsdl:part element="impl:solicitaEquipoSertecResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuCambioEquipoResponse">
+
+      <wsdl:part element="impl:tuCambioEquipoResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="tuCambioLineaRequest">
+
+      <wsdl:part element="impl:tuCambioLinea" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioByEsnImeiResponse">
+
+      <wsdl:part element="impl:consultaFolioByEsnImeiResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioHistRequest">
+
+      <wsdl:part element="impl:consultaFolioHist" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="creaFolioSertecInRequest">
+
+      <wsdl:part element="impl:creaFolioSertecIn" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioEnvioCorreoRequest">
+
+      <wsdl:part element="impl:consultaFolioEnvioCorreo" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioHistResponse">
+
+      <wsdl:part element="impl:consultaFolioHistResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioPDFResponse">
+
+      <wsdl:part element="impl:consultaFolioPDFResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="marcaModeloSAPRequest">
+
+      <wsdl:part element="impl:marcaModeloSAP" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaFolioByEsnImeiRequest">
+
+      <wsdl:part element="impl:consultaFolioByEsnImei" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="consultaMarcasResponse">
+
+      <wsdl:part element="impl:consultaMarcasResponse" name="parameters">
 
       </wsdl:part>
 

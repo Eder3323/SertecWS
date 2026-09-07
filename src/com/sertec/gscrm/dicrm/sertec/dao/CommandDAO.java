@@ -9,7 +9,8 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.Date;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
@@ -23,16 +24,16 @@ public abstract class CommandDAO {
     private static Logger logger = LogManager.getLogger(CommandDAO.class);
     
     /**
-     * Método que valida un campo para ver si es nulo y en caso de serlo, insertar un null a la
-     * base de datos para la posición indicada para el prepared statement. El método cuenta con el
+     * Mï¿½todo que valida un campo para ver si es nulo y en caso de serlo, insertar un null a la
+     * base de datos para la posiciï¿½n indicada para el prepared statement. El mï¿½todo cuenta con el
      * soporte para los siguientes tipos de dato: - String - Integer - Date - Timestamp - Float
      * Ejemplo: agregarPs(4, ps, folioVO.getEsnImei(), String.class);
      *
-     * @param posicion La posición del parametro en el query.
+     * @param posicion La posiciï¿½n del parametro en el query.
      * @param ps El prepared statement que estamos formando.
      * @param campo El atributo del VO que estamos probando.
-     * @param tipo El tipo de dato del parámetro campo.
-     * @throws SQLException Excepción de base de datos.
+     * @param tipo El tipo de dato del parï¿½metro campo.
+     * @throws SQLException Excepciï¿½n de base de datos.
      */
     protected void agregarPs(int posicion, PreparedStatement ps,
             Object campo, Class tipo) throws SQLException {
@@ -76,7 +77,7 @@ public abstract class CommandDAO {
     }
 
     /**
-     * Método que regresa el id de la llave para una tabla donde es consecutivo.
+     * Mï¿½todo que regresa el id de la llave para una tabla donde es consecutivo.
      * 
      * @param con La conexion a utilizar.
      * @param tabla Nombre de la tabla que queremos conocer su id.
@@ -119,8 +120,7 @@ public abstract class CommandDAO {
 		PreparedStatement ps = con.prepareStatement(query);
 		ps.setString(1, cveOfna);
 		ResultSet rs = ps.executeQuery();
-		logger.debug("getSegmentosdeRed() - Query ejecutado: " + query
-				+ ", valores: " + cveOfna);
+        logger.debug("getSegmentosdeRed() - cveOfna:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: cveOfna]");
 		while (rs.next()) {
 			lista.add(rs.getString("CVEOFICINADEVENTASANT"));
 		}

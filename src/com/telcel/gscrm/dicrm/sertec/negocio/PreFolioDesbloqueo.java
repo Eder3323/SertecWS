@@ -38,7 +38,7 @@ public class PreFolioDesbloqueo extends CommandService{
 			}
         }
  
-        logger.debug("Sale del método consultaPreFolioDesbloqueo(): isThereAPrefolio" +isThereAPrefolio);
+        logger.debug("Sale del mï¿½todo consultaPreFolioDesbloqueo(): isThereAPrefolio" +isThereAPrefolio);
         return isThereAPrefolio;
 	}
 	public String insertaPreFolioDesbloqueo(String imei) throws ECACException{
@@ -105,13 +105,13 @@ public class PreFolioDesbloqueo extends CommandService{
 		System.out.println("preFolioDesbloqueoVO.getFechaalta(): "+preFolioDesbloqueoVO.getFechaalta());
 		strFecha[0] = preFolioDesbloqueoVO.getFechaalta();
 		// Se divide formato  por el espacio " " 
-		System.out.println("preFolioDesbloqueoVO.getFechaalta(): Después de reasignar strFecha[0]: "+strFecha[0]);
+		System.out.println("preFolioDesbloqueoVO.getFechaalta(): Despuï¿½s de reasignar strFecha[0]: "+strFecha[0]);
 		strFecha = strFecha[0].split(" "); // DD/MM/YY HH24:mm:ss
-		System.out.println("preFolioDesbloqueoVO.getFechaalta(): Después de reasignar strFecha: "+strFecha);
+		System.out.println("preFolioDesbloqueoVO.getFechaalta(): Despuï¿½s de reasignar strFecha: "+strFecha);
 		strFechaDias[0] = strFecha[0]; // toma la parte DD/MM/YY
 		strFechaTiempo[0] = strFecha[1]; // toma la parte HH24:mm:ss
  
-		// se reasinga la división de los formatos en los mismos arreglos
+		// se reasinga la divisiï¿½n de los formatos en los mismos arreglos
 		strFechaDias = strFechaDias[0].split("/"); 
 		System.out.println("PreFolioDesbloqueo.generaNombrePrefolio() -> strFechaDias: "+strFechaDias);
 		strFechaTiempo = strFechaTiempo[0].split(":");
@@ -120,10 +120,7 @@ public class PreFolioDesbloqueo extends CommandService{
 		sbNombrePrefijo.append(PREFIJO + strFechaDias[0].substring(0) + strFechaDias[1] + strFechaDias[2]); //DESQDDMMYY
 		sbNombrePrefijo.append(strFechaTiempo[0] + strFechaTiempo[1] + strFechaTiempo[2].substring(1)); //HH24:mm:s
 		preFolioDesbloqueoVO.setPreFolio(sbNombrePrefijo.toString());
- 
-		logger.debug("Sale de PreFolioDesbloqueo.generaNombrePrefolio(): preFolioDesbloqueoVO.fechaalta: "+preFolioDesbloqueoVO.getFechaalta());
-		logger.debug("Sale de PreFolioDesbloqueo.generaNombrePrefolio(): preFolioDesbloqueoVO.prefolio: "+preFolioDesbloqueoVO.getPreFolio());
- 
+
 		return preFolioDesbloqueoVO;
 	}
  

@@ -27,32 +27,43 @@ public class InsertFolioService extends CommandService {
     private HistoricoEstatusDAO historicoEstatusDAO = new HistoricoEstatusDAO();
     
     /**
-     * Método que permite insertar un folio
+     * Mï¿½todo que permite insertar un folio
      * @param folioVO : Objeto Folio el cual trae todos los valores del folio a Insertar
      * @param diferenciaHoraria Diferencia Horaria con R9
      *
      * @return Regresa una Cadena con el numero de folio insertado
      *
-     * @throws ECACException Excepción de Ecac
+     * @throws ECACException Excepciï¿½n de Ecac
      */
     public Object insertarFolio(FolioVO folioVO, Integer diferenciaHoraria) throws ECACException {
-        logger.debug("insertFolio() - Entra a insertFolio()" + folioVO.toString());
+        logger.debug("insertFolio() - Entra a insertFolio() :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.toString()]");
         String estatusFolio = "1002";
+        if (diferenciaHoraria == null) {
+            logger.error("diferenciaHoraria viene null");
+        }
         folioVO.setDiferenciaHoraria(diferenciaHoraria.intValue());
         String numFolioTemp = insertarFolioAux(folioVO, estatusFolio);
+        return numFolioTemp;
+    }
+
+    public Object insertarFolioTradeIn(FolioVO folioVO, Integer diferenciaHoraria) throws ECACException {
+        logger.debug("insertFolio() - Entra a insertarFolioTradeIn() :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.toString()]");
+        String estatusFolio = "984"; //Estatus Pendiente Trade In
+        folioVO.setDiferenciaHoraria(diferenciaHoraria.intValue());
+        String numFolioTemp = insertarFolioAuxTradeIn(folioVO, estatusFolio);
 
         return numFolioTemp;
     }
     
     
     /**
-     * Método que permite insertar un folio Telcel Up
+     * Mï¿½todo que permite insertar un folio Telcel Up
      * @param folioVO : Objeto Folio el cual trae todos los valores del folio a Insertar
      * @param diferenciaHoraria Diferencia Horaria con R9
      *
      * @return Regresa una Cadena con el numero de folio insertado
      *
-     * @throws ECACException Excepción de Ecac
+     * @throws ECACException Excepciï¿½n de Ecac
      */
     public Object insertarFolioTelcelUp(FolioVO folioVO, Integer diferenciaHoraria) throws ECACException {
         logger.debug("insertFolio() - Entra a insertFolio()" + folioVO.toString());
@@ -64,13 +75,13 @@ public class InsertFolioService extends CommandService {
     }
     
     /**
-     * Método que permite insertar un folio PMT
+     * Mï¿½todo que permite insertar un folio PMT
      * @param folioVO : Objeto Folio el cual trae todos los valores del folio a Insertar
      * @param diferenciaHoraria Diferencia Horaria con R9
      *
      * @return Regresa una Cadena con el numero de folio insertado
      *
-     * @throws ECACException Excepción de Ecac
+     * @throws ECACException Excepciï¿½n de Ecac
      */
     public Object insertarFolioEspecialPMT(FolioVO folioVO, Integer diferenciaHoraria) throws ECACException {
         logger.debug("insertFolio() - Entra a insertFolio()" + folioVO.toString());
@@ -87,7 +98,7 @@ public class InsertFolioService extends CommandService {
      * @param folioVO
      * @param estatusFolio
      *
-     * @return número de folio insertado
+     * @return nï¿½mero de folio insertado
      *
      * @throws NumberFormatException
      * @throws ECACException
@@ -95,7 +106,10 @@ public class InsertFolioService extends CommandService {
     private String insertarFolioAux(FolioVO folioVO, String estatusFolio)
         throws ECACException {
         logger.debug("insertarFolioAux() - Entra a insertarFolioAux()");
-
+        if (folioVO.getDiferenciaHoraria() == null) {
+            //diferenciaHoraria venÃ­a null, se asigna 0
+            folioVO.setDiferenciaHoraria(0);
+        }
         String folioInsertado = null;
 
         folioVO.setNip(Integer.valueOf(getNumeroNip()));
@@ -114,22 +128,35 @@ public class InsertFolioService extends CommandService {
             consertec.setAutoCommit(false);
             numFolioTemp = numeroFolio.getNumeroFolio(consertec, folioVO.getCveOficinaDeVentas(),
                     folioVO.getRegion());
-            /*numFolioTemp = numeroFolio.getNumeroFolio(consertec, folioVO.getCveOficinaDeVentas(),
-                    folioVO.getRegion());*/
             if(folioVO.getComentarioAsesoria()!=null || folioVO.getCveTipoAsesoria()!=null){            	
             	numFolioTemp = ("S" + numFolioTemp.substring(1, numFolioTemp.length()));            	
             	folioVO.setIdEstatus(1074);
             	estatusFolio = String.valueOf(1074);
             	
             }
+            if (numFolioTemp == null) {
+                throw new ECACException(
+                        new SQLException("No existe configuraciÃ³n de folio para CAC: "
+                                + folioVO.getCveOficinaDeVentas()
+                                + ", region: " + folioVO.getRegion()),
+                        ECACException.DB_ERROR_CODE,
+                        "[ST:IFS_IFA-03] - No se pudo generar el folio para la oficina "
+                                + folioVO.getCveOficinaDeVentas()
+                );
+            }
             folioVO.setFolio(numFolioTemp);
-            logger.debug("insertarFolioAux() - numFolioTemp:" + numFolioTemp);
-            folioInsertado = (String) foliosDAO.insertar(consertec, folioVO);
-            logger.debug("insertarFolioAux() - Folio a Insertar: " + folioVO.getFolio());
+            logger.debug("insertarFolioAux() - folio seteado :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.getFolio(]");
+            if (folioVO.getFechaAlta() == null) {
+                folioVO.setFechaAlta(
+                        DateUtil.getFechaActualDate(folioVO.getDiferenciaHoraria().intValue())
+                );
+            }
+            logger.debug("insertarFolioAux() - fechaAlta seteada: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.getFechaAlta()]");
+           folioInsertado = (String) foliosDAO.insertar(consertec, folioVO);
 
             if (folioInsertado != null) {
                 HistoricoEstatusVO historicoEstatusVo = new HistoricoEstatusVO();
-                historicoEstatusVo.setFolio(folioVO.getFolio());
+                historicoEstatusVo.setFolio(folioVO.getFolio() );
 
                 historicoEstatusVo.setDiferenciaHoraria(folioVO.getDiferenciaHoraria().intValue());
                 historicoEstatusVo.setIdEstatus(Integer.valueOf(estatusFolio));
@@ -137,9 +164,9 @@ public class InsertFolioService extends CommandService {
 
                 if (estatusFolio.equals("1002") || estatusFolio.equals("4002")) {
                 	if (folioVO.getFechaActivacion() == null){
-                		descripcionEstatus = "Pendiente a revisión";
+                		descripcionEstatus = "Pendiente a revisiÃ³n";
                 	} else {
-                		descripcionEstatus =folioVO.getFechaActivacion()+":Fec.Act.IMEI. Pendiente a revisión";
+                		descripcionEstatus =folioVO.getFechaActivacion()+":Fec.Act.IMEI. Pendiente a revisiÃ³n";
                 	}
                 } 
                 else if (estatusFolio.equals("1074")) {
@@ -147,7 +174,7 @@ public class InsertFolioService extends CommandService {
                 }else if (estatusFolio.equals("1084")) {
                     descripcionEstatus = "Bendeficio Telcel Up";
                 }else if (estatusFolio.equals("1087")) {
-                    descripcionEstatus = "ESTE EQUIPO CUENTA CON UNA PÓLIZA DE PROTECCIÓN MÓVIL TELCEL";
+                    descripcionEstatus = "ESTE EQUIPO CUENTA CON UNA PÃ“LIZA DE PROTECCIÃ“N MÃ“VIL TELCEL";
                 }else{
                 	descripcionEstatus = "ORDEN CAPTURADA";
                 }
@@ -160,8 +187,7 @@ public class InsertFolioService extends CommandService {
                     historicoEstatusVo.toString());
 
                 //Inserta el Historico de Estatus
-                historicoEstatusDAO.insertar(consertec, historicoEstatusVo);                                
-                                
+                historicoEstatusDAO.insertar(consertec, historicoEstatusVo);
                 if(folioVO.getFolio().startsWith("S")){
                 	String otroFolio = ("M" + folioVO.getFolio().substring(1, numFolioTemp.length()));
                 	numeroFolio.setConsecutivo(consertec, otroFolio);
@@ -174,7 +200,7 @@ public class InsertFolioService extends CommandService {
             consertec.setAutoCommit(true);
         } 
         catch (SQLException sqle) {
-
+            logger.debug("ERROR SQL en insertarFolioAux - folio:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida:  folioVO.getFolio(),sqle]");
             try {
             	consertec.rollback();
             } 
@@ -187,12 +213,13 @@ public class InsertFolioService extends CommandService {
             throw new ECACException(sqle, ECACException.DB_ERROR_CODE,
                     "[ST:IFS_IFA-02] - " + "Error al insertar El folio " + numFolioTemp);
 
-        } 
-        finally {
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        } finally {
         	try {
 				if (consertec != null) consertec.close();
 			} catch (SQLException e) {
-				// TODO Bloque catch generado automáticamente
+				// TODO Bloque catch generado automï¿½ticamente
 				e.printStackTrace();
 			}
         }
@@ -200,7 +227,100 @@ public class InsertFolioService extends CommandService {
 
         return numFolioTemp;
     }
-    
+
+    private String insertarFolioAuxTradeIn(FolioVO folioVO, String estatusFolio)
+            throws ECACException {
+        logger.debug("insertarFolioAuxTradeIn() - Entra a insertarFolioAuxTradeIn()");
+
+        String folioInsertado = null;
+
+        folioVO.setNip(Integer.valueOf(getNumeroNip()));
+
+        String numFolioTemp = null;
+        String descripcionEstatus = null;
+
+        Connection consertec=null;
+        try {
+            consertec = getConexion();
+        } catch (Exception e1) {
+            e1.printStackTrace();
+        }
+
+        try {
+            consertec.setAutoCommit(false);
+            numFolioTemp = numeroFolio.getNumeroFolio(consertec, folioVO.getCveOficinaDeVentas(),
+                    folioVO.getRegion());
+
+
+            folioVO.setFolio(numFolioTemp);
+            logger.debug("insertarFolioAuxTradeIn() - numFolioTemp::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida:  numFolioTemp]");
+
+            if (folioVO.getFechaAlta() == null) {
+                folioVO.setFechaAlta(
+                        DateUtil.getFechaActualDate(folioVO.getDiferenciaHoraria().intValue())
+                );
+            }
+
+            folioInsertado = (String) foliosDAO.insertar(consertec, folioVO);
+            logger.debug("insertarFolioAuxTradeIn() - Folio a Insertar: ::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida:  folioVO.getFolio()]");
+
+            if (folioInsertado != null) {
+                HistoricoEstatusVO historicoEstatusVo = new HistoricoEstatusVO();
+                historicoEstatusVo.setFolio(folioVO.getFolio());
+
+                historicoEstatusVo.setDiferenciaHoraria(folioVO.getDiferenciaHoraria().intValue());
+                historicoEstatusVo.setIdEstatus(Integer.valueOf("1002"));
+                historicoEstatusVo.setUsuario(folioVO.getUsuarioAlta());
+
+                descripcionEstatus = "Pendiente a revisiÃ³n por Trade In";
+
+                historicoEstatusVo.setComentario(descripcionEstatus);
+                historicoEstatusVo.setFechaHistorico(
+                        DateUtil.getFechaActualDate(historicoEstatusVo.getDiferenciaHoraria()));
+                logger.debug("insertarFolioAux() - historicoEstatusVo:::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida:  historicoEstatusVo.toString()]");
+
+                //Inserta el Historico de Estatus
+                historicoEstatusDAO.insertar(consertec, historicoEstatusVo);
+
+                if(folioVO.getFolio().startsWith("S")){
+                    String otroFolio = ("M" + folioVO.getFolio().substring(1, numFolioTemp.length()));
+                    numeroFolio.setConsecutivo(consertec, otroFolio);
+                }else{
+                    numeroFolio.setConsecutivo(consertec, folioVO.getFolio());
+                }
+            }
+
+            consertec.commit();
+            consertec.setAutoCommit(true);
+        }
+        catch (SQLException sqle) {
+
+            try {
+                consertec.rollback();
+            }
+            catch (SQLException noRollBack) {
+                sqle.setNextException(noRollBack);
+                throw new ECACException(sqle, ECACException.DB_ERROR_CODE,
+                        "[ST:IFS_IFA-01] - " + ERROR_ROLLBACK);
+            }
+
+            throw new ECACException(sqle, ECACException.DB_ERROR_CODE,
+                    "[ST:IFS_IFA-02] - " + "Error al insertar El folio " + numFolioTemp);
+
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (consertec != null) consertec.close();
+            } catch (SQLException e) {
+                // TODO Bloque catch generado automÃ¡ticamente
+                e.printStackTrace();
+            }
+        }
+        logger.debug("Sale de insertarFolioAux()");
+
+        return numFolioTemp;
+    }
     /**
      * Metodo que genera un numero aleatorio para el Nip del Folio.
      *
@@ -256,12 +376,10 @@ public class InsertFolioService extends CommandService {
 
                 folioVO.setFolio(numFolioTemp);
 
-                logger.debug("insertarFolioAux() - numFolioTemp:" + numFolioTemp);
-
+                logger.debug("insertarFolioAux() - numFolioTemp: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: numFolioTemp]");
                 folioInsertado = (String) foliosDAO.insertarDat(consertec, folioVO,datObj);
 
-                logger.debug("insertarFolioAux() - Folio a Insertar: " + folioVO.getFolio());
- 
+                logger.debug("insertarFolioAux() - Folio a Insertar :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.getFolio()]");
                 if (folioInsertado != null) {
 
                     HistoricoEstatusVO historicoEstatusVo = new HistoricoEstatusVO();
@@ -338,7 +456,7 @@ public class InsertFolioService extends CommandService {
 
     			} catch (SQLException e) {
 
-    				// TODO Bloque catch generado automáticamente
+    				// TODO Bloque catch generado automï¿½ticamente
 
     				e.printStackTrace();
 

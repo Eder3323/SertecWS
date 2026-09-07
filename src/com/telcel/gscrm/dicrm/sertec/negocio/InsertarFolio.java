@@ -7,6 +7,7 @@ import org.apache.logging.log4j.Logger;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -18,6 +19,7 @@ import com.telcel.gsa.dsaf.imeiccidws.ws.ConsultaIccidImeiProxy;
 import com.telcel.gsa.dsaf.imeiccidws.ws.ConsultaIccidImeiSoapBindingStub;
 
 import com.telcel.gscrm.dicrm.sertec.excepciones.ECACException;
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
 import com.telcel.gscrm.dicrm.sertec.util.Settings;
 import com.telcel.gscrm.dicrm.sertec.vo.DatVO;
 import com.telcel.gscrm.dicrm.sertec.vo.ComentarioVO;
@@ -41,9 +43,22 @@ public class InsertarFolio {
     
     
     private String consultaImei = "";
-    
+
+	public static DocumentBuilderFactory secureFactory() throws ParserConfigurationException {
+		DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+
+		factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+		factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+		factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+		factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+
+		factory.setXIncludeAware(false);
+		factory.setExpandEntityReferences(false);
+
+		return factory;
+	}
     /**
-     * Método que inserta los datos de un folio.
+     * Mï¿½todo que inserta los datos de un folio.
      *
      * @return El nombre del result al que se va a redirigir.
      *
@@ -54,8 +69,7 @@ public class InsertarFolio {
         
         try {
 
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+            log.debug("execute() - IMEI {}", LogUtils.sanitize(txtEsnImei));
 
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             
@@ -67,9 +81,9 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
-             	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
+
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
+				DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
              	Element elemento = (Element) doc.getElementsByTagName("ConsultaIMEI").item(0);
@@ -80,7 +94,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+					log.error("Error procesando XML de consulta IMEI", e);
                 }	
             }
             }
@@ -94,7 +108,7 @@ public class InsertarFolio {
             }
             
             if (guiaUPS != null && !"".equals(guiaUPS)) {
-            	coment2 = "Se envía equipo con guia :"+guiaUPS;
+            	coment2 = "Se envï¿½a equipo con guia :"+guiaUPS;
             }
             
             if (notificationDescrption.equals("MLFUNC")){//GSF_
@@ -103,12 +117,12 @@ public class InsertarFolio {
             folioVO = generarFolioVO(Integer.valueOf(Settings.PENDIENTE_REVISION), user, ofna, datosSap, telefono, cliente, account, email, isRobado, carcaza, display, teclado, antena, falla, accesorios, folioAsurion, paymentStatus, paymentDate,calimid, camarat, botonesl, sensorh );                            
                 
             //se llena el objeto datos SAP (de tipo FolioVO)
-            folio = (String) insertFolioService.insertarFolio(folioVO,Integer.valueOf(ofna.getDiferenciaHoraria()));
+			log.debug("ANTES DE SERVICE - folioVO.folio: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.getFolio(]");
+			folio = (String) insertFolioService.insertarFolio(folioVO,Integer.valueOf(ofna.getDiferenciaHoraria()));
                 
             //establecerCatalogos();
             
-            log.debug("execute() - Folio a mostrar: " + folio);
-            
+
             if (coment1+coment2 != null && !(coment1+coment2).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
             	comentario.setUsuarioCrea(user.getCveUsuario());
@@ -147,7 +161,7 @@ public class InsertarFolio {
     
     
     /**
-     * Método que inserta los datos de un folio.
+     * Mï¿½todo que inserta los datos de un folio.
      *
      * @return El nombre del result al que se va a redirigir.
      *
@@ -158,8 +172,7 @@ public class InsertarFolio {
         
         try {
 
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+            log.debug("execute() - EMEI {}", LogUtils.sanitize(txtEsnImei));
 
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             
@@ -171,9 +184,9 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
-             	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
+
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
+				DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
              	Element elemento = (Element) doc.getElementsByTagName("ConsultaIMEI").item(0);
@@ -184,7 +197,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+                	log.error("Error procesando XML de consulta", e);
                 }	
             }
             }
@@ -198,7 +211,7 @@ public class InsertarFolio {
             }
             
             if (guiaUPS != null && !"".equals(guiaUPS)) {
-            	coment2 = "Se envía equipo con guia :"+guiaUPS;
+            	coment2 = "Se envï¿½a equipo con guia :"+guiaUPS;
             }
             
             if (notificationDescrption.equals("MLFUNC")){//GSF_
@@ -211,8 +224,7 @@ public class InsertarFolio {
                 
             //establecerCatalogos();
             
-            log.debug("execute() - Folio a mostrar: " + folio);
-            
+
             if (coment1+coment2 != null && !(coment1+coment2).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
             	comentario.setUsuarioCrea(user.getCveUsuario());
@@ -255,8 +267,7 @@ public class InsertarFolio {
         
         try {
 
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+            log.debug("execute() - EMEI {}", LogUtils.sanitize(txtEsnImei));
 
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             
@@ -268,8 +279,8 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
+
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
              	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
@@ -281,7 +292,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+                	log.error("Error procesando XML de consulta", e);
                 }	
             }
             }
@@ -295,7 +306,7 @@ public class InsertarFolio {
             }
             
             if (guiaUPS != null && !"".equals(guiaUPS)) {
-            	coment2 = "Se envía equipo con guia :"+guiaUPS;
+            	coment2 = "Se envï¿½a equipo con guia :"+guiaUPS;
             }
             
             folioVO = generarFolioVO(Integer.valueOf(Settings.ESPECIAL_ASURION), user, ofna, datosSap, telefono, cliente, account, email, isRobado, carcaza, display, teclado, antena, falla, accesorios, null,null,null, null, camarat, botonesl, sensorh);
@@ -308,8 +319,7 @@ public class InsertarFolio {
                 
             //establecerCatalogos();
             
-            log.debug("execute() - Folio a mostrar: " + folio);
-            
+
             if (coment1+coment2 != null && !(coment1+coment2).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
             	comentario.setUsuarioCrea(user.getCveUsuario());
@@ -351,8 +361,7 @@ public class InsertarFolio {
         
         try {
 
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+            log.debug("execute() - EMEI {}", LogUtils.sanitize(txtEsnImei));
 
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             
@@ -364,8 +373,8 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
+
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
              	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
@@ -377,7 +386,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+                	log.error("Error procesando XML de consulta", e);
                 }	
             }
             }
@@ -391,7 +400,7 @@ public class InsertarFolio {
             }
             
             if (guiaUPS != null && !"".equals(guiaUPS)) {
-            	coment2 = "Se envía equipo con guia :"+guiaUPS;
+            	coment2 = "Se envï¿½a equipo con guia :"+guiaUPS;
             }
             
             folioVO = generarFolioVO(Integer.valueOf(Settings.PENDIENTE_ENTREGA_ST), user, ofna, datosSap, telefono, cliente, account, email, isRobado, carcaza, display, teclado, antena, falla, accesorios, null,null,null, null, camarat, botonesl, sensorh);
@@ -404,8 +413,7 @@ public class InsertarFolio {
                 
             //establecerCatalogos();
             
-            log.debug("execute() - Folio a mostrar: " + folio);
-            
+
             if (coment1+coment2 != null && !(coment1+coment2).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
             	comentario.setUsuarioCrea(user.getCveUsuario());
@@ -453,7 +461,7 @@ public class InsertarFolio {
 
         	folioVO.setFolio(folio);
 
-        	// Establecemos la información que obtenemos de la sección de SAP.
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de SAP.
         	folioVO.setIdEstatus(idEstatusValido); // Se establece por default la primera vez.
         	folioVO.setEsnImei(datosSap.getEsnImei());
         	folioVO.setCveMarca(datosSap.getCveMarca());
@@ -484,7 +492,7 @@ public class InsertarFolio {
         	folioVO.setCveProveedor(datosSap.getCveProveedor());
         	folioVO.setDescProveedor(datosSap.getDescProveedor());
 
-        	// Establecemos la información que obtenemos de la sección de Detalle del Folio
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de Detalle del Folio
         	folioVO.setTelefono(telefono);
 
         		if(ofna.getClave() != null || !"".equals(ofna.getClave())){
@@ -513,13 +521,13 @@ public class InsertarFolio {
             		folioVO.setFalla(falla.length() > 252 ? falla.substring(0,252) : falla);
             	} else {
             		if (isRobado){ 
-            			folioVO.setFalla("EQUIPO ROBADO CUBIERTO CON PÓLIZA DE PROTECCIÓN MÓVIL TELCEL, ES NECESARIO QUE EL USUARIO PAGUE EL DEDUCIBLE PARA PODER ENTREGAR EL EQUIPO DE REMPLAZO");
+            			folioVO.setFalla("EQUIPO ROBADO CUBIERTO CON Pï¿½LIZA DE PROTECCIï¿½N Mï¿½VIL TELCEL, ES NECESARIO QUE EL USUARIO PAGUE EL DEDUCIBLE PARA PODER ENTREGAR EL EQUIPO DE REMPLAZO");
             		}else if(falla !=null){
             			if(falla.equals("MLFUNC")){
             				folioVO.setFalla("EQUIPO MLFUNC CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL, ES NECESARIO QUE EL USUARIO ENTREGUE EQUIPO MLFUNC Y PAGUE EL DEDUCIBLE PARA PODER ENTREGAR EL EQUIPO DE REMPLAZO");//GSF_
             			}
             			}else { 
-            				folioVO.setFalla("EQUIPO DAÑADO CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL, ES NECESARIO QUE EL USUARIO ENTREGUE EQUIPO DAÑADO Y PAGUE EL DEDUCIBLE PARA PODER ENTREGAR EL EQUIPO DE REMPLAZO");	
+            				folioVO.setFalla("EQUIPO DAï¿½ADO CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL, ES NECESARIO QUE EL USUARIO ENTREGUE EQUIPO DAï¿½ADO Y PAGUE EL DEDUCIBLE PARA PODER ENTREGAR EL EQUIPO DE REMPLAZO");	
             		}
             	}
             	
@@ -549,7 +557,7 @@ public class InsertarFolio {
             				folioVO.setDescEdoFisico("Carcaza: EQUIPO MLFUNC, Mica de Display: EQUIPO MLFUNC, Teclado: EQUIPO MLFUNC, Antena: EQUIPO MLFUNC, Camara Trasera: EQUIPO MLFUNC, Botones Laterales: EQUIPO MLFUNC, Sensor de Huella: EQUIPO MLFUNC"); //GSF_
             			}
            			}else{
-        				folioVO.setDescEdoFisico("Carcaza: EQUIPO DAÑADO, Mica de Display: EQUIPO DAÑADO, Teclado: EQUIPO DAÑADO, Antena: EQUIPO DAÑADO, Camara Trasera: EQUIPO DAÑADO, Botones Laterales: EQUIPO DAÑADO, Sensor de Huella: EQUIPO DAÑADO");
+        				folioVO.setDescEdoFisico("Carcaza: EQUIPO DAï¿½ADO, Mica de Display: EQUIPO DAï¿½ADO, Teclado: EQUIPO DAï¿½ADO, Antena: EQUIPO DAï¿½ADO, Camara Trasera: EQUIPO DAï¿½ADO, Botones Laterales: EQUIPO DAï¿½ADO, Sensor de Huella: EQUIPO DAï¿½ADO");
         			}
            		}
            		
@@ -571,12 +579,12 @@ public class InsertarFolio {
            		
            		           		
            		
-            	// Establecemos la información que obtenemos del usuario en sesión
-            	log.debug("generarFolioVO() - setIdCac: " + ofna.getClave());
-            	folioVO.setCveOficinaDeVentas(ofna.getClave());
-            	log.debug("generarFolioVO() - setRegion: " + ofna.getRegion());
+            	// Establecemos la informaciï¿½n que obtenemos del usuario en sesiï¿½n
+				log.debug("generarFolioVO() - setIdCac: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: ofna.getClave()]");
+				folioVO.setCveOficinaDeVentas(ofna.getClave());
+				log.debug("generarFolioVO() - setRegion: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: ofna.getRegion()]");
             	folioVO.setRegion(ofna.getRegion());
-            	log.debug("generarFolioVO() - setUsuarioAlta: " + usuario.getCveUsuario());
+				log.debug("generarFolioVO() - setUsuarioAlta: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: usuario.getCveUsuario()]");
             	folioVO.setUsuarioAlta(usuario.getCveUsuario());
             	//folioVO.setDiferenciaHoraria(ofna.getDiferenciaHoraria());
             	log.debug("Saliendo de generarFolioVO()");
@@ -601,7 +609,7 @@ public class InsertarFolio {
 
 		folioVO.setFolio(folio);
 
-		// Establecemos la información que obtenemos de la sección de SAP.
+		// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de SAP.
 		folioVO.setIdEstatus(idEstatusValido); // Se establece por default la
 												// primera vez.
 		folioVO.setEsnImei(datosSap.getEsnImei() != null ? datosSap.getEsnImei() : null);
@@ -640,7 +648,7 @@ public class InsertarFolio {
 		folioVO.setCveProveedor(datosSap.getCveProveedor() != null ? datosSap.getCveProveedor() : null);
 		folioVO.setDescProveedor(datosSap.getDescProveedor() != null ? datosSap.getDescProveedor() : null);
 
-		// Establecemos la información que obtenemos de la sección de Detalle
+		// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de Detalle
 		// del Folio
 		folioVO.setTelefono(telefono);
 
@@ -698,7 +706,7 @@ public class InsertarFolio {
 						"Carcaza: EQUIPO ROBADO, Mica de Display: EQUIPO ROBADO, Teclado: EQUIPO ROBADO, Antena: EQUIPO ROBADO, Camara Trasera: EQUIPO ROBADO, Botones Laterales: EQUIPO ROBADO, Sensor de Huella: EQUIPO ROBADO");
 			} else {
 				folioVO.setDescEdoFisico(
-						"Carcaza: EQUIPO DAÑADO, Mica de Display: EQUIPO DAÑADO, Teclado: EQUIPO DAÑADO, Antena: EQUIPO DAÑADO, Camara Trasera: EQUIPO DAÑADO, Botones Laterales: EQUIPO DAÑADO, Sensor de Huella: EQUIPO DAÑADO");
+						"Carcaza: EQUIPO DAï¿½ADO, Mica de Display: EQUIPO DAï¿½ADO, Teclado: EQUIPO DAï¿½ADO, Antena: EQUIPO DAï¿½ADO, Camara Trasera: EQUIPO DAï¿½ADO, Botones Laterales: EQUIPO DAï¿½ADO, Sensor de Huella: EQUIPO DAï¿½ADO");
 			}
 		}
 
@@ -717,12 +725,12 @@ public class InsertarFolio {
 			folioVO.setCalimid(calimid);
 		}
 
-		// Establecemos la información que obtenemos del usuario en sesión
-		log.debug("generarFolioVODesbloqueo() - setIdCac: " + ofna.getClave());
+		// Establecemos la informaciï¿½n que obtenemos del usuario en sesiï¿½n
+		log.debug("generarFolioVODesbloqueo() - setIdCac:  :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: ofna.getClave()]");
 		folioVO.setCveOficinaDeVentas(ofna.getClave());
-		log.debug("generarFolioVODesbloqueo() - setRegion: " + ofna.getRegion());
+		log.debug("generarFolioVODesbloqueo() - setRegion: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: ofna.getRegion()]");
 		folioVO.setRegion(ofna.getRegion());
-		log.debug("generarFolioVODesbloqueo() - setUsuarioAlta: " + usuario.getCveUsuario());
+		log.debug("generarFolioVODesbloqueo() - setUsuarioAlta: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: usuario.getCveUsuario()]");
 		folioVO.setUsuarioAlta(usuario.getCveUsuario());
 		// folioVO.setDiferenciaHoraria(ofna.getDiferenciaHoraria());
 		log.debug("Saliendo de generarFolioVODesbloqueo()");
@@ -741,7 +749,7 @@ public class InsertarFolio {
 
         	folioVO.setFolio(folio);
 
-        	// Establecemos la información que obtenemos de la sección de SAP.
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de SAP.
         	folioVO.setIdEstatus(idEstatusValido); // Se establece por default la primera vez.
         	folioVO.setEsnImei(datosSap.getEsnImei());
         	folioVO.setCveMarca(datosSap.getCveMarca());
@@ -772,7 +780,7 @@ public class InsertarFolio {
         	folioVO.setCveProveedor(datosSap.getCveProveedor());
         	folioVO.setDescProveedor(datosSap.getDescProveedor());
 
-        	// Establecemos la información que obtenemos de la sección de Detalle del Folio
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de Detalle del Folio
         	folioVO.setTelefono(telefono);
 
         		if(ofna.getClave() != null || !"".equals(ofna.getClave())){
@@ -797,7 +805,7 @@ public class InsertarFolio {
             	folioVO.setExt2("");
             	folioVO.setEmail(email);
             	folioVO.setIccid("");
-            	folioVO.setFalla("Ingreso de equipo por trámite de renovación por Telcel Up");	
+            	folioVO.setFalla("Ingreso de equipo por trï¿½mite de renovaciï¿½n por Telcel Up");	
             	
             	
             	if (accesorios != null && !"".equals(accesorios)) {
@@ -826,7 +834,7 @@ public class InsertarFolio {
             				folioVO.setDescEdoFisico("Carcaza: EQUIPO MLFUNC, Mica de Display: EQUIPO MLFUNC, Teclado: EQUIPO MLFUNC, Antena: EQUIPO MLFUNC, Camara Trasera: EQUIPO MLFUNC, Botones Laterales: EQUIPO MLFUNC, Sensor de Huella: EQUIPO MLFUNC"); //GSF_
             			}
            			}else{
-        				folioVO.setDescEdoFisico("Carcaza: EQUIPO DAÑADO, Mica de Display: EQUIPO DAÑADO, Teclado: EQUIPO DAÑADO, Antena: EQUIPO DAÑADO, Camara Trasera: EQUIPO DAÑADO, Botones Laterales: EQUIPO DAÑADO, Sensor de Huella: EQUIPO DAÑADO");
+        				folioVO.setDescEdoFisico("Carcaza: EQUIPO DAï¿½ADO, Mica de Display: EQUIPO DAï¿½ADO, Teclado: EQUIPO DAï¿½ADO, Antena: EQUIPO DAï¿½ADO, Camara Trasera: EQUIPO DAï¿½ADO, Botones Laterales: EQUIPO DAï¿½ADO, Sensor de Huella: EQUIPO DAï¿½ADO");
         			}
            		}
            		
@@ -848,12 +856,12 @@ public class InsertarFolio {
            		
            		           		
            		
-            	// Establecemos la información que obtenemos del usuario en sesión
-            	log.debug("generarFolioVO() - setIdCac: " + ofna.getClave());
+            	// Establecemos la informaciï¿½n que obtenemos del usuario en sesiï¿½n
+            	log.debug("generarFolioVO() - setIdCac: {}", LogUtils.sanitize(ofna.getClave()));
             	folioVO.setCveOficinaDeVentas(ofna.getClave());
-            	log.debug("generarFolioVO() - setRegion: " + ofna.getRegion());
+            	log.debug("generarFolioVO() - setRegion: {}", LogUtils.sanitize(ofna.getRegion()));
             	folioVO.setRegion(ofna.getRegion());
-            	log.debug("generarFolioVO() - setUsuarioAlta: " + usuario.getCveUsuario());
+            	log.debug("generarFolioVO() - setUsuarioAlta: {}", LogUtils.sanitize(usuario.getCveUsuario()));
             	folioVO.setUsuarioAlta(usuario.getCveUsuario());
             	//folioVO.setDiferenciaHoraria(ofna.getDiferenciaHoraria());
             	log.debug("Saliendo de generarFolioVO()");
@@ -872,7 +880,7 @@ public class InsertarFolio {
 
         	folioVO.setFolio(folio);
 
-        	// Establecemos la información que obtenemos de la sección de SAP.
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de SAP.
         	folioVO.setIdEstatus(idEstatusValido); // Se establece por default la primera vez.
         	folioVO.setEsnImei(datosSap.getEsnImei());
         	folioVO.setCveMarca(datosSap.getCveMarca());
@@ -903,7 +911,7 @@ public class InsertarFolio {
         	folioVO.setCveProveedor(datosSap.getCveProveedor());
         	folioVO.setDescProveedor(datosSap.getDescProveedor());
 
-        	// Establecemos la información que obtenemos de la sección de Detalle del Folio
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de Detalle del Folio
         	folioVO.setTelefono(telefono);
 
         		if(ofna.getClave() != null || !"".equals(ofna.getClave())){
@@ -946,7 +954,7 @@ public class InsertarFolio {
            		folioVO.setIdCamaraT(501);
            		folioVO.setIdBotonesL(502);
            		folioVO.setIdSensorH(503);            	           		
-           		folioVO.setDescEdoFisico("Carcaza: EQUIPO DAÑADO, Mica de Display: EQUIPO DAÑADO, Teclado: EQUIPO DAÑADO, Antena: EQUIPO DAÑADO, Camara Trasera: EQUIPO DAÑADO, Botones Laterales: EQUIPO DAÑADO, Sensor de Huella: EQUIPO DAÑADO");           		
+           		folioVO.setDescEdoFisico("Carcaza: EQUIPO DAï¿½ADO, Mica de Display: EQUIPO DAï¿½ADO, Teclado: EQUIPO DAï¿½ADO, Antena: EQUIPO DAï¿½ADO, Camara Trasera: EQUIPO DAï¿½ADO, Botones Laterales: EQUIPO DAï¿½ADO, Sensor de Huella: EQUIPO DAï¿½ADO");           		
            		
            		
            			if(folioAsurion != null){
@@ -966,12 +974,12 @@ public class InsertarFolio {
            		
            		           		
            		
-            	// Establecemos la información que obtenemos del usuario en sesión
-            	log.debug("generarFolioVO() - setIdCac: " + ofna.getClave());
+            	// Establecemos la informaciï¿½n que obtenemos del usuario en sesiï¿½n
+				log.debug("generarFolioVO() - setIdCac: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: ofna.getClave()]");
             	folioVO.setCveOficinaDeVentas(ofna.getClave());
-            	log.debug("generarFolioVO() - setRegion: " + ofna.getRegion());
+				log.debug("generarFolioVO() - setRegion: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: ofna.getRegion()]");
             	folioVO.setRegion(ofna.getRegion());
-            	log.debug("generarFolioVO() - setUsuarioAlta: " + usuario.getCveUsuario());
+				log.debug("generarFolioVO() - setUsuarioAlta: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: usuario.getCveUsuario()]");
             	folioVO.setUsuarioAlta(usuario.getCveUsuario());
             	//folioVO.setDiferenciaHoraria(ofna.getDiferenciaHoraria());
             	log.debug("Saliendo de generarFolioVO()");
@@ -991,7 +999,7 @@ public class InsertarFolio {
 
         	folioVO.setFolio(folio);
 
-        	// Establecemos la información que obtenemos de la sección de SAP.
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de SAP.
         	folioVO.setIdEstatus(idEstatusValido); // Se establece por default la primera vez.
         	folioVO.setEsnImei(datosSap.getEsnImei());
         	folioVO.setCveMarca(datosSap.getCveMarca());
@@ -1022,7 +1030,7 @@ public class InsertarFolio {
         	folioVO.setCveProveedor(datosSap.getCveProveedor());
         	folioVO.setDescProveedor(datosSap.getDescProveedor());
 
-        	// Establecemos la información que obtenemos de la sección de Detalle del Folio
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de Detalle del Folio
         	folioVO.setTelefono(telefono);
 
         		if(ofna.getClave() != null || !"".equals(ofna.getClave())){
@@ -1087,12 +1095,12 @@ public class InsertarFolio {
            		
            		           		
            		
-            	// Establecemos la información que obtenemos del usuario en sesión
-            	log.debug("generarFolioVO() - setIdCac: " + ofna.getClave());
+            	// Establecemos la informaciï¿½n que obtenemos del usuario en sesiï¿½n
+				log.debug("generarFolioVO() - setIdCac: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: ofna.getClave()]");
             	folioVO.setCveOficinaDeVentas(ofna.getClave());
-            	log.debug("generarFolioVO() - setRegion: " + ofna.getRegion());
+				log.debug("generarFolioVO() - setRegion: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: ofna.getRegion()]");
             	folioVO.setRegion(ofna.getRegion());
-            	log.debug("generarFolioVO() - setUsuarioAlta: " + usuario.getCveUsuario());
+				log.debug("generarFolioVO() - setUsuarioAlta: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: usuario.getCveUsuario()]");
             	folioVO.setUsuarioAlta(usuario.getCveUsuario());
             	//folioVO.setDiferenciaHoraria(ofna.getDiferenciaHoraria());
             	log.debug("Saliendo de generarFolioVO()");
@@ -1115,8 +1123,7 @@ public class InsertarFolio {
         
         try {
 
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+            log.debug("execute() - EMEI {}", LogUtils.sanitize(txtEsnImei));
 
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             
@@ -1128,8 +1135,8 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
+
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
              	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
@@ -1141,7 +1148,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+                	log.error("Error procesando XML de consulta", e);
                 }	
             }
             }
@@ -1164,8 +1171,7 @@ public class InsertarFolio {
                 
             //establecerCatalogos();
             
-            log.debug("execute() - Folio a mostrar: " + folio);
-            
+
             if (coment1+coment2+coment != null && !(coment1+coment2+coment).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
             	comentario.setUsuarioCrea(user.getCveUsuario());
@@ -1193,8 +1199,7 @@ public class InsertarFolio {
         
         try {
 
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+            log.debug("execute() - EMEI {}", LogUtils.sanitize(txtEsnImei));
 
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             
@@ -1206,8 +1211,8 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
+
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
              	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
@@ -1219,7 +1224,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+                	log.error("Error procesando XML de consulta", e);
                 }	
             }
             }
@@ -1242,8 +1247,7 @@ public class InsertarFolio {
                 
             //establecerCatalogos();
             
-            log.debug("execute() - Folio a mostrar: " + folio);
-            
+
             if (coment1+coment2+coment != null && !(coment1+coment2+coment).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
             	comentario.setUsuarioCrea(user.getCveUsuario());
@@ -1272,8 +1276,7 @@ public class InsertarFolio {
         
         try {
 
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+            log.debug("execute() - EMEI {}", LogUtils.sanitize(txtEsnImei));
 
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             
@@ -1285,8 +1288,8 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
+
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
              	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
@@ -1298,7 +1301,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+                	log.error("Error procesando XML de consulta", e);
                 }	
             }
             }
@@ -1317,12 +1320,11 @@ public class InsertarFolio {
             	folioVO.setPlataforma(251);*/
                 
             //se llena el objeto datos SAP (de tipo FolioVO)
-            folio = (String) insertFolioService.insertarFolio(folioVO,Integer.valueOf(ofna.getDiferenciaHoraria()));
+			folio = (String) insertFolioService.insertarFolioTradeIn(folioVO,Integer.valueOf(ofna.getDiferenciaHoraria()));
                 
             //establecerCatalogos();
             
-            log.debug("execute() - Folio a mostrar: " + folio);
-            
+
             if (coment1+coment2+coment != null && !(coment1+coment2+coment).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
             	comentario.setUsuarioCrea(user.getCveUsuario());
@@ -1351,8 +1353,7 @@ public class InsertarFolio {
         
         try {
 
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+            log.debug("execute() - EMEI {}", LogUtils.sanitize(txtEsnImei));
 
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             
@@ -1364,8 +1365,8 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
+
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
              	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
@@ -1377,7 +1378,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+                	log.error("Error procesando XML de consulta", e);
                 }	
             }
             }
@@ -1400,8 +1401,7 @@ public class InsertarFolio {
                 
             //establecerCatalogos();
             
-            log.debug("execute() - Folio a mostrar: " + folio);
-            
+
             if (coment1+coment2+coment != null && !(coment1+coment2+coment).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
             	comentario.setUsuarioCrea(user.getCveUsuario());
@@ -1429,8 +1429,7 @@ public class InsertarFolio {
         
         try {
 
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+
 
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             
@@ -1442,8 +1441,8 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
+
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
              	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
@@ -1455,7 +1454,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+                	log.error("Error procesando XML de consulta", e);
                 }	
             }
             }
@@ -1478,7 +1477,7 @@ public class InsertarFolio {
                 
             //establecerCatalogos();
             
-            log.debug("execute() - Folio a mostrar: " + folio);
+
             
             if (coment1+coment2+coment != null && !(coment1+coment2+coment).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
@@ -1507,9 +1506,8 @@ public class InsertarFolio {
 
         try {
  
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
 
-            log.debug("execute() - EMEI " + txtEsnImei);
+
 
             String coment1 = "";
 
@@ -1531,7 +1529,7 @@ public class InsertarFolio {
 
             //establecerCatalogos();
 
-            log.debug("execute() - Folio a mostrar: " + folio);
+
 
             if (coment1+coment2+coment != null && !(coment1+coment2+coment).equals("")) {
 
@@ -1582,7 +1580,7 @@ public class InsertarFolio {
  
         	folioVO.setFolio(folio);
  
-        	// Establecemos la información que obtenemos de la sección de SAP.
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de SAP.
 
         	folioVO.setIdEstatus(idEstatusValido); // Se establece por default la primera vez.
 
@@ -1633,7 +1631,7 @@ public class InsertarFolio {
 
         	folioVO.setDescProveedor(datosSap.getDescProveedor());
  
-        	// Establecemos la información que obtenemos de la sección de Detalle del Folio
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de Detalle del Folio
 
         	folioVO.setTelefono(telefono);
  
@@ -1677,7 +1675,7 @@ public class InsertarFolio {
 
             	folioVO.setIccid("");
 
-            	folioVO.setFalla("Ingreso de equipo por trámite de renovación por Telcel Up");	
+            	folioVO.setFalla("Ingreso de equipo por trï¿½mite de renovaciï¿½n por Telcel Up");	
  
             	folioVO.setAccesorios("SOLO HANDSET");            
 
@@ -1704,7 +1702,7 @@ public class InsertarFolio {
 
            		}else{
 
-        			folioVO.setDescEdoFisico("Carcaza: EQUIPO DAÑADO, Mica de Display: EQUIPO DAÑADO, Teclado: EQUIPO DAÑADO, Antena: EQUIPO DAÑADO, Camara Trasera: EQUIPO DAÑADO, Botones Laterales: EQUIPO DAÑADO, Sensor de Huella: EQUIPO DAÑADO");
+        			folioVO.setDescEdoFisico("Carcaza: EQUIPO DAï¿½ADO, Mica de Display: EQUIPO DAï¿½ADO, Teclado: EQUIPO DAï¿½ADO, Antena: EQUIPO DAï¿½ADO, Camara Trasera: EQUIPO DAï¿½ADO, Botones Laterales: EQUIPO DAï¿½ADO, Sensor de Huella: EQUIPO DAï¿½ADO");
 
            		}
 
@@ -1714,15 +1712,9 @@ public class InsertarFolio {
 
                	}
 
-            	log.debug("generarFolioVO() - setIdCac: " + ofna.getClave());
-
             	folioVO.setCveOficinaDeVentas(ofna.getClave());
 
-            	log.debug("generarFolioVO() - setRegion: " + ofna.getRegion());
-
             	folioVO.setRegion(ofna.getRegion());
-
-            	log.debug("generarFolioVO() - setUsuarioAlta: " + usuario.getCveUsuario());
 
             	folioVO.setUsuarioAlta(usuario.getCveUsuario());
 
@@ -1739,8 +1731,7 @@ public class InsertarFolio {
         log.debug("Entra a insertar() de InsertarFolioAction");
         try {
  
-        	log.debug("execute() - No encontre un folio en session, lo genero.");
-            log.debug("execute() - EMEI " + txtEsnImei);
+
  
             // Parte correspondiente a la consulta del ICCID e IMEI robados y la insersion de un comentario en la BD a partir del folio
             if (notificationDescrption == null || "".equals(notificationDescrption)) {
@@ -1751,7 +1742,7 @@ public class InsertarFolio {
             	((ConsultaIccidImeiSoapBindingStub)interfaz).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
             	// Imei de pruebas "010093301617265" txtEsnImei
             	String consultaImei_xml = consultaIccidImeiProxy.getEstatusIMEI(txtEsnImei);
-             	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
+				DocumentBuilderFactory docBuilderFactory = secureFactory();
              	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
              	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xml)));
              	doc.getDocumentElement().normalize();
@@ -1763,7 +1754,7 @@ public class InsertarFolio {
         			consultaImei = "ERROR : Caduco el tiempo de respuesta";	
         		} else {
         			consultaImei = "ERROR : El WS no responde";
-                	e.printStackTrace();
+                	log.error("Error procesando XML de consulta", e);
                 }	
             }
             }
@@ -1780,7 +1771,7 @@ public class InsertarFolio {
             //se llena el objeto datos SAP (de tipo FolioVO)
             folio = (String) insertFolioService.insertarFolio(folioVO,Integer.valueOf(ofna.getDiferenciaHoraria()));
             //establecerCatalogos();
-            log.debug("execute() - Folio a mostrar: " + folio);
+
             if (coment1+coment2+coment != null && !(coment1+coment2+coment).equals("")) {
             	ComentarioVO comentario = new ComentarioVO();
             	comentario.setUsuarioCrea(user.getCveUsuario());
@@ -1814,7 +1805,7 @@ public class InsertarFolio {
  
         	folioVO.setFolio(folio);
  
-        	// Establecemos la información que obtenemos de la sección de SAP.
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de SAP.
 
         	folioVO.setIdEstatus(idEstatusValido); // Se establece por default la primera vez.
 
@@ -1865,7 +1856,7 @@ public class InsertarFolio {
 
         	folioVO.setDescProveedor(datosSap.getDescProveedor());
  
-        	// Establecemos la información que obtenemos de la sección de Detalle del Folio
+        	// Establecemos la informaciï¿½n que obtenemos de la secciï¿½n de Detalle del Folio
 
         	folioVO.setTelefono(telefono);
  
@@ -1907,7 +1898,7 @@ public class InsertarFolio {
 
             	folioVO.setIccid("");
 
-            	folioVO.setFalla("Ingreso de equipo por trámite de renovación por Telcel Up");	
+            	folioVO.setFalla("Ingreso de equipo por trï¿½mite de renovaciï¿½n por Telcel Up");	
 
             	if(tt != null && !"".equals(tt)){
 
@@ -1966,7 +1957,7 @@ public class InsertarFolio {
 
            			}else{
 
-        				folioVO.setDescEdoFisico("Carcaza: EQUIPO DAÑADO, Mica de Display: EQUIPO DAÑADO, Teclado: EQUIPO DAÑADO, Antena: EQUIPO DAÑADO, Camara Trasera: EQUIPO DAÑADO, Botones Laterales: EQUIPO DAÑADO, Sensor de Huella: EQUIPO DAÑADO");
+        				folioVO.setDescEdoFisico("Carcaza: EQUIPO DAï¿½ADO, Mica de Display: EQUIPO DAï¿½ADO, Teclado: EQUIPO DAï¿½ADO, Antena: EQUIPO DAï¿½ADO, Camara Trasera: EQUIPO DAï¿½ADO, Botones Laterales: EQUIPO DAï¿½ADO, Sensor de Huella: EQUIPO DAï¿½ADO");
 
         			}
 
@@ -2002,17 +1993,14 @@ public class InsertarFolio {
                		}
 
 
-            	// Establecemos la información que obtenemos del usuario en sesión
+            	// Establecemos la informaciï¿½n que obtenemos del usuario en sesiï¿½n
 
-            	log.debug("generarFolioVO() - setIdCac: " + ofna.getClave());
 
             	folioVO.setCveOficinaDeVentas(ofna.getClave());
 
-            	log.debug("generarFolioVO() - setRegion: " + ofna.getRegion());
 
             	folioVO.setRegion(ofna.getRegion());
 
-            	log.debug("generarFolioVO() - setUsuarioAlta: " + usuario.getCveUsuario());
 
             	folioVO.setUsuarioAlta(usuario.getCveUsuario());
 

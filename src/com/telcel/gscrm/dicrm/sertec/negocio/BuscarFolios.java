@@ -6,7 +6,8 @@ import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.telcel.gscrm.dicrm.sertec.excepciones.ECACException;
@@ -44,9 +45,9 @@ public class BuscarFolios {
             folioVO.setEsnImei(esnImei);  
             folioVO.setTelefono(numTel);
             folioVO.setCliente(cliente);
-            
-            log.debug("VALORES: " + esnImei);
-            
+
+            log.debug("VALORES: {}", LogUtils.sanitize(esnImei));
+
             if (esnImei != null && !"".equals(esnImei)) {
                 Calendar calendar = GregorianCalendar.getInstance();
                 calendar.setTime(GregorianCalendar.getInstance().getTime());
@@ -139,8 +140,8 @@ public class BuscarFolios {
             
             folioVO.setEsnImei(esnImei);  
             
-            
-            log.debug("VALORES: " + esnImei);
+
+            log.debug("VALORES: {}", LogUtils.sanitize(esnImei));
             
             if (esnImei != null && !"".equals(esnImei)) {
                 Calendar calendar = GregorianCalendar.getInstance();

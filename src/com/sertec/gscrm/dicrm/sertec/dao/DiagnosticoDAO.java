@@ -5,10 +5,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.telcel.gscrm.dicrm.sertec.excepciones.ECACException;
@@ -28,7 +30,7 @@ public class DiagnosticoDAO extends CommandDAO {
      *
      * @return el folios que se inserto
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public Object insertar(Connection con, Object vo) throws SQLException {
         DiagnosticoVO diagnosticovo = (DiagnosticoVO) vo;
@@ -62,9 +64,8 @@ public class DiagnosticoDAO extends CommandDAO {
 	                "NOMASESORENTREGA, USUARIOREPARA, ACCESORIOSCSA, COSTOIVA, USERENTREGA, FOLIOECAC, " +
 	                "FALLAS, PRODUCTO8) VALUES" +
 	                "(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
-----------------------*/	        
-	        logger.debug("insertar() - Folio: " + diagnosticovo.getFolio());
-	
+----------------------*/
+            logger.debug("insertar():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: diagnosticovo.getFolio()a]");
 	        ps = con.prepareStatement(sqlDiagnostico.toString());
 	
 	        agregarPs(1, ps, diagnosticovo.getFolio(), String.class);
@@ -117,9 +118,9 @@ public class DiagnosticoDAO extends CommandDAO {
 /*----------------------*/
 	        
 	        agregarPs(40, ps, diagnosticovo.getIsVirtual(), String.class);
-	        agregarLogInsertar(diagnosticovo, cadenaLog);        
-	        
-	        logger.debug("insertar() " + sqlDiagnostico + " -- Valores: " + cadenaLog);
+	        agregarLogInsertar(diagnosticovo, cadenaLog);
+
+            logger.debug("insertar() - operaciÃ³n ejecutada correctamente");
 	        int iDiagnostico = ps.executeUpdate();
 	        logger.debug("Se inserto el registro en Diagnostico");
         }
@@ -133,10 +134,10 @@ public class DiagnosticoDAO extends CommandDAO {
      * Este metodo se encarga de ejecutar la actualzacion de estatus de un folio y realiza
      * modificaciones en las tablas de FOLIOS, en la de HISESTATUS y en la de DIAGNOSTICO
      *
-     * @param con La conexión a BD necesaria para poder realizar los inserts y updates
+     * @param con La conexiï¿½n a BD necesaria para poder realizar los inserts y updates
      * @param vo de diagnostico que contiene los atributos a necesitar para la actualizacion
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public void actualizar(Connection con, Object vo) throws SQLException {
         DiagnosticoVO diagnosticovo = (DiagnosticoVO) vo;
@@ -259,8 +260,7 @@ public class DiagnosticoDAO extends CommandDAO {
 	        agregarPsActualizarParte3(diagnosticovo, ps, cadenaLog, contador);
 	
 	        cadenaLog = cadenaLog.delete(cadenaLog.length() - 2, cadenaLog.length());
-	        logger.info("UPDATE() con contador = " + contador + " ," + sqlDiagnostico + 
-	                " -- Valores: " + cadenaLog); 
+            logger.info("UPDATE() ejecutado - contador: {}", LogUtils.sanitize(contador));
 	        
 	        int iDiagnostico = ps.executeUpdate();
         } 
@@ -272,12 +272,12 @@ public class DiagnosticoDAO extends CommandDAO {
     /**
      * Metodo que consulta si existe un registro
      *
-     * @param con La conexión a BD necesaria para poder realizar la consulta
+     * @param con La conexiï¿½n a BD necesaria para poder realizar la consulta
      * @param folio Indica el filtro de la consulta
      *
      * @return Boolean indica si el registro existe o no
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public String consultaExistente(Connection con, String folio)
         throws SQLException {
@@ -287,7 +287,7 @@ public class DiagnosticoDAO extends CommandDAO {
         try {
 	        List listaRegistrosIncum = new LinkedList();
 	
-	        logger.info("Entrando al método consultaExistente()");
+	        logger.info("Entrando al mï¿½todo consultaExistente()");
 	
 	        StringBuffer sqlConsulaFolioD = new StringBuffer(" SELECT FOLIO ");
 	        sqlConsulaFolioD.append(" FROM DIAGNOSTICO ");
@@ -295,11 +295,10 @@ public class DiagnosticoDAO extends CommandDAO {
 	
 	        ps = con.prepareStatement(sqlConsulaFolioD.toString());
 	        agregarPs(1, ps, folio, String.class);
-	        rs = ps.executeQuery(); //Ejecución de Query
-	
-	        logger.info("consultaExistente() -- Query de Diagnostico: " + 
-	            sqlConsulaFolioD.toString() + " -- Valores: " + folio);
-	
+	        rs = ps.executeQuery(); //Ejecuciï¿½n de Query
+
+
+            logger.debug("consultaExistente() -- ejecuciÃ³n con folio:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: sqlConsulaFolioD.toString() , folio]");
 	        while (rs.next()) {
 	            retorno = rs.getString("FOLIO");
 	        }
@@ -723,8 +722,9 @@ public class DiagnosticoDAO extends CommandDAO {
         }
         
         agregarPs(contador, ps, diagnosticovo.getFolio(), String.class);
-        logger.debug("valor agregado al ultimo en el qry folio es: " + diagnosticovo.getFolio());
+        logger.debug("valor agregado al ultimo en el qry folio es:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: diagnosticovo.getFolio()]");
         cadenaLog.append(diagnosticovo.getFolio());
+
     }
     
     /**
@@ -866,9 +866,8 @@ public class DiagnosticoDAO extends CommandDAO {
 ---------------------*/	    	
 	        ps = con.prepareStatement(sqlConsultaDiag.toString());
 	        agregarPs(1, ps, llave, String.class);
-	
-	        logger.debug("consultarRegistro() -- Query de Diagnostico con Descriciones: " +
-	            sqlConsultaDiag.toString() + " -- Valores: " + llave);
+
+            logger.debug("consultarRegistro() --Query de Diagnostico con Descriciones:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: sqlConsultaDiag.toString(),llave ]");
 	        rs = ps.executeQuery();
 	
 	        while (rs.next()) {
@@ -987,36 +986,73 @@ public class DiagnosticoDAO extends CommandDAO {
             logger.error("getDiagnosticoVO() - Error al convertir la Fecha!", ex);
         }
     }
-    
+
     private String consultarDescripcionFallas(String claves, Connection con)
-    throws SQLException {
-    	PreparedStatement ps = null;
+            throws SQLException {
+
+        PreparedStatement ps = null;
         ResultSet rs = null;
         StringBuffer sqlConsultaDiag = new StringBuffer();
         String descripciones = "";
-        
+
         try {
-	        sqlConsultaDiag.append(" SELECT DESCRIPCION AS FALLA FROM CATFALLA ");
-	        sqlConsultaDiag.append(" WHERE IDFALLA IN(" + claves + ")");
-	        
-	        ps = con.prepareStatement(sqlConsultaDiag.toString());
-	        
-	        logger.debug("consultarDescripcionFallas() -- Query de Fallas con Descripciones: " +
-	            sqlConsultaDiag.toString() + " -- Valores: " + claves);
-	        rs = ps.executeQuery();
-	
-	        while (rs.next()) {
-	        	descripciones += rs.getString("FALLA") + ", ";
-	        }
-	        
-	        if(!"".equals(descripciones))
-	        	descripciones = descripciones.substring(0, descripciones.lastIndexOf(","));
+
+            // ðŸ”¥ Convertir claves a lista segura
+            List<String> listaClaves = obtenerListaClaves(claves);
+
+            sqlConsultaDiag.append(" SELECT DESCRIPCION AS FALLA FROM CATFALLA ");
+            sqlConsultaDiag.append(" WHERE IDFALLA IN (");
+
+            for (int i = 0; i < listaClaves.size(); i++) {
+                sqlConsultaDiag.append("?");
+                if (i < listaClaves.size() - 1) {
+                    sqlConsultaDiag.append(",");
+                }
+            }
+
+            sqlConsultaDiag.append(")");
+
+            ps = con.prepareStatement(sqlConsultaDiag.toString());
+
+            //  SET DE PARAMETROS
+            int contador = 1;
+            for (String clave : listaClaves) {
+                ps.setString(contador++, clave);
+            }
+
+            logger.debug("consultarDescripcionFallas() -- Query segura ejecutada");
+
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                descripciones += rs.getString("FALLA") + ", ";
+            }
+
+            if (!"".equals(descripciones)) {
+                descripciones = descripciones.substring(0, descripciones.lastIndexOf(","));
+            }
+
+        } finally {
+            if (ps != null) ps.close();
+            if (rs != null) rs.close();
         }
-        finally {
-        	ps.close();
-        	rs.close();
+
+        return descripciones;
+    }
+
+    private List<String> obtenerListaClaves(String claves) {
+        List<String> lista = new ArrayList<>();
+
+        if (claves != null && !claves.trim().isEmpty()) {
+            String[] arr = claves.replace("'", "").split(",");
+
+            for (String c : arr) {
+                if (!c.trim().isEmpty()) {
+                    lista.add(c.trim());
+                }
+            }
         }
-    	
-    	return descripciones;
+
+        return lista;
     }
 }

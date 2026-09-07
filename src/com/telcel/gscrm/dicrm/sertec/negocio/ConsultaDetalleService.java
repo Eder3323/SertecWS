@@ -9,7 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import java.util.Date;
 
@@ -30,7 +31,7 @@ import com.telcel.gscrm.dicrm.sertec.vo.XMLUsrVO;
 
 public class ConsultaDetalleService extends CommandService {
 
-    //Declaración de Variables
+    //Declaraciï¿½n de Variables
     private static Logger logger = LogManager.getLogger(ConsultaDetalleService.class);
 	
     private DiagnosticoDAO diagnosticoDAO = new DiagnosticoDAO();
@@ -47,21 +48,21 @@ public class ConsultaDetalleService extends CommandService {
     private TreeMap<String, String> fallas = null;
     
     /**
-     * Metodo para realizar la búsqueda del Diagnostico
+     * Metodo para realizar la bï¿½squeda del Diagnostico
      * 
      * @param strFolio
-     *            Indica el numero de Folio del cual se realizará la consulta
+     *            Indica el numero de Folio del cual se realizarï¿½ la consulta
      *            del Diagnostico
      * 
      * @return DiagnosticoVO: DiagnosticoVO que regresa la consulta de
      *         Diagnostico
      * 
      * @throws ECACException
-     *             Excepción de negocio.
+     *             Excepciï¿½n de negocio.
      */
     public DiagnosticoVO consultarDiagnostico(String strFolio)
         throws ECACException {
-        logger.debug("Entrando al método consultaDetalleFolio()");
+        logger.debug("Entrando al mï¿½todo consultaDetalleFolio()");
 
         DiagnosticoVO diagnosticoVO = null;
         Connection conSertec=null;
@@ -111,7 +112,7 @@ public class ConsultaDetalleService extends CommandService {
         }
         logger.debug("Lista generada: " +
             (listOficinas.isEmpty() ? ":( No se encontro nada..." :
-                                  (", el tamaño es: " +
+                                  (", el tamaï¿½o es: " +
             listOficinas.size())));
 
         return listOficinas;
@@ -139,7 +140,7 @@ public class ConsultaDetalleService extends CommandService {
         }
         logger.debug("Lista generada: " +
             (historicoEstatus.isEmpty() ? ":( No se encontro nada..." :
-                                  (", el tamaño es: " +
+                                  (", el tamaï¿½o es: " +
                                 		  historicoEstatus.size())));
 
         return "success";
@@ -167,7 +168,7 @@ public class ConsultaDetalleService extends CommandService {
         }
         logger.debug("Lista generada: " +
             (comentarios.isEmpty() ? ":( No se encontro nada..." :
-                                  (", el tamaño es: " +
+                                  (", el tamaï¿½o es: " +
                                 		  comentarios.size())));
 
         return "success";
@@ -222,7 +223,7 @@ public class ConsultaDetalleService extends CommandService {
         }
         logger.debug("Lista generada: " +
             (marcas.isEmpty() ? ":( No se encontro nada..." :
-                                  (", el tamaño es: " +
+                                  (", el tamaï¿½o es: " +
                                 		  marcas.size())));
 
         return marcas;
@@ -251,7 +252,7 @@ public class ConsultaDetalleService extends CommandService {
          }
          logger.debug("Lista generada: " +
              (foliosMTE.isEmpty() ? ":( No se encontro nada..." :
-                                   (", el tamaño es: " +
+                                   (", el tamaï¿½o es: " +
                                 		   foliosMTE.size())));
 
          return foliosMTE;
@@ -281,7 +282,7 @@ public class ConsultaDetalleService extends CommandService {
         }
         logger.debug("Lista generada: " +
             (foliosMTE.isEmpty() ? ":( No se encontro nada..." :
-                                  (", el tamaño es: " +
+                                  (", el tamaï¿½o es: " +
                                		   foliosMTE.size())));
 
         return foliosMTE;
@@ -310,7 +311,7 @@ public class ConsultaDetalleService extends CommandService {
            }
            logger.debug("Lista generada: " +
                (foliosMTE.isEmpty() ? ":( No se encontro nada..." :
-                                     (", el tamaño es: " +
+                                     (", el tamaï¿½o es: " +
                                   		   foliosMTE.size())));
 
            return foliosMTE;
@@ -350,7 +351,7 @@ public class ConsultaDetalleService extends CommandService {
                throw new ECACException(sqlE, ECACException.DB_ERROR_CODE,
                        "[ST:CFS_CFBD-01] - " + ERROR_CONSULTAR);
            }  catch (Exception e) {
-				// TODO Bloque catch generado automáticamente
+				// TODO Bloque catch generado automï¿½ticamente
 				e.printStackTrace();
 			}
            finally {
@@ -358,7 +359,7 @@ public class ConsultaDetalleService extends CommandService {
            }
            logger.debug("Lista generada: " +
                (foliosTradeIn.isEmpty() ? ":( No se encontro nada..." :
-                                     (", el tamaño es: " +
+                                     (", el tamaï¿½o es: " +
                                     		 foliosTradeIn.size())));
 
            return foliosTradeIn;
@@ -412,7 +413,7 @@ public class ConsultaDetalleService extends CommandService {
           }
           logger.debug("Lista generada: " +
               (foliosMTE.isEmpty() ? ":( No se encontro nada..." :
-                                    (", el tamaño es: " +
+                                    (", el tamaï¿½o es: " +
                                  		   foliosMTE.size())));
 
           return foliosMTE;
@@ -441,7 +442,7 @@ public class ConsultaDetalleService extends CommandService {
          }
          logger.debug("Lista generada: " +
              (listaFolioSmart.isEmpty() ? ":( No se encontro nada..." :
-                                   (", el tamaño es: " +
+                                   (", el tamaï¿½o es: " +
                                    		listaFolioSmart.size())));
 
          return listaFolioSmart;
@@ -496,7 +497,7 @@ public class ConsultaDetalleService extends CommandService {
           }
           logger.debug("Lista generada: " +
               (listaFolioSmart.isEmpty() ? ":( No se encontro nada..." :
-                                    (", el tamaño es: " +
+                                    (", el tamaï¿½o es: " +
                                     		listaFolioSmart.size())));
 
           return listaFolioSmart;
@@ -525,7 +526,7 @@ public class ConsultaDetalleService extends CommandService {
          }
          logger.debug("Lista generada: " +
              (catalogoMarcaModelo.isEmpty() ? ":( No se encontro nada..." :
-                                   (", el tamaño es: " +
+                                   (", el tamaï¿½o es: " +
                                 		   catalogoMarcaModelo.size())));
 
          return catalogoMarcaModelo;
@@ -628,8 +629,8 @@ public String getComentario(String folio) throws ECACException, SQLException {
 	}
     
 	 public boolean activeUser(String cveUsuario) throws ECACException {
-	        logger.debug("Entra a activeUser con usuario: "+cveUsuario);
-	        boolean verificacion = false;
+         logger.debug("Entra a activeUser con usuario::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: cveUsuario]");
+         boolean verificacion = false;
 	        
 	        Connection consertec=null;
 			try {
@@ -653,7 +654,7 @@ public String getComentario(String folio) throws ECACException, SQLException {
 	    }
 	 
 	 public boolean imeiExist(String esnImei) throws ECACException {
-	        logger.debug("Entra a imeiExist con esnImei: "+esnImei);
+         logger.debug("Entra a imeiExist con esnImei: {}", LogUtils.sanitize(esnImei));
 	        boolean verificacion = false;
 	        
 	        Connection consertec=null;
@@ -723,7 +724,7 @@ public String getComentario(String folio) throws ECACException, SQLException {
 	         }
 	         logger.debug("Lista generada: " +
 	             (foliosMTE.isEmpty() ? ":( No se encontro nada..." :
-	                                   (", el tamaño es: " +
+	                                   (", el tamaï¿½o es: " +
 	                                		   foliosMTE.size())));
 
 	         return foliosMTE;
@@ -823,7 +824,7 @@ public String getComentario(String folio) throws ECACException, SQLException {
 		           }
 		           logger.debug("Lista generada: " +
 		               (foliosMTE.isEmpty() ? ":( No se encontro nada..." :
-		                                     (", el tamaño es: " +
+		                                     (", el tamaï¿½o es: " +
 		                                  		   foliosMTE.size())));
 
 		           return foliosMTE;
@@ -854,28 +855,27 @@ public String getComentario(String folio) throws ECACException, SQLException {
 					
 				}
 			    
-			 	// Ocupa el método consultaNuevoESNImei de BusquedaFolioDAO para validar si el folio tiene
+			 	// Ocupa el mï¿½todo consultaNuevoESNImei de BusquedaFolioDAO para validar si el folio tiene
 			 	// nuevo IMEI asignado
 				public String consultaNuevoImei(String folio) throws SQLException{
 			    	
 			    	String nuevoImei;
 			    	
-			    	logger.debug("Entra al método consultaNuevoImei()");
+			    	logger.debug("Entra al mï¿½todo consultaNuevoImei()");
 			    	
 			    	Connection consertec=null;
 			    	
 					try {
 						consertec = getConexion();
-						logger.debug("Se estableció la conexión");
+						logger.debug("Se estableciï¿½ la conexiï¿½n");
 					} catch (Exception e1) {
 						e1.printStackTrace();
-						logger.debug("No se estableció la conexión");
+						logger.debug("No se estableciï¿½ la conexiï¿½n");
 					}
 					
 					try {
 						nuevoImei = busquedaFolioDAO.consultaNuevoESNImei(consertec, folio);
-						logger.debug("Nuevo IMEI: " + nuevoImei);
-
+                        logger.debug("Nuevo IMEI :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: nuevoImei]");
 					} catch (SQLException e) {
 						// TODO Auto-generated catch block
 						e.printStackTrace();
@@ -884,7 +884,7 @@ public String getComentario(String folio) throws ECACException, SQLException {
 						if (consertec != null) consertec.close();
 					}
 					
-					logger.debug("Saliendo del método consultaNuevoImei()");
+					logger.debug("Saliendo del mï¿½todo consultaNuevoImei()");
 					
 					return nuevoImei;
 			    }

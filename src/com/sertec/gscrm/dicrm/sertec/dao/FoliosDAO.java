@@ -1,6 +1,7 @@
 package com.sertec.gscrm.dicrm.sertec.dao;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.InsertUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -16,6 +17,7 @@ import java.util.LinkedList;
 import java.util.List;
 import com.telcel.gscrm.dicrm.sertec.excepciones.ECACException;
 import com.telcel.gscrm.dicrm.sertec.util.DateUtil;
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
 import com.telcel.gscrm.dicrm.sertec.util.Settings;
 import com.telcel.gscrm.dicrm.sertec.vo.DatVO;
 import com.telcel.gscrm.dicrm.sertec.vo.FolioVO;
@@ -43,8 +45,7 @@ public class FoliosDAO extends CommandDAO {
 	        //se verifica si el folio ha estado en el estatus actual (folioVO.idEstatus)
 	        String query = "SELECT IDESTATUS FROM  HISTESTATUS WHERE FOLIO = ? " +
 	            "AND IDESTATUS = ?";
-	        logger.debug("haEstadoEnEstatus() - Query Ejecutado" + query + ", Valores" +
-	                "; " + folioVO.getFolio() + "," + idEstatus);
+            logger.debug("haEstadoEnEstatus():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.getFolio(),idEstatus]");
 	        ps = con.prepareStatement(query);
 	        agregarPs(1, ps, folioVO.getFolio(), String.class);
 	        agregarPs(2, ps, idEstatus, Integer.class);
@@ -206,7 +207,7 @@ public class FoliosDAO extends CommandDAO {
     }
     
     /**
-     * Método para obtener los folios en incumplimiento
+     * Mï¿½todo para obtener los folios en incumplimiento
      *
      * @param fecha1 Fecha
      * @param fecha2 Fecha
@@ -221,59 +222,37 @@ public class FoliosDAO extends CommandDAO {
     }
 
     /**
-     * Metodo para inserción de un folio
+     * Metodo para inserciï¿½n de un folio
      *
      * @param con : Conexion a la Base de Datos
-     * @param vo : Bean que contiene la información del Folio a insertar
+     * @param vo : Bean que contiene la informaciï¿½n del Folio a insertar
      *
      * @return cadena del No. de folio insertado
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
-    public Object insertar(Connection con, Object vo) throws SQLException {
+    public Object insertar(Connection con, Object vo) throws SQLException, IllegalAccessException {
         FolioVO folioVO = (FolioVO) vo;
         String retorno = folioVO.getFolio();
         logger.debug("insertar() - folioVO: " + folioVO);
 
-        PreparedStatement ps = null;
+          PreparedStatement ps = null;
         StringBuffer cadenaLog = new StringBuffer("");
-        
+
         boolean indicadorInsert = true;
         String fechaAltaFolio;
         try {
-	        StringBuffer sqlInsertaFolio = new StringBuffer("INSERT INTO FOLIOS ( FOLIO,  ");
-	        sqlInsertaFolio.append(" NIP, IDESTATUS, ESNIMEI, CVEOFICINADEVENTAS, REGION,");
-	        sqlInsertaFolio.append(" CVEMARCA, CVEMODELO, PLATAFORMA, VENDIDO, FECHAFACTURACION,");
-	        sqlInsertaFolio.append(" ESTATUSSERIE, NUMFACTURA, CVEPROVEEDOR, COMENTARIOSAP, TELEFONO,");
-	        sqlInsertaFolio.append(" REGIONTEL, IDDISTRIBUIDOR, IDTIPOCLIENTE,   CLIENTE,");
-	        sqlInsertaFolio.append(" FECHAACTIVACION, TELCON1, TELCON2,  EXT1, EXT2,");
-	        sqlInsertaFolio.append(" EMAIL, ICCID, FALLA, ACCESORIOS,");
-	        sqlInsertaFolio.append(" NOTA, IDEQUIPODEPRESTAMO, FECHAPRESTAMO, USUARIOPRESTAMO, ");
-	        sqlInsertaFolio.append(" FECHADEVOLUCION, FECHAENTREGA, USUARIOENTREGA, IDANTENA, ");
-	        sqlInsertaFolio.append(" IDCARCAZA, IDDISPLAY, IDTECLADO, ");	
-	        sqlInsertaFolio.append(" DESCEDOFISICO, FECHAALTA,  USUARIOALTA, NOMBREFACTURASAP, " +
-	                "FOLIOPADRE, FOLIOMASIVO, EPOPRESTAMOCSA,  CACSEGUIMIENTO, MATERIAL, ALMACEN, MAT9000, " +
-	                " ASESORIAS, TIPOASESORIA, FECHAACTIVACIONIMEI, CLAIMID, FOLIOASURION, PAYMENTS, PAYMENTD, FOLIOSMART, IDCAMARAT, IDBOTONESL, IDSENSORH)");
-	        sqlInsertaFolio.append(" VALUES (?,?,?,?,?,?," + "?,?,?,?,?," + "?,?,?,?,?," + "?,?,?,?," +
-	            "?,?,?,?,?," + "?,?,?,?," + "?,?,?,?,?,?,?,?," + "?,?,?," + "?,?,?," + "?,?,?,?,?,?,?,?, ? , ?, ?, ?, ? ,?,?,?,?,?,?)");
-	
-	        ps = con.prepareStatement(sqlInsertaFolio.toString());
-	
-	        logger.debug("insertar() - Folio a Insertar: " + folioVO.getFolio());
-	        agregarInsertar(folioVO, ps, cadenaLog);
-	
-	        cadenaLog.append(folioVO.getDescEdoFisico() + ", " + 
-	            new java.sql.Date(DateUtil.getFechaActualMillis(folioVO.getDiferenciaHoraria())) + 
-	            ", " + folioVO.getUsuarioAlta() + ", " + folioVO.getNombreFacturaSap() + ", " + folioVO.getFechaActivacionImei());
-	
-	        logger.debug("insertar() - Query: " + sqlInsertaFolio.toString() + 
-	                " -- Valores: " + cadenaLog);
-	
-	        int intResp = ps.executeUpdate();
-	        logger.debug("insertar() - Resultado Query: " + intResp);
-        } 
+            ps = InsertUtils.buildInsertFromVO(con, vo, "FOLIOS");
+
+            ps.executeUpdate();
+        }
+        catch (IllegalAccessException e) {
+            throw new SQLException("Error accediendo a los campos del VO", e);
+        }
         finally {
-        	ps.close();
+            if (ps != null) {
+                ps.close();
+            }
         }
         return retorno;
     }
@@ -393,10 +372,10 @@ public class FoliosDAO extends CommandDAO {
     /**
      * VIB3CC6 Este metodo actualiza el estatus de un folio
      *
-     * @param con conexión para realizar la consulta
+     * @param con conexiï¿½n para realizar la consulta
      * @param vo con los valores a utilizar
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      *
      * @see com.telcel.gscrm.dlyscrm.sertec.infraestructura.integracion.DAO#actualizar
      *      (java.sql.Connection, java.lang.Object)
@@ -408,7 +387,7 @@ public class FoliosDAO extends CommandDAO {
         StringBuffer cadenaLog = new StringBuffer("");
         
         logger.debug("Entrando al metodo actualizar() ");
-        logger.debug("Datos del FolioVO: " + folioVO + " ID a actualizar: " + folioVO.getFolio());
+        logger.debug("actualizar() - folio a actualizar:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.getFolio()]");
         int contador = 1;
         try {
 	        StringBuffer sqlUpdateFolio = new StringBuffer("UPDATE FOLIOS SET ");
@@ -429,10 +408,8 @@ public class FoliosDAO extends CommandDAO {
 	        contador = llenarAgregarPsActualizarPar3(folioVO, ps, contador, cadenaLog);
 	        
 	        cadenaLog = cadenaLog.delete(cadenaLog.length() - 2, cadenaLog.length());
-	
-	        logger.debug("actualizar() - Query generado: " + sqlUpdateFolio.toString() + 
-	                " -- Valores: " + cadenaLog);
-	        
+
+            logger.debug("actualizar() - operaciÃ³n ejecutada para folio::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.getFolio(), sqlUpdateFolio.toString()]");
 	        if (contador > 1) {
 	            int intResp = ps.executeUpdate();
 	        }
@@ -940,23 +917,23 @@ public class FoliosDAO extends CommandDAO {
     /**
      * Este metodo aun no esta implementado
      *
-     * @param con conexión para realizar la consulta
+     * @param con conexiï¿½n para realizar la consulta
      * @param vo con los valores a utilizar
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public void eliminar(Connection con, Object vo) throws SQLException {
-        // Método no implementado
+        // Mï¿½todo no implementado
     }
 
     /**
      * Este metodo aun no esta implementado
      *
-     * @param con conexión para realizar la consulta
+     * @param con conexiï¿½n para realizar la consulta
      *
      * @return Una lista que contiene los registros seleccionados
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public List consultarTodos(Connection con) throws SQLException {
         return null;
@@ -965,12 +942,12 @@ public class FoliosDAO extends CommandDAO {
     /**
      * Consulta de un folio
      *
-     * @param con conexión para realizar la consulta
+     * @param con conexiï¿½n para realizar la consulta
      * @param llave para filtrar la consulta
      *
      * @return Object que contiene el registro consultado
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public Object consultarRegistro(Connection con, String llave)
         throws SQLException {
@@ -1279,12 +1256,12 @@ public class FoliosDAO extends CommandDAO {
     /**
      * Consulta de un folio
      *
-     * @param con conexión para realizar la consulta
+     * @param con conexiï¿½n para realizar la consulta
      * @param vo con los valores a utilizar
      *
      * @return Object que contiene el registro consultado
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public Object consultarRegistro(Connection con, Object vo)
         throws SQLException {
@@ -1750,11 +1727,11 @@ public class FoliosDAO extends CommandDAO {
      *
      * @return estatus del folio
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public Integer consultarEstatusFolio(Connection con, String folio)
         throws SQLException {
-        logger.info("Entrando al método consultarEstatusFolio()");
+        logger.info("Entrando al mï¿½todo consultarEstatusFolio()");
 
         Integer intEstatusFolio = null;
         PreparedStatement ps = null;
@@ -1763,8 +1740,7 @@ public class FoliosDAO extends CommandDAO {
 	        String sqlConsEst = "SELECT IDESTATUS FROM FOLIOS WHERE FOLIO = ?";
 	        ps = con.prepareStatement(sqlConsEst);
 	        agregarPs(1, ps, folio, String.class);
-	        logger.debug("consultarEstatusFolio() -- Query del Estatus del Folio: " +
-	            sqlConsEst + " -- Valores: " + folio);
+            logger.debug("consultarEstatusFolio() -- Query del Estatus del Folio::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: sqlConsEst,folio]");
 	        rs = ps.executeQuery();
 	
 	        while (rs.next()) {
@@ -1786,11 +1762,11 @@ public class FoliosDAO extends CommandDAO {
      *
      * @return estatus del folio
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public FolioVO consultarEstatusDesCFolio(Connection con, String folio)
         throws SQLException {
-        logger.info("Entrando al método consultarEstatusFolio()");
+        logger.info("Entrando al mï¿½todo consultarEstatusFolio()");
 
         Integer intEstatusFolio = null;
         FolioVO folioRegreso = new FolioVO();
@@ -1829,7 +1805,7 @@ public class FoliosDAO extends CommandDAO {
      *
      * @return folioVO con los datos del folio
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     private FolioVO getFromResultSet(ResultSet rs) throws SQLException {
         FolioVO folioVO = new FolioVO();
@@ -2017,7 +1993,7 @@ public class FoliosDAO extends CommandDAO {
      *
      * @return folioVO con los datos del folio
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     private FolioVO getFromResultSetOptimo(ResultSet rs) throws SQLException {
         FolioVO folioVO = new FolioVO();
@@ -2058,7 +2034,7 @@ public class FoliosDAO extends CommandDAO {
 
     /**
      * Metodo consultarComenEstatus: Metodo para buscar el comentario del estatus de un folio
-     * @author VIB2AF8 Silvia Ibañez Valerio
+     * @author VIB2AF8 Silvia Ibaï¿½ez Valerio
      * @param con : Conexion a la Base de Datos
      * @param folio : Numero de Folio
      * @param idEstatus : Numero de Estatus
@@ -2066,7 +2042,7 @@ public class FoliosDAO extends CommandDAO {
      * @return String del comentario
      */
 	public String consultarComenEstatus(Connection con, String folio, Integer idEstatus) throws SQLException {	
-		logger.info("Entrando al método consultarComenEstatus()");
+		logger.info("Entrando al mï¿½todo consultarComenEstatus()");
 
         Integer intEstatusFolio = null;
         String comentario = null;
@@ -2096,7 +2072,7 @@ public class FoliosDAO extends CommandDAO {
 
 	public String consultarOficinaVentas(Connection con, String folio)
     throws SQLException {
-    logger.debug("Entrando al método consultarOficinaVentas(): " + folio);
+    logger.debug("Entrando al mï¿½todo consultarOficinaVentas(): " + folio);
 
     String cveOficina = null;
 
@@ -2408,7 +2384,7 @@ public class FoliosDAO extends CommandDAO {
     //NBR Cambios para actualizar el modulo de resguardo
     public boolean actualizaFolioMR(Connection con, String imei) throws SQLException {
             boolean resp = false;
-            logger.debug("Entra al metodo actualizaFolio() con " + imei);
+            logger.debug("Entra al metodo actualizaFolio() con {}", LogUtils.sanitize(imei));
             PreparedStatement ps = null;
 
             try {
@@ -2459,7 +2435,7 @@ public class FoliosDAO extends CommandDAO {
             PreparedStatement ps = null;
 
             try {
-   	        String query = "INSERT INTO HISTESTATUS VALUES(?,SYSDATE,?,'ASURWEB','SE CANCELA EL FOLIO A PETICIÓN DE ASURION',null)";
+   	        String query = "INSERT INTO HISTESTATUS VALUES(?,SYSDATE,?,'ASURWEB','SE CANCELA EL FOLIO A PETICIï¿½N DE ASURION',null)";
 
     	        ps = con.prepareStatement(query);
     	        agregarPs(1, ps, folio, String.class);
@@ -2502,13 +2478,12 @@ public class FoliosDAO extends CommandDAO {
 	        sqlInsertaFolio.append(" VALUES (?,?,?,?,?,?," + "?,?,?,?,?," + "?,?,?,?,?," + "?,?,?,?," +
 	            "?,?,?,?,?," + "?,?,?,?," + "?,?,?,?,?,?,?,?," + "?,?,?," + "?,?,?," + "?,?,?,?,?,?,?,?, ? , ?, ?, ?, ? ,?,?,?,?,?,?)");
 	        ps = con.prepareStatement(sqlInsertaFolio.toString());
-	        logger.debug("insertar() - Folio a Insertar: " + folioVO.getFolio());
+            logger.debug("insertar() - Folio a Insertar :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.getFolio()]");
 	        agregarInsertar(folioVO, ps, cadenaLog);
 	        cadenaLog.append(folioVO.getDescEdoFisico() + ", " + 
 	            new java.sql.Date(DateUtil.getFechaActualMillis(folioVO.getDiferenciaHoraria())) + 
 	            ", " + folioVO.getUsuarioAlta() + ", " + folioVO.getNombreFacturaSap() + ", " + folioVO.getFechaActivacionImei());
-	        logger.debug("insertar() - Query: " + sqlInsertaFolio.toString() + 
-	                " -- Valores: " + cadenaLog);
+            logger.debug("insertar() - Query:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: sqlInsertaFolio.toString(),cadenaLog]");
 	        int intResp = ps.executeUpdate();
 	        logger.debug("insertar() - Resultado Query: " + intResp);
 	        if(intResp==1){
@@ -2517,13 +2492,12 @@ public class FoliosDAO extends CommandDAO {
 	        	sqlInsertaFolio.append(" FECHARECIBIDO,DIASDESFASE,COSTOUNIFICADOANTERIOR,COSTOUNIFICADONUEVO,ORDENBES,CUENTACLIENTE,FOLIO)" ); 
 	        	sqlInsertaFolio.append(" VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,SYSDATE,?,SYSDATE,null,0,null,0,0,'-', null,0,?,?,?,?,?) ");
 		        fd = con.prepareStatement(sqlInsertaFolio.toString());
-		        logger.debug("insertar() - Folio a Insertar: " + folioVO.getFolio());
+                logger.debug("insertar() - Folio a Insertar: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioVO.getFolio()]");
 		        agregarInsertarIMEIS(datObj, fd, cadenaLog, folioVO.getFolio());
 		        cadenaLog.append(folioVO.getDescEdoFisico() + ", " + 
 		            new java.sql.Date(DateUtil.getFechaActualMillis(folioVO.getDiferenciaHoraria())) + 
 		            ", " + folioVO.getUsuarioAlta() + ", " + folioVO.getNombreFacturaSap() + ", " + folioVO.getFechaActivacionImei());
-		        logger.debug("insertar() - Query: " + sqlInsertaFolio.toString() + 
-		                " -- Valores: " + cadenaLog);
+                logger.debug("insertar() - Query con valores :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: sqlInsertaFolio.toString(),cadenaLog]");
 		        fd.executeUpdate();
 	        }
 

@@ -15,6 +15,7 @@ import java.util.Map;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 
 import org.apache.logging.log4j.LogManager; 
 import org.apache.logging.log4j.Logger;
@@ -58,8 +59,20 @@ public class ValidarGarantia {
     String consultaFechaHist;
     private String consultaImeiPMT = null; 
     private Map mapaMateriales9000;
-    
-   
+
+	public static DocumentBuilderFactory secureFactory() throws ParserConfigurationException {
+		DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+
+		factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+		factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+		factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+		factory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+
+		factory.setXIncludeAware(false);
+		factory.setExpandEntityReferences(false);
+
+		return factory;
+	}
     
 	public String consultarEsnImei(OficinaDeVenta ofna, Usuario usuario, String txtEsnImei) {
         log.debug("Entra a consultarEsnImei()");
@@ -106,7 +119,7 @@ public class ValidarGarantia {
             	}
 
     		if(!Settings.CONTINGENCIA_SAP_ACTIVA.equals(Settings.CONTINGENCIA_SAP)){
-        		log.debug("consultarEsnImei() - Consultando datos con txtEsnImei: " + txtEsnImei);
+        		log.debug("consultarEsnImei:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: txtEsnImei]");
         		if ("1".equals(Settings.ACTIVA_FECHAACTIVACION)) {
         		try {
         			//Fecha historico de llamadas
@@ -115,10 +128,10 @@ public class ValidarGarantia {
         			ServiciosGerenciaSisCRM serviciosGerenciaSisCRM = serviciosGerenciaSisCRMProxy.getServiciosGerenciaSisCRM();
         			((ServiciosGerenciaSisCRMSoapBindingStub)serviciosGerenciaSisCRM).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
         			String consultaImeiHistorico_xml = serviciosGerenciaSisCRMProxy.getDatosImeiHistorico(txtEsnImei);
-    			
-        			DocumentBuilderFactory docBuilderFactoryHist = DocumentBuilderFactory.newInstance();
-        			DocumentBuilder docBuilderHist = docBuilderFactoryHist.newDocumentBuilder();
-        			Document docHist = docBuilderHist.parse(new InputSource(new StringReader(consultaImeiHistorico_xml)));
+
+					DocumentBuilderFactory docBuilderFactoryHist = secureFactory();
+					DocumentBuilder docBuilderHist = docBuilderFactoryHist.newDocumentBuilder();
+					Document docHist = docBuilderHist.parse(new InputSource(new StringReader(consultaImeiHistorico_xml)));
         			docHist.getDocumentElement().normalize();
              	
         			NodeList listaNodosHijosHist = docHist.getElementsByTagName("ItemHistoricoImei");
@@ -147,7 +160,7 @@ public class ValidarGarantia {
         		}        			
         		}
         		
-        		//Servicio que consultará si el IMEI cuenta con el beneficio de Telcel UP
+        		//Servicio que consultarï¿½ si el IMEI cuenta con el beneficio de Telcel UP
         		String folioAsurion = null;
         		if(!Settings.CONTINGENCIA_CIRCULO_AZUL.equals(Settings.CONTINGENCIA_CIRCULO)){
         			log.debug("Entra al WS de Circulo Azul");
@@ -158,19 +171,19 @@ public class ValidarGarantia {
         				String cadenaEnvia = "<PETICION><LINEA><IMEI>" + txtEsnImei +
         						"</IMEI><REGION>" + String.valueOf(regionC) + 
         						"</REGION></LINEA><SEGURIDAD><USUARIO>SERTEC</USUARIO></SEGURIDAD></PETICION>";
-        				log.debug("Información Envio: "+cadenaEnvia);
+        				log.debug("Solicitud Circulo Azul:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: cadenaEnvia]");
         				String consultaImei_TelcelUp = proxy.telcelUpImei(cadenaEnvia);	
         				
-        				log.debug("El resultado es : "+ consultaImei_TelcelUp);
-        				DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
-                     	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
-                     	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_TelcelUp)));
+        				log.debug("Respuesta Circulo Azul:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: consultaImei_TelcelUp]");
+						DocumentBuilderFactory docBuilderFactory = secureFactory();
+						DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
+						Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_TelcelUp)));
                      	doc.getDocumentElement().normalize();
                      	Element elemento = (Element) doc.getElementsByTagName("LINEA").item(0);
                      	NodeList ImeiDesc = elemento.getElementsByTagName("FOLIO").item(0).getChildNodes();
                      	if(ImeiDesc != null){
                      		folioAsurion = ImeiDesc.item(0).getNodeValue();
-                         	log.debug("El resultado es : "+ folioAsurion);
+                         	log.debug("Folio Asurion recibido:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folioAsurion]");
                          	if(folioAsurion != null){
                          		if(!"".equals(folioAsurion)){
                          			respuesta = true;
@@ -185,9 +198,13 @@ public class ValidarGarantia {
                      	}
                      	
         			}catch (Exception e) {
-        				log.debug("Erro al consultar el WS de Circulo Azul" + e);
-        			}    			
-        			log.debug("El repuesta es : "+ respuesta);
+						log.error("Validacion Circulo Azul:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: exceptionMessage]");
+						/*
+						log.error("Error en validaciÃ³n de garantÃ­a (Circulo Azul): {}",
+								LogUtils.sanitize(e.getMessage()), e);
+						*/
+					}
+         			log.debug("Validacion Circulo Azul resultado:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: respuesta]");
         			if(respuesta){
         				validacion = "telcelUp";
         			}
@@ -205,10 +222,10 @@ public class ValidarGarantia {
     				((ConsultaIccidImeiSoapBindingStub)consulta).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
                 
                 	String consulta_xml = proxyImei.getEstatusIMEI(txtEsnImei); 
-                	log.debug("El resultado en BD Marcas es : "+ consulta_xml);
-                 	
-                 	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
-                 	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
+                	log.debug("Respuesta BD Marcas:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: consulta_xml]");
+
+					DocumentBuilderFactory docBuilderFactory = secureFactory();
+					DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
                  	Document doc = docBuilder.parse(new InputSource(new StringReader(consulta_xml)));
                  	doc.getDocumentElement().normalize();
                  	Element elemento = (Element) doc.getElementsByTagName("ConsultaIMEI").item(0);
@@ -242,13 +259,7 @@ public class ValidarGarantia {
                 }
     			
     			 datosSap = (DatosSapVO) datosSapService.consultarSapEcac(txtEsnImei, ofna).get(0);
-    			 log.debug("$$$$$$$$$$$$$$$$");
-    			 log.debug("cveMarca "+datosSap.getCveMarca());
-    			 log.debug("cveModelo "+datosSap.getCveModelo());
-    			 log.debug("DescModelo "+datosSap.getDescModelo());
-    			 log.debug("DescMarca "+datosSap.getDescMarca());
-    			 log.debug("DescProvedor "+datosSap.getDescProveedor());
-                 log.debug(">>>>> Valida Datos SAP: "+datosSap); 
+    			 log.debug("Validacion Datos SAP:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: datosSap, cveMarca, cveModelo, descModelo, descMarca, descProveedor]"); 
     			
     			if (datosSap.getHistoricoSap().equals("Si")) {
         			datosSap.setProcesamientoGarantia("Si");
@@ -284,9 +295,9 @@ public class ValidarGarantia {
                     	String regionConsutla = "I";
                     	String mandaInformacion = Settings.TRAMAMDOSKUNO+regionConsutla+Settings.TRAMAMDOSKDOS+Settings.TRAMAMDOSKTRES+txtEsnImei+Settings.TRAMAMDOSKFIN;
                     	String consultaImei_xmlPMT =  consultaSeguroPMT.ejecutaServicio(mandaInformacion);
-                    	log.debug("La respuesta de m2k es: " + consultaImei_xmlPMT); 
-                    	DocumentBuilderFactory docBuilderFactory = DocumentBuilderFactory.newInstance();
-                     	DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
+                    	log.debug("Respuesta m2k recibida:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: consultaImei_xmlPMT]");
+						DocumentBuilderFactory docBuilderFactory = secureFactory();
+						DocumentBuilder docBuilder = docBuilderFactory.newDocumentBuilder();
                      	Document doc = docBuilder.parse(new InputSource(new StringReader(consultaImei_xmlPMT)));
                      	doc.getDocumentElement().normalize();
                      	Element elemento = (Element) doc.getElementsByTagName("RespuestaOK").item(0);
@@ -362,7 +373,7 @@ public class ValidarGarantia {
                           	
                	
     		} else {
-        		log.debug("consultarEsnImei() - Contingencia SAP " + Settings.CONTINGENCIA_SAP_MENSAJE);        		
+        		log.debug("Contingencia SAP activa:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: CONTINGENCIA_SAP_MENSAJE]");        		
                 log.debug("Sale de consultarEsnImei() con: ST:CONTINGENCIA_SAP y result: ERROR");
                 return "consultarEsnImei() - Contingencia SAP " + Settings.CONTINGENCIA_SAP_MENSAJE;        		
         	}
@@ -371,7 +382,7 @@ public class ValidarGarantia {
 			
     				
         }catch (ECACException ge) {
-            log.error("consultarEsnImei() - Error al utilizar el Servicio!", ge);
+            log.error("consultarEsnImei:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: exception]");
             /*setMensaje(ge.getMensajeUsuario());
             setUrl("/jspSertec/servicioClientes/validarGarantia/vg_selHistoricoSap.jsp");
             setTipo(false);
@@ -379,7 +390,7 @@ public class ValidarGarantia {
             log.debug("Sale de consultarEsnImei() con: ECACException y result: ERROR");
             return "consultarEsnImei() - Error al utilizar el Servicio! - "+ge;
         }catch (Exception e){
-        	log.error("consultarEsnImei() - Error al utilizar el Servicio!", e);
+        	log.error("consultarEsnImei:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: exception]");
             log.debug("Sale de consultarEsnImei() con: Exception y result: ERROR");
             return "consultarEsnImei() - Error al utilizar el Servicio! - "+e;  
         }
@@ -398,7 +409,7 @@ public class ValidarGarantia {
    	        	        	                
 
     		if(!Settings.CONTINGENCIA_SAP_ACTIVA.equals(Settings.CONTINGENCIA_SAP)){
-        		log.debug("consultarEsnImei() - Consultando datos con txtEsnImei: " + txtEsnImei);
+        		log.debug("consultarEsnImei:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: txtEsnImei]");
         		
         		
         		String estatusConsulta = "";
@@ -409,14 +420,7 @@ public class ValidarGarantia {
     			
     			
     			 datosSap = (DatosSapVO) datosSapService.consultarSapEcac(txtEsnImei, ofna).get(0);
-    			 log.debug("$$$$$$$$$$$$$$$$");
-    			 log.debug("cveMarca "+datosSap.getCveMarca());
-    			 log.debug("cveModelo "+datosSap.getCveModelo());
-    			 log.debug("DescModelo "+datosSap.getDescModelo());
-    			 log.debug("DescMarca "+datosSap.getDescMarca());
-    			 log.debug("DescProvedor "+datosSap.getDescProveedor());
-    			 log.debug("Desc7mil "+datosSap.getMaterial());
-                 log.debug(">>>>> Valida Datos SAP: "+datosSap); 
+    			 log.debug("Validacion Datos SAP:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: datosSap, cveMarca, cveModelo, descModelo, descMarca, descProveedor, material]"); 
     			
     			if (datosSap.getHistoricoSap().equals("Si")) {
         			datosSap.setProcesamientoGarantia("Si");
@@ -440,7 +444,7 @@ public class ValidarGarantia {
                  	}
         		}        		        		          	               	
     		} else {
-        		log.debug("consultarEsnImei() - Contingencia SAP " + Settings.CONTINGENCIA_SAP_MENSAJE);        		
+        		log.debug("Contingencia SAP activa:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: CONTINGENCIA_SAP_MENSAJE]");        		
                 log.debug("Sale de consultarEsnImei() con: ST:CONTINGENCIA_SAP y result: ERROR");
                 return datosSap;        		
         	}
@@ -449,7 +453,7 @@ public class ValidarGarantia {
 			
     				
         }catch (ECACException ge) {
-            log.error("consultarEsnImei() - Error al utilizar el Servicio!", ge);
+            log.error("consultarEsnImei:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: exception]");
             /*setMensaje(ge.getMensajeUsuario());
             setUrl("/jspSertec/servicioClientes/validarGarantia/vg_selHistoricoSap.jsp");
             setTipo(false);
@@ -457,7 +461,7 @@ public class ValidarGarantia {
             log.debug("Sale de consultarEsnImei() con: ECACException y result: ERROR");
             return datosSap;
         }catch (Exception e){
-        	log.error("consultarEsnImei() - Error al utilizar el Servicio!", e);
+        	log.error("consultarEsnImei:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: exception]");
             log.debug("Sale de consultarEsnImei() con: Exception y result: ERROR");
             return datosSap; 
         }
@@ -476,7 +480,7 @@ public class ValidarGarantia {
             	banderaFoliosSinCerrar = false;            	
 
     		if(!Settings.CONTINGENCIA_SAP_ACTIVA.equals(Settings.CONTINGENCIA_SAP)){
-        		log.debug("consultarEsnImei() - Consultando datos con txtEsnImei: " + txtEsnImei);
+        		log.debug("consultarEsnImei:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: txtEsnImei]");
         		if ("1".equals(Settings.ACTIVA_FECHAACTIVACION)) {
         		try {
         			//Fecha historico de llamadas
@@ -485,10 +489,10 @@ public class ValidarGarantia {
         			ServiciosGerenciaSisCRM serviciosGerenciaSisCRM = serviciosGerenciaSisCRMProxy.getServiciosGerenciaSisCRM();
         			((ServiciosGerenciaSisCRMSoapBindingStub)serviciosGerenciaSisCRM).setTimeout(Settings.TO_WS_CONSULTAICCIDIMEI*1000);
         			String consultaImeiHistorico_xml = serviciosGerenciaSisCRMProxy.getDatosImeiHistorico(txtEsnImei);
-    			
-        			DocumentBuilderFactory docBuilderFactoryHist = DocumentBuilderFactory.newInstance();
-        			DocumentBuilder docBuilderHist = docBuilderFactoryHist.newDocumentBuilder();
-        			Document docHist = docBuilderHist.parse(new InputSource(new StringReader(consultaImeiHistorico_xml)));
+
+					DocumentBuilderFactory docBuilderFactoryHist = secureFactory();
+					DocumentBuilder docBuilderHist = docBuilderFactoryHist.newDocumentBuilder();
+					Document docHist = docBuilderHist.parse(new InputSource(new StringReader(consultaImeiHistorico_xml)));
         			docHist.getDocumentElement().normalize();
              	
         			NodeList listaNodosHijosHist = docHist.getElementsByTagName("ItemHistoricoImei");
@@ -517,7 +521,7 @@ public class ValidarGarantia {
         		}        			
         		}
         		
-        		//Servicio que consultará si el IMEI cuenta con el beneficio de Telcel UP
+        		//Servicio que consultarï¿½ si el IMEI cuenta con el beneficio de Telcel UP
         		String folioAsurion = null;
         		Boolean respuesta= false; //Variable de prueba         		
         		
@@ -528,13 +532,7 @@ public class ValidarGarantia {
         		String modelo_value = "";    			
     			
     			 datosSap = (DatosSapVO) datosSapService.consultarSapEcac(txtEsnImei, ofna).get(0);
-    			 log.debug("$$$$$$$$$$$$$$$$");
-    			 log.debug("cveMarca "+datosSap.getCveMarca());
-    			 log.debug("cveModelo "+datosSap.getCveModelo());
-    			 log.debug("DescModelo "+datosSap.getDescModelo());
-    			 log.debug("DescMarca "+datosSap.getDescMarca());
-    			 log.debug("DescProvedor "+datosSap.getDescProveedor());
-                 log.debug(">>>>> Valida Datos SAP: "+datosSap); 
+    			 log.debug("Validacion Datos SAP:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: datosSap, cveMarca, cveModelo, descModelo, descMarca, descProveedor]"); 
     			
     			if (datosSap.getHistoricoSap().equals("Si")) {
         			datosSap.setProcesamientoGarantia("Si");
@@ -602,7 +600,7 @@ public class ValidarGarantia {
                           	
                	
     		} else {
-        		log.debug("consultarEsnImei() - Contingencia SAP " + Settings.CONTINGENCIA_SAP_MENSAJE);        		
+        		log.debug("Contingencia SAP activa:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: CONTINGENCIA_SAP_MENSAJE]");        		
                 log.debug("Sale de consultarEsnImei() con: ST:CONTINGENCIA_SAP y result: ERROR");
                 return "consultarEsnImei() - Contingencia SAP " + Settings.CONTINGENCIA_SAP_MENSAJE;        		
         	}
@@ -611,7 +609,7 @@ public class ValidarGarantia {
 			
     				
         }catch (ECACException ge) {
-            log.error("consultarEsnImei() - Error al utilizar el Servicio!", ge);
+            log.error("consultarEsnImei:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: exception]");
             /*setMensaje(ge.getMensajeUsuario());
             setUrl("/jspSertec/servicioClientes/validarGarantia/vg_selHistoricoSap.jsp");
             setTipo(false);
@@ -619,7 +617,7 @@ public class ValidarGarantia {
             log.debug("Sale de consultarEsnImei() con: ECACException y result: ERROR");
             return "consultarEsnImei() - Error al utilizar el Servicio! - "+ge;
         }catch (Exception e){
-        	log.error("consultarEsnImei() - Error al utilizar el Servicio!", e);
+        	log.error("consultarEsnImei:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: exception]");
             log.debug("Sale de consultarEsnImei() con: Exception y result: ERROR");
             return "consultarEsnImei() - Error al utilizar el Servicio! - "+e;  
         }

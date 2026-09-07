@@ -22,12 +22,12 @@ import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
-
+import org.owasp.encoder.Encode;
 
 
 
 /**
- * Clase que utiliza el jar de mensajes y permite mandar un SMS al  teléfono que se le indique
+ * Clase que utiliza el jar de mensajes y permite mandar un SMS al  telï¿½fono que se le indique
  *
  * @author
  * @version 1.0
@@ -48,11 +48,11 @@ public abstract class EnviaMensajes {
     private static Logger logger = LogManager.getLogger(EnviaMensajes.class);
 
     /**
-     * Método que permite envíar un mensaje SMS al teléfono especificado.
+     * MÃ©todo que permite envÃ­ar un mensaje SMS al telÃ©fono especificado.
      *
-     * @param mensaje string con el mensaje a envíar .
-     * @param telefono string con el telefono al que se debe envíar el mensaje.  throws
-     *        ECACException Excepción de negocio.
+     * @param mensaje string con el mensaje a envï¿½ar .
+     * @param telefono string con el telefono al que se debe envï¿½ar el mensaje.  throws
+     *        ECACException Excepciï¿½n de negocio.
      * @param validaProfeco boolean para permitir o no que valide profeco
      */
 	public static String mandarMensaje(String mensaje, String telefono, boolean validaProfeco)
@@ -76,18 +76,18 @@ public abstract class EnviaMensajes {
 		}
 		else
 		{
-			mensajeSa = mensaje.replaceAll("á", "a");
-			mensajeSe = mensajeSa.replaceAll("é", "e");
-			mensajeSi = mensajeSe.replaceAll("í", "i");
-			mensajeSo = mensajeSi.replaceAll("ó", "o");
-			mensajeSu = mensajeSo.replaceAll("ú", "u");
-			mensajeSA = mensajeSu.replaceAll("Á", "A");
-			mensajeSE = mensajeSA.replaceAll("É", "E");
-			mensajeSI = mensajeSE.replaceAll("Í", "I");
-			mensajeSO = mensajeSI.replaceAll("Ó", "O");
-			mensajeSU = mensajeSO.replaceAll("Ú", "U");
-			mensajeSn = mensajeSU.replaceAll("ñ", "n");
-			mensajeSN = mensajeSn.replaceAll("Ñ", "N");
+			mensajeSa = mensaje.replaceAll("Ã¡", "a");
+			mensajeSe = mensajeSa.replaceAll("Ã©", "e");
+			mensajeSi = mensajeSe.replaceAll("Ã­", "i");
+			mensajeSo = mensajeSi.replaceAll("Ã³", "o");
+			mensajeSu = mensajeSo.replaceAll("Ãº", "u");
+			mensajeSA = mensajeSu.replaceAll("Ã", "A");
+			mensajeSE = mensajeSA.replaceAll("Ã‰", "E");
+			mensajeSI = mensajeSE.replaceAll("Ã", "I");
+			mensajeSO = mensajeSI.replaceAll("Ã“", "O");
+			mensajeSU = mensajeSO.replaceAll("Ãš", "U");
+			mensajeSn = mensajeSU.replaceAll("Ã±", "n");
+			mensajeSN = mensajeSn.replaceAll("Ã‘", "N");
 					
 			String size = new DecimalFormat("000").format(mensajeSN.length());
 			respuesta = enviaSMS(mensajeSN, telefono, size,validaProfeco);
@@ -96,38 +96,80 @@ public abstract class EnviaMensajes {
 	}
 
 	private static String enviaSMS(String mensaje, String telefono, String size, boolean validaProfeco)
-	{		
+	{
 		Socket socket = null;
 		PrintWriter out = null;
 		BufferedReader in = null;
-		
- 		try
+
+		String tel = telefono != null ? telefono.trim() : "";
+		String sz  = size != null ? size.trim() : "";
+		String msg = mensaje != null ? mensaje.trim() : "";
+
+		if (!tel.matches("\\d{10,15}")) {
+			throw new IllegalArgumentException("TelÃ©fono invÃ¡lido");
+		}
+
+		if (!sz.matches("\\d{1,5}")) {
+			throw new IllegalArgumentException("Size invÃ¡lido");
+		}
+
+		msg = msg.replaceAll("[\\r\\n]+", " ");
+
+		if (msg.length() > 160) {
+			msg = msg.substring(0, 160);
+		}
+
+		if (!msg.matches("[\\p{L}\\p{N}\\s.,;:!Â¡Â¿?@#%()_\\-+/=]{0,160}")) {
+			throw new IllegalArgumentException("Mensaje invÃ¡lido");
+		}
+
+		try
 		{
 			socket = new Socket(Settings.IP_SRV_SMSS, Settings.PTO_SRV_SMSS);
 			out = new PrintWriter(socket.getOutputStream(), true);
 			in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-		
-			String fromUser = Settings.SMPPMENSAJES
+
+			String telSeguro = Encode.forHtmlContent(tel);
+			String szSeguro = Encode.forHtmlContent(sz);
+			String msgSeguro = Encode.forHtmlContent(msg);
+
+			String fromUserSeguro = Settings.SMPPMENSAJES
 					+ (validaProfeco ? Settings.APLICA_PROFECO : Settings.NO_APLICA_PROFECO)
-					+ telefono + size + mensaje;
-			out.println(fromUser);
+					+ telSeguro + szSeguro + msgSeguro;
+
+			out.print(fromUserSeguro);
+			out.print("\r\n");
+			out.flush();
+
 			String fromServer = in.readLine();
-			
-			return fromServer;					
+
+			return fromServer;
 		}
 		catch (IOException e)
 		{
-			logger.debug(e);
+			logger.error("enviaSMS:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: IOException]");
 		}
 		catch (Exception e)
 		{
-			logger.debug(e);
+			logger.error("enviaSMS:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: Exception]");
 		}
 		finally
 		{
+			if (in != null) {
+				try {
+					in.close();
+				} catch (IOException e) {
+					logger.error("enviaSMS cierre BufferedReader:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: IOException]");
+				}
+			}
+
+			if (out != null) {
+				out.close();
+			}
+
 			closeSocket(socket);
 		}
-		
+
 		return "2";
 	}
 
@@ -149,22 +191,22 @@ public abstract class EnviaMensajes {
 	}
 	
     /**
-     * Método que permite envíar un mensaje de correo a la dirección especificada.
+     * Mï¿½todo que permite envï¿½ar un mensaje de correo a la direcciï¿½n especificada.
      *
-     * @param body string con el mensaje a envíar .
-     * @param subject string con el asunto del mensaje a envíar .
+     * @param body string con el mensaje a envï¿½ar .
+     * @param subject string con el asunto del mensaje a envï¿½ar .
      * @param sentTo direcciones de correo a las cuales se desea enviar el mensaje.
      * @param sentCc direcciones de correo a las cuales se desea enviar copia del mensaje.
-     * @param user autorizado para el envío de mensajes de correo.
-     * @param password del usuario autorizado para el envío de mensajes de correo, según la .
-     *        throws ECACException Excepción de negocio.
+     * @param user autorizado para el envï¿½o de mensajes de correo.
+     * @param password del usuario autorizado para el envï¿½o de mensajes de correo, segï¿½n la .
+     *        throws ECACException Excepciï¿½n de negocio.
      */
     public static boolean mandarCorreo(String body, String subject, String sentTo, String user, String password) {
 
         if ((sentTo == null) || (subject == null) || (body == null) || (user == null) ||
                 (password == null) || "".equals(sentTo) || "".equals(subject) || "".equals(body) ||
                 "".equals(user) || "".equals(password)) {
-            logger.debug("mandarCorreo() -- No se tiene la información suficiente " +
+            logger.debug("mandarCorreo() -- No se tiene la informaciï¿½n suficiente " +
                 "para mandar el mail.");
             logger.debug("mandarCorreo() -- Sale de mandaCorreo con error.");
             return false;
@@ -191,7 +233,7 @@ public abstract class EnviaMensajes {
         if ((body == null) || (user == null) ||
                 (password == null) || "".equals(body) ||
                 "".equals(user) || "".equals(password)) {
-            logger.debug("mandarCorreo() -- No se tiene la información suficiente " +
+            logger.debug("mandarCorreo() -- No se tiene la informaciï¿½n suficiente " +
                 "para mandar el mail.");
             logger.debug("mandarCorreo() -- Sale de mandaCorreo con error.");
             return false;
@@ -245,7 +287,7 @@ public abstract class EnviaMensajes {
         if ((body == null) || (user == null) ||
                 (password == null) || "".equals(body) ||
                 "".equals(user) || "".equals(password)) {
-            logger.debug("mandarCorreo() -- No se tiene la información suficiente " +
+            logger.debug("mandarCorreo() -- No se tiene la informaciï¿½n suficiente " +
                 "para mandar el mail.");
             logger.debug("mandarCorreo() -- Sale de mandaCorreo con error.");
             return false;
@@ -300,7 +342,7 @@ public abstract class EnviaMensajes {
         if ((body == null) || (user == null) ||
                 (password == null) || "".equals(body) ||
                 "".equals(user) || "".equals(password)) {
-            logger.debug("mandarCorreo() -- No se tiene la información suficiente " +
+            logger.debug("mandarCorreo() -- No se tiene la informaciï¿½n suficiente " +
                 "para mandar el mail.");
             logger.debug("mandarCorreo() -- Sale de mandaCorreo con error.");
             return false;
@@ -354,7 +396,7 @@ public abstract class EnviaMensajes {
         if ((body == null) || (user == null) ||
                 (password == null) || "".equals(body) ||
                 "".equals(user) || "".equals(password)) {
-            logger.debug("mandarCorreo() -- No se tiene la información suficiente " +
+            logger.debug("mandarCorreo() -- No se tiene la informaciÃ³n suficiente " +
                 "para mandar el mail.");
             logger.debug("mandarCorreo() -- Sale de mandaCorreo con error.");
             return false;
@@ -378,7 +420,7 @@ public abstract class EnviaMensajes {
                 message.addRecipient(
                     Message.RecipientType.TO,
                     new InternetAddress(correos));
-                message.setSubject("MTE | Notificación de ingreso a Servicio T\u00E9cnico");
+                message.setSubject("MTE | NotificaciÃ³n de ingreso a Servicio T\u00E9cnico");
                 message.setContent(multiParte);
 
                 Transport t = session.getTransport("smtp");
@@ -397,7 +439,7 @@ public abstract class EnviaMensajes {
 
 public static StringBuilder armarCorreoIndvidualMTE(String folio, String marca, String cveModelo, String esnImei, String nombreCAC, String falla, String mensaje, String estatus) {  
 	StringBuilder mensajeCorreoIndividualMTE = new StringBuilder();
-	mensajeCorreoIndividualMTE.append("<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"><title>MTE – Notificaci&oacute;n de ingreso a Servicio t&eacute;cnico</title></head>"+
+	mensajeCorreoIndividualMTE.append("<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"><title>MTE Notificaci&oacute;n de ingreso a Servicio t&eacute;cnico</title></head>"+
 			"<body style=\"padding: 0px; background-color: #eaeaea; padding: 0;\" bgcolor=\"#eaeaea\"><table width=\"100%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#eaeaea\">"+
 			"<tr><td style=\"padding: 20px 0px;\"><table width=\"600\" border=\"0\" valign=\"top\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#FFFFFF\"><tr>"+
 			"<td style=\"padding: 30px 50px 0 50px;\"><table style=\"border-collapse:collapse; border-spacing:0; width:100%; border-bottom: solid 1px #dbe4f4;\"><tr>"+
@@ -405,8 +447,8 @@ public static StringBuilder armarCorreoIndvidualMTE(String folio, String marca, 
 			"<a href=\"https://urldefense.com/v3/__https://empresas.mitelcel.com/login__;!!LgsMHu29VFSF66Dmwrc!1ybBIJRNNmE-pSPwa-6RSaElsky5hJLmD7Zu0DmiHDKPXhYTGDSFHph93vEYlf5LS392gRzjkQfPfuZEVuUJzVGZ$\" target=\"_blank\" style=\"text-decoration: none; border: none;\">"+
 			"<img style=\"-ms-interpolation-mode:bicubic;clear:both;outline:0;text-decoration:none; max-width: 100%; width: 100%;\" src=\"http://img1.telcel.com/mitelcel/empresas/mailings/images/MTEfooter.png\" alt=\"Mi Telcel Empresas\"/>"+
 			"</a></td></tr></table></td></tr></table></td></tr><td valign=\"middle\" style=\"padding: 1px 44px;\"><table style=\"border-collapse:collapse; border-spacing:0; width: 100%;\">"+
-			"<tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size: 26px; font-weight: 600; text-align: center; color: #4a4a4a; padding: 50px 6px 20px 6px;\">¡Hola!</td></tr><tr>"+
-			"<td style=\"font-family:Arial,Helvetica,sans-serif;font-size: 16px; color: #4a4a4a; padding: 0 6px 0 6px;\">Tu equipo se ha ingresado exitosamente para revisión de Servicio Técnico con el folio:</td>"+
+			"<tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size: 26px; font-weight: 600; text-align: center; color: #4a4a4a; padding: 50px 6px 20px 6px;\">Hola!</td></tr><tr>"+
+			"<td style=\"font-family:Arial,Helvetica,sans-serif;font-size: 16px; color: #4a4a4a; padding: 0 6px 0 6px;\">Tu equipo se ha ingresado exitosamente para revisiÃ³n de Servicio TÃ©cnico con el folio:</td>"+
 			"</tr></table><table style=\"border-collapse:collapse; border-spacing:0; width: 100%;\"><tr><td style=\"color: #4a4a4a; font-size: 16px; padding: 20px 6px 20px 6px;\" >"+
 			"<table style=\"border-collapse:collapse; border-spacing:0; width: 100%;\"><tr>"+
 			"<td style=\"font-family:Arial,Helvetica,sans-serif;font-size: 18px; text-align: center; color: #4a4a4a; padding: 20px 20px 20px 20px; background-color: #f4f8fd;\">"+
@@ -425,7 +467,7 @@ public static StringBuilder armarCorreoIndvidualMTE(String folio, String marca, 
 			"<tr style=\"vertical-align: top;\"><td style=\"font-family:Arial,Helvetica,sans-serif;color: #4a4a4a; white-space: nowrap; font-size: 16px; padding: 3px 0 0 0;\">Estatus:</td>"+
 			"<td style=\"font-family:Arial,Helvetica,sans-serif;color: #4a4a4a; font-size: 16px; padding: 3px 0 3px 20px;\"><strong>"+estatus+"</strong></tr></table></td></tr></table>"+
 			"<table style=\"border-collapse:collapse; border-spacing:0; width: 100%;\"><tr>"+
-			"<td style=\"color: #4a4a4a; font-family:Arial,Helvetica,sans-serif; font-size: 16px; padding: 40px 6px 20px 6px;\">Puedes consultar el estatus de Servicio Técnico de tu equipo en la sección <a href=\"https://urldefense.com/v3/__https://empresas.mitelcel.com/servicio-tecnico__;!!LgsMHu29VFSF66Dmwrc!1ybBIJRNNmE-pSPwa-6RSaElsky5hJLmD7Zu0DmiHDKPXhYTGDSFHph93vEYlf5LS392gRzjkQfPfuZEVqhheIrp$\" style=\"color: #4a4a4a; text-decoration: none;\"><strong>Consulta de Servicio Técnico</strong></a></td>"+
+			"<td style=\"color: #4a4a4a; font-family:Arial,Helvetica,sans-serif; font-size: 16px; padding: 40px 6px 20px 6px;\">Puedes consultar el estatus de Servicio TÃ©cnico de tu equipo en la secciÃ³n <a href=\"https://urldefense.com/v3/__https://empresas.mitelcel.com/servicio-tecnico__;!!LgsMHu29VFSF66Dmwrc!1ybBIJRNNmE-pSPwa-6RSaElsky5hJLmD7Zu0DmiHDKPXhYTGDSFHph93vEYlf5LS392gRzjkQfPfuZEVqhheIrp$\" style=\"color: #4a4a4a; text-decoration: none;\"><strong>Consulta de Servicio TÃ©cnico</strong></a></td>"+
 			"</tr></table><table style=\"border-collapse:collapse; border-spacing:0; width:100%; border-bottom: solid 1px #dbe4f4;\"><tr><td></td></tr></table>"+
 			"<table style=\"border-collapse:collapse; border-spacing:0; width: 100%;\"><tr><td style=\"padding: 30px 0px;\"><table style=\"border-collapse:collapse; border-spacing:0; width: 101px;\" align=\"center\">"+
 			"<tr><td><a href=\"https://urldefense.com/v3/__https://empresas.mitelcel.com/login__;!!LgsMHu29VFSF66Dmwrc!1ybBIJRNNmE-pSPwa-6RSaElsky5hJLmD7Zu0DmiHDKPXhYTGDSFHph93vEYlf5LS392gRzjkQfPfuZEVuUJzVGZ$\" target=\"_blank\" style=\"outline:0;text-decoration:none;\">"+
@@ -450,7 +492,7 @@ public static StringBuilder armarCorreoIndvidualMTE(String folio, String marca, 
 
 public static StringBuilder armarCorreoMTE(String mensaje) {  
 	StringBuilder mensajeCorreoMasivoMTE = new StringBuilder();
-	mensajeCorreoMasivoMTE.append(" <html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"><title>MTE – Notificaci&oacute;n de ingreso a Servicio t&eacute;cnico</title></head>"+
+	mensajeCorreoMasivoMTE.append(" <html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"><title>MTE  Notificaci&oacute;n de ingreso a Servicio t&eacute;cnico</title></head>"+
 	"<body style=\"padding: 0px; background-color: #eaeaea; padding: 0;\" bgcolor=\"#eaeaea\"><table width=\"100%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#eaeaea\"> "+
 	"<tr><td style=\"padding: 20px 0px;\"><table width=\"600\" border=\"0\" valign=\"top\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"#FFFFFF\"><tr> "+
 	"<td style=\"padding: 30px 50px 0 50px;\"><table style=\"border-collapse:collapse; border-spacing:0; width:100%; border-bottom: solid 1px #dbe4f4;\"><tr> "+
@@ -458,7 +500,7 @@ public static StringBuilder armarCorreoMTE(String mensaje) {
 	"<a href=\"https://urldefense.com/v3/__https://empresas.mitelcel.com/login__;!!LgsMHu29VFSF66Dmwrc!1Ep3NvTQrOOdObFrN8KadUZfW7oaoZA2_MHvexd1Yk6RKUrW6gHWVtpZWqMkrQzEJnEIn8GE5eirqb4C7_y2sJin$\" target=\"_blank\" style=\"text-decoration: none; border: none;\"> "+
 	"<img style=\"-ms-interpolation-mode:bicubic;clear:both;outline:0;text-decoration:none; max-width: 100%; width: 100%;\" src=\"http://img1.telcel.com/mitelcel/empresas/mailings/images/MTEfooter.png\" alt=\"Mi Telcel Empresas\"/> "+
 	"</a></td></tr></table></td></tr></table></td></tr><tr><td valign=\"middle\" style=\"padding: 1px 44px;\"><table style=\"border-collapse:collapse; border-spacing:0; width: 100%;\"><tr> "+
-	"<td style=\"font-family:Arial,Helvetica,sans-serif;font-size: 26px; font-weight: 600; text-align: center; color: #4a4a4a; padding: 50px 6px 20px 6px;\">¡Hola!</td></tr><tr> "+
+	"<td style=\"font-family:Arial,Helvetica,sans-serif;font-size: 26px; font-weight: 600; text-align: center; color: #4a4a4a; padding: 50px 6px 20px 6px;\">Â¡Hola!</td></tr><tr> "+
 	"<td style=\"font-family:Arial,Helvetica,sans-serif;font-size: 16px; color: #4a4a4a; padding: 0 6px 40px 6px;\">Descarga el documento adjunto para conocer el detalle de los equipos ingresados a Servicio T&eacute;cnico.</td> "+
 	"</tr><tr><td><table align=\"center\" style=\"width: 120px; height: 120px;\"><tr><td style=\"text-align: center; background-color: #f4f8fd; height: 120px\"> "+
 	"<img style=\"-ms-interpolation-mode:bicubic;clear:both;outline:0;text-decoration:none;\" src=\"http://img1.telcel.com/mitelcel/empresas/mailings/images/icon_adjunto_mail.png\" alt=\"\"/> "+

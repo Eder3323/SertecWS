@@ -23,83 +23,83 @@ public class HistoricosDAO extends CommandDAO {
 
 	/** Variable para el log de la consola */
     private static Logger logger = LogManager.getLogger(HistoricosDAO.class);
-	
-    public List<FolioVO> consultarBDHistFolios(Connection con, String esnImei)  throws SQLException {
+
+    public List<FolioVO> consultarBDHistFolios(Connection con, String esnImei) throws SQLException {
         logger.debug("Entrando a consultaBDHist L 161()");
 
-        List listDatosSertecEIVO = new LinkedList();    
+        List<FolioVO> listDatosSertecEIVO = new LinkedList<>();
 
         PreparedStatement ps = null;
         ResultSet rs = null;
+
         try {
-            StringBuffer sqlConsultaHist = new StringBuffer(" SELECT F.FOLIO, F.IDESTATUS,  F.ESNIMEI AS ESN, ");
-            sqlConsultaHist.append(" F.TELEFONO ,   ");
+
+            StringBuffer sqlConsultaHist = new StringBuffer();
+
+            sqlConsultaHist.append(" SELECT F.FOLIO, F.IDESTATUS, F.ESNIMEI AS ESN, ");
+            sqlConsultaHist.append(" F.TELEFONO, ");
             sqlConsultaHist.append(" TO_CHAR(F.FECHAALTA,'DD/MM/YYYY HH:MI:SS') AS FECHAALTA, ");
-            sqlConsultaHist.append(" D.IDFALLA AS FALLA,  (CASE D.IDGARANTIA  WHEN 41 THEN 'SI' ");
-            sqlConsultaHist.append(" WHEN 42 THEN 'NO' WHEN 43 THEN 'OTRO' ELSE '' END) AS GARANTIA, ");
+            sqlConsultaHist.append(" D.IDFALLA AS FALLA, ");
+            sqlConsultaHist.append(" (CASE D.IDGARANTIA WHEN 41 THEN 'SI' WHEN 42 THEN 'NO' WHEN 43 THEN 'OTRO' ELSE '' END) AS GARANTIA, ");
             sqlConsultaHist.append(" D.NUEVOESNIMEI AS NUEVOESN, ");
-            sqlConsultaHist.append(" CC.NOMBRE AS CAC ,   CE.DESCRIPCION AS ESTATUS, CF.DESCRIPCION AS DESCFALLA, ");
+            sqlConsultaHist.append(" CC.NOMBRE AS CAC, CE.DESCRIPCION AS ESTATUS, CF.DESCRIPCION AS DESCFALLA, ");
             sqlConsultaHist.append(" F.PROGRAMAHTC, TO_CHAR(F.FECHAESTATUSENTREGA,'DD/MM/YYYY HH:MI:SS') AS FECHAESTATUS ");
             sqlConsultaHist.append(" FROM DIAGNOSTICO D ");
-            sqlConsultaHist.append(" LEFT OUTER JOIN CATFALLA CF ON D.IDFALLA = CF.IDFALLA,  ");
-            sqlConsultaHist.append(" FOLIOS F, CATESTATUS CE, CATSOFICINADEVENTAS CC");
+            sqlConsultaHist.append(" LEFT OUTER JOIN CATFALLA CF ON D.IDFALLA = CF.IDFALLA, ");
+            sqlConsultaHist.append(" FOLIOS F, CATESTATUS CE, CATSOFICINADEVENTAS CC ");
             sqlConsultaHist.append(" WHERE (D.FOLIO = F.FOLIO) ");
-            sqlConsultaHist.append(" AND ( F.IDESTATUS = CE.IDESTATUS ) ");
-            sqlConsultaHist.append(" AND ( F.CVEOFICINADEVENTAS = CC.CVEOFICINADEVENTAS ) ");
-            sqlConsultaHist.append(" AND ( F.REGION = CC.REGION ) ");
-            sqlConsultaHist.append(" AND (( F.ESNIMEI like'" + esnImei + "%') OR ( D.NUEVOESNIMEI like'" + esnImei + "%' )) ");
-            sqlConsultaHist.append(" AND ( F.FECHAALTA BETWEEN ? AND ? ) ");
-            
+            sqlConsultaHist.append(" AND (F.IDESTATUS = CE.IDESTATUS) ");
+            sqlConsultaHist.append(" AND (F.CVEOFICINADEVENTAS = CC.CVEOFICINADEVENTAS) ");
+            sqlConsultaHist.append(" AND (F.REGION = CC.REGION) ");
+            sqlConsultaHist.append(" AND ((F.ESNIMEI LIKE ?) OR (D.NUEVOESNIMEI LIKE ?)) ");
+            sqlConsultaHist.append(" AND (F.FECHAALTA BETWEEN ? AND ?) ");
+
             sqlConsultaHist.append(" UNION ");
-            sqlConsultaHist.append(" SELECT F.FOLIO AS FOLIO, F.IDESTATUS AS IDESTATUS,  F.ESNIMEI AS ESN, ");
-            sqlConsultaHist.append(" F.TELEFONO ,  TO_CHAR(F.FECHAALTA,'DD/MM/YYYY HH:MI:SS') AS FECHAALTA, ");  
-            sqlConsultaHist.append(" 0 AS FALLA, '' AS GARANTIA,  '' AS NUEVOESN,  CC.NOMBRE AS CAC,  ");   
-            sqlConsultaHist.append(" CE.DESCRIPCION AS ESTATUS,   '' AS DESCFALLA, ");            
-            sqlConsultaHist.append(" F.PROGRAMAHTC, TO_CHAR(F.FECHAESTATUSENTREGA,'DD/MM/YYYY HH:MI:SS') AS FECHAESTATUS");
-            sqlConsultaHist.append(" FROM FOLIOS F, CATESTATUS CE, CATSOFICINADEVENTAS CC "); 
-            sqlConsultaHist.append(" WHERE ( F.IDESTATUS = CE.IDESTATUS )   ");
-            sqlConsultaHist.append(" AND ( F.CVEOFICINADEVENTAS = CC.CVEOFICINADEVENTAS ) "); 
-            sqlConsultaHist.append(" AND ( F.REGION = CC.REGION ) ");
-            sqlConsultaHist.append(" AND ( F.ESNIMEI like'" + esnImei + "%' )"); 
-            /*sqlConsultaHist.append(" AND ( F.IDESTATUS IN (1001,1002,2001,2002,1044, 1045, 1046,  ");
-            sqlConsultaHist.append(" 1047, 1048, 1049, 2017, 2099, 1074 ))");*/        
+
+            sqlConsultaHist.append(" SELECT F.FOLIO, F.IDESTATUS, F.ESNIMEI AS ESN, ");
+            sqlConsultaHist.append(" F.TELEFONO, TO_CHAR(F.FECHAALTA,'DD/MM/YYYY HH:MI:SS') AS FECHAALTA, ");
+            sqlConsultaHist.append(" 0 AS FALLA, '' AS GARANTIA, '' AS NUEVOESN, CC.NOMBRE AS CAC, ");
+            sqlConsultaHist.append(" CE.DESCRIPCION AS ESTATUS, '' AS DESCFALLA, ");
+            sqlConsultaHist.append(" F.PROGRAMAHTC, TO_CHAR(F.FECHAESTATUSENTREGA,'DD/MM/YYYY HH:MI:SS') AS FECHAESTATUS ");
+            sqlConsultaHist.append(" FROM FOLIOS F, CATESTATUS CE, CATSOFICINADEVENTAS CC ");
+            sqlConsultaHist.append(" WHERE (F.IDESTATUS = CE.IDESTATUS) ");
+            sqlConsultaHist.append(" AND (F.CVEOFICINADEVENTAS = CC.CVEOFICINADEVENTAS) ");
+            sqlConsultaHist.append(" AND (F.REGION = CC.REGION) ");
+            sqlConsultaHist.append(" AND (F.ESNIMEI LIKE ?) ");
+
             sqlConsultaHist.append(" ORDER BY FECHAALTA DESC ");
 
             ps = con.prepareStatement(sqlConsultaHist.toString());
-            logger.debug("consultaBDHist() QUERY: " + sqlConsultaHist.toString());
-            //--COA
-            
-            Calendar calendar = GregorianCalendar.getInstance();
-            calendar.setTime(GregorianCalendar.getInstance().getTime());
-            calendar.add(Calendar.DAY_OF_YEAR, -400);
-            
-            logger.debug("consultaBDHist() FECHA INI: " + calendar.getTime());
-            logger.debug("consultaBDHist() FECHA FIN: " + GregorianCalendar.getInstance().getTime());
-            
-            agregarPs(1, ps, calendar.getTime(), Timestamp.class);
-            agregarPs(2, ps, GregorianCalendar.getInstance().getTime(), Timestamp.class);	        
 
-            //--COA        
-            
-            logger.debug("consultaBDHist() - qry Historicos= " + sqlConsultaHist + 
-                " -- Valores: " + esnImei + ", " + esnImei  + " Fecha Inial: " + calendar.getTime()
-                    .toString() + " Fecha Final: " + GregorianCalendar.getInstance().getTime()
-                        .toString());
-            
+            //  PARAMETROS
+            String likeValue = esnImei + "%";
+
+            int index = 1;
+
+            ps.setString(index++, likeValue); // F.ESNIMEI
+            ps.setString(index++, likeValue); // D.NUEVOESNIMEI
+
+            Calendar calendar = GregorianCalendar.getInstance();
+            calendar.add(Calendar.DAY_OF_YEAR, -400);
+
+            ps.setTimestamp(index++, new Timestamp(calendar.getTimeInMillis()));
+            ps.setTimestamp(index++, new Timestamp(System.currentTimeMillis()));
+
+            ps.setString(index++, likeValue); // UNION
+
+            logger.debug("consultaBDHist() - ejecuciÃ³n segura");
+
             rs = ps.executeQuery();
 
-            while (rs.next()) {     
-                listDatosSertecEIVO.add(getFromResultSetFolio(con, rs));            
+            while (rs.next()) {
+                listDatosSertecEIVO.add(getFromResultSetFolio(con, rs));
             }
-        } 
-        finally {
-        	if(ps!=null){
-        		ps.close();
-        	}        	
-        	if(rs!=null){
-        		rs.close();
-        	}
+
+        } finally {
+            if (ps != null) ps.close();
+            if (rs != null) rs.close();
         }
+
         return listDatosSertecEIVO;
     }
 	
@@ -156,14 +156,14 @@ public class HistoricosDAO extends CommandDAO {
 	}
     
     /**
-     * Método de obtiene la Fecha de Entrega de un cliente.
+     * Mï¿½todo de obtiene la Fecha de Entrega de un cliente.
      *
-     * @param con : Conexión actual a la base de datos
-     * @param strFolio : Folio a consultar en históricos
+     * @param con : Conexiï¿½n actual a la base de datos
+     * @param strFolio : Folio a consultar en histï¿½ricos
      *
      * @return FechaEntr
      *
-     * @throws SQLException Excepción de Sql
+     * @throws SQLException Excepciï¿½n de Sql
      */
     public Date getFechaEntrega(Connection con, String strFolio)
         throws SQLException {
@@ -202,7 +202,7 @@ public class HistoricosDAO extends CommandDAO {
         List listaRegistrosIncum = new LinkedList();
 
         try {
-	        logger.info("Entrando al método consultarIMEINuevo(s)");
+	        logger.info("Entrando al mï¿½todo consultarIMEINuevo(s)");
 	
 	        StringBuffer sqlConsulaFolioD = new StringBuffer(" SELECT FOLIO ");
 	        sqlConsulaFolioD.append(" FROM DIAGNOSTICO ");
@@ -210,10 +210,9 @@ public class HistoricosDAO extends CommandDAO {
 	
 	        ps = con.prepareStatement(sqlConsulaFolioD.toString());
 	        agregarPs(1, ps, imei, String.class);
-	        rs = ps.executeQuery(); //Ejecución de Query
-	                
-	        logger.info("consultarFolioEcac() -- Query de Diagnostico: " + 
-	            sqlConsulaFolioD.toString() + " -- Valores: " + imei);
+	        rs = ps.executeQuery(); //Ejecuciï¿½n de Query
+
+            logger.info("consultarFolioEcac() - consulta ejecutada correctamente");
 	
 	        while (rs.next()) {
 	        	folioB = rs.getString("FOLIO");

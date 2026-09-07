@@ -7,7 +7,8 @@ import java.text.NumberFormat;
 import java.util.LinkedList;
 import java.util.List;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.sertec.gscrm.dicrm.sertec.dao.CommandService;
@@ -31,15 +32,15 @@ public class DatosSapService extends CommandService {
     private ProveedorDAO proveedorDAO = new ProveedorDAO();
     
     /**
-     * Método que permite realizar la consulta del estatus de Esn en Sap
+     * Mï¿½todo que permite realizar la consulta del estatus de Esn en Sap
      *
      * @param esnImei Cadena con el Esn/Imei que se va a buscar en Sap
      * @param oficinaDeVenta clave de la oficina de ventas
      *
-     * @return lista con los DatosSapVO que tienen la información traida de Sap  usando los métodos
+     * @return lista con los DatosSapVO que tienen la informaciï¿½n traida de Sap  usando los mï¿½todos
      *         de E-cac
      *
-     * @throws ECACException Excepción de Ecac
+     * @throws ECACException Excepciï¿½n de Ecac
      */
     @SuppressWarnings("unchecked")
 	public List consultarSapEcac(String esnImei, OficinaDeVenta oficinaDeVenta)
@@ -77,13 +78,13 @@ public class DatosSapService extends CommandService {
             //medicionDAO.fin(id_Medicion);
             
             if ((listDatosSap == null) || (listDatosSap.size() == 0)) {
-                logger.debug("consultarSapEcac() - No hay Datos de Sap del ESN:" + esnImei);                
+                logger.debug("consultarSapEcac() - No hay datos de SAP del ESN::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: esnImei]");
                 datosSapVO.setHistoricoSap("No");
             } 
             else {
-                logger.debug("consultarSapEcac() - Datos de Sap correctos del ESN:" + esnImei);
+                logger.debug("consultarSapEcac() - Datos de SAP correctos del ESN::: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: esnImei]");
                 DatosStatusSerie datosStatusSerie = (DatosStatusSerie) listDatosSap.get(0);
-                logger.debug("consultarSapEcac() - datosStatusSerie: " + datosStatusSerie);
+                logger.debug("consultarSapEcac() - datosStatusSerie recibido correctamente");
                 datosSapVO.setEsnImei(esnImei);
                 datosSapVO.setFechaFacturacion(datosStatusSerie.getFechaFactura());
                 datosSapVO.setNumFactura(datosStatusSerie.getFolioFactura());
@@ -186,17 +187,17 @@ public class DatosSapService extends CommandService {
     }
 	
     /**
-     * Metodo para realizar la búsqueda de una Marca
+     * Metodo para realizar la bï¿½squeda de una Marca
      *
      * @param cveProveedor proveedor a buscar
      *
-     * @return String: Cadena con la descripción
+     * @return String: Cadena con la descripciï¿½n
      *
-     * @throws ECACException Excepción de Ecac
+     * @throws ECACException Excepciï¿½n de Ecac
      */
     public String consultarDescProveedor(String cveProveedor)
         throws ECACException {
-        logger.debug("Entrando al método consultarDescProveedor()");
+        logger.debug("Entrando al mï¿½todo consultarDescProveedor()");
 
         String descProveedor = null;
         Connection conSertec=null;
@@ -217,7 +218,7 @@ public class DatosSapService extends CommandService {
         	try {
 				if (conSertec != null) conSertec.close();
 			} catch (SQLException e) {
-				// TODO Bloque catch generado automáticamente
+				// TODO Bloque catch generado automï¿½ticamente
 				e.printStackTrace();
 			}
         }

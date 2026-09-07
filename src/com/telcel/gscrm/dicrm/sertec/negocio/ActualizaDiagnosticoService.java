@@ -24,6 +24,7 @@ import com.telcel.gscrm.dicrm.sertec.vo.FolioVO;
 import com.telcel.gscrm.dicrm.sertec.vo.HistoricoEstatusVO;
 import com.telcel.gscrm.dicrm.sertec.vo.OficinaDeVenta;
 import com.telcel.gscrm.dicrm.sertec.vo.Usuario;
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
 
 public class ActualizaDiagnosticoService extends CommandService {
 
@@ -76,8 +77,6 @@ public class ActualizaDiagnosticoService extends CommandService {
             boolean bandera = false;
             if (flujo.getEstatusSig() != null) {
                 StringTokenizer st = new StringTokenizer(flujo.getEstatusSig(), ",");
-                logger.debug("diagnostico() - flujo: " + st + ",foliovo.getIdEstatus() " + 
-                        foliovo.getIdEstatus().toString());
                 while (st.hasMoreTokens()) {
                     if (st.nextToken().trim().equals(foliovo.getIdEstatus().toString().trim())) {
                         bandera = true;
@@ -136,58 +135,58 @@ public class ActualizaDiagnosticoService extends CommandService {
         //  Lista de IDESTATUS
         List diagnostico = new ArrayList();
         diagnostico.add("1001"); //0 Capturada sin Imprimir
-        diagnostico.add("1002"); //1 Pendiente a Revisión
+        diagnostico.add("1002"); //1 Pendiente a Revisiï¿½n
         diagnostico.add("1003"); //2 Reparado
         diagnostico.add("1004"); //3 Entregado a Asesor
         diagnostico.add("1005"); //4 Entregado
         diagnostico.add("1006"); //5 Revisado (FFC)
         diagnostico.add("1007"); //6 Notificar reparacion por cortesia
-        diagnostico.add("1008"); //7 Acepta Reparación por cortesia
-        diagnostico.add("1009"); //8 Sin reparación
+        diagnostico.add("1008"); //7 Acepta Reparaciï¿½n por cortesia
+        diagnostico.add("1009"); //8 Sin reparaciï¿½n
         diagnostico.add("1010"); //9 Reparado por cortesia
-        diagnostico.add("1011"); //10 Rechaza Reparación por cortesía
+        diagnostico.add("1011"); //10 Rechaza Reparaciï¿½n por cortesï¿½a
         diagnostico.add("1012"); //11 Cotizacion por Telcel
-        diagnostico.add("1013"); //12 Rechaza Cotización por Cac
-        diagnostico.add("1014"); //13 Acepta Cotización por Cac
-        diagnostico.add("1015"); //14 Emisión de formato de pago
+        diagnostico.add("1013"); //12 Rechaza Cotizaciï¿½n por Cac
+        diagnostico.add("1014"); //13 Acepta Cotizaciï¿½n por Cac
+        diagnostico.add("1015"); //14 Emisiï¿½n de formato de pago
         diagnostico.add("1016"); //15 Reparado con Costo en CAC
-        diagnostico.add("1017"); //16 Cotización por CSA
+        diagnostico.add("1017"); //16 Cotizaciï¿½n por CSA
         diagnostico.add("1018"); //17 Acepta cotizar con CSA
-        diagnostico.add("1019"); //18 Pendiente Envío a cotizar CSA
-        diagnostico.add("1020"); //19 Envío a cotizar CSA
-        diagnostico.add("1021"); //20 Notificación del CSA
-        diagnostico.add("1022"); //21 Acepta reparación con costo CSA
-        diagnostico.add("1023"); //22 Reparación Autorizada con Costo en CSA
-        diagnostico.add("1024"); //23 Reparado con Costo CSA (cambio físico)
+        diagnostico.add("1019"); //18 Pendiente Envï¿½o a cotizar CSA
+        diagnostico.add("1020"); //19 Envï¿½o a cotizar CSA
+        diagnostico.add("1021"); //20 Notificaciï¿½n del CSA
+        diagnostico.add("1022"); //21 Acepta reparaciï¿½n con costo CSA
+        diagnostico.add("1023"); //22 Reparaciï¿½n Autorizada con Costo en CSA
+        diagnostico.add("1024"); //23 Reparado con Costo CSA (cambio fï¿½sico)
         diagnostico.add("1025"); //24 Reparado con Costo CSA
         diagnostico.add("1026"); //25 Cambio Fisico por Incumplimiento
-        diagnostico.add("1027"); //26 Rechaza reparación con Costo
-        diagnostico.add("1028"); //27 Reparación Rechazada con Costo en CSA
-        diagnostico.add("1029"); //28 Rechaza cotización con CSA
+        diagnostico.add("1027"); //26 Rechaza reparaciï¿½n con Costo
+        diagnostico.add("1028"); //27 Reparaciï¿½n Rechazada con Costo en CSA
+        diagnostico.add("1029"); //28 Rechaza cotizaciï¿½n con CSA
         diagnostico.add("1030"); //29 Pendiente Factura
-        diagnostico.add("1031"); //30 Pendiente Envío a CSA
+        diagnostico.add("1031"); //30 Pendiente Envï¿½o a CSA
         diagnostico.add("1032"); //31 Envio a CSA
-        diagnostico.add("1033"); //32 Recepción de Equipo
-        diagnostico.add("1034"); //33 Reparado CSA (cambio físico)
+        diagnostico.add("1033"); //32 Recepciï¿½n de Equipo
+        diagnostico.add("1034"); //33 Reparado CSA (cambio fï¿½sico)
         diagnostico.add("1035"); //34 Reparado CSA
         diagnostico.add("1036"); //35 Cambio Fisico por Incumplimiento
-        diagnostico.add("1037"); //36 Entrega a Almacén
+        diagnostico.add("1037"); //36 Entrega a Almacï¿½n
         diagnostico.add("1038"); //37 Entrega a Asesor con cambio de equipo
-        diagnostico.add("1039"); //38 Emisión de formato de pago 
-        diagnostico.add("1040"); //39 Emisión de formato de pago 
+        diagnostico.add("1039"); //38 Emisiï¿½n de formato de pago 
+        diagnostico.add("1040"); //39 Emisiï¿½n de formato de pago 
         diagnostico.add("1099"); //40 Cancelada
         diagnostico.add("1041"); //41 Entrega de Factura
         diagnostico.add("1042"); //42 No autorizado, Recibido en CAC
         diagnostico.add("1043"); //43 Cambio Fisico por Incumplimiento
         diagnostico.add("1044"); //44 Solicitar Informacion
         diagnostico.add("1045"); //45 Entrega de Informacion
-        diagnostico.add("1046"); //46 Cliente Rechaza Reparación
+        diagnostico.add("1046"); //46 Cliente Rechaza Reparaciï¿½n
         diagnostico.add("1047"); //47 Notificar a Usuario
         diagnostico.add("1048"); //48 Cliente Acepta Condiciones
         diagnostico.add("1049"); //49 Monitoreo
         diagnostico.add("1050"); //50 Revisado
         diagnostico.add("1051"); //51 No Reparado en CSA
-        diagnostico.add("1052"); //52 Reparado CSA por Cortesía
+        diagnostico.add("1052"); //52 Reparado CSA por Cortesï¿½a
         diagnostico.add("1053"); //53 Resguardo
         diagnostico.add("1054"); //54 Reingreso
         diagnostico.add("1055"); //55 Reincidente
@@ -196,15 +195,15 @@ public class ActualizaDiagnosticoService extends CommandService {
         diagnostico.add("1057"); //57 Reingreso por CSA
         diagnostico.add("1058"); //58 Capturado sin Imprimir
         diagnostico.add("1059"); //59 Recepccion de doctos
-        diagnostico.add("1060"); //60 Valoración
+        diagnostico.add("1060"); //60 Valoraciï¿½n
         diagnostico.add("1061"); //61 Reposicion de Equipo  CSA
         diagnostico.add("1062"); //62 No Procede Cambio
         diagnostico.add("1063"); //63 Entregado Asesor conCambio de Equipo CSA
         diagnostico.add("1064"); //64 Cliente Notificado Sin Cambio
         diagnostico.add("2022"); //65 Reingresado en C.A.C.
         diagnostico.add("1065"); //66 Incumplimiento por Ruta
-        diagnostico.add("1066"); //67 Reparación con costo en CSA
-        diagnostico.add("1067"); //68 Emisión de Factura de Reparación
+        diagnostico.add("1066"); //67 Reparaciï¿½n con costo en CSA
+        diagnostico.add("1067"); //68 Emisiï¿½n de Factura de Reparaciï¿½n
         diagnostico.add("1068"); //69 Asignacion de Serie
         diagnostico.add("4002"); //70 Pendiente a revision Accesorio
         diagnostico.add("4003"); //71 Reparado Accesorio
@@ -218,7 +217,8 @@ public class ActualizaDiagnosticoService extends CommandService {
         diagnostico.add("1073"); //79 Buy Back
         diagnostico.add("1076"); //80 Pendiente por recibir por PMT
         diagnostico.add("1077"); //81 REcibido por PMT   
-        diagnostico.add("1078"); //82 Incumplimineto por PMT   
+        diagnostico.add("1078"); //82 Incumplimineto por PMT
+        diagnostico.add("984");//83 Pendiente Trade In
         return diagnostico;
     }
     
@@ -238,73 +238,74 @@ public class ActualizaDiagnosticoService extends CommandService {
         
         switch (index) {
             case 0: // Capturada sin Imprimir
-            case 1: // Pendiente a Revisión
+            case 1: // Pendiente a Revisiï¿½n
             case 25: // 1026 Cambio fisico por Incumplimiento (Proceso Automatico)
             case 58: // 1058 Capturada sin Imprimir, CSA
             case 70: // 4002 Pendiente Revision Acc
                 break;
                 
-            //Inserción de Diagnostico
+            //Inserciï¿½n de Diagnostico
             case 6:   //1007 Notificar reparacion por cortesia
             case 11:  //1012 Cotizacion por Telcel
-            case 16:  //1017 Cotización por CSA
+            case 16:  //1017 Cotizaciï¿½n por CSA
                 diagnosticoDAO.insertar(conSertec, diagnosticovo);
                 foliosDAO.actualizar(conSertec, foliovo);
                 break;  
                 
-            //Actualización de Diagnostico
+            //Actualizaciï¿½n de Diagnostico
             case 9:   //1010 Reparado por cortesia 
-            case 14: //1015 Emisión de formato de pago
+            case 14: //1015 Emisiï¿½n de formato de pago
             case 15:  //1016 Reparado con Costo en CAC
-            case 18:  //1019 Pendiente Envío a cotizar CSA
-            case 19:  //1020 Envío a cotizar CSA
-            case 20:  //1021 Notificación del CSA
-            case 23: //1024 Reparado con Costo CSA (cambio físico)
+            case 18:  //1019 Pendiente Envï¿½o a cotizar CSA
+            case 19:  //1020 Envï¿½o a cotizar CSA
+            case 20:  //1021 Notificaciï¿½n del CSA
+            case 23: //1024 Reparado con Costo CSA (cambio fï¿½sico)
             case 24: //1025 Reparado con Costo CSA
             case 31: //1032 Envio a CSA
-            case 32: //1033 Recepción de Equipo
-            case 33: //1034 Reparado CSA (cambio físico)
+            case 32: //1033 Recepciï¿½n de Equipo
+            case 33: //1034 Reparado CSA (cambio fï¿½sico)
             case 34: //1035 Reparado  CSA
             case 37: //1038 Entrega a Asesor con cambio de equipo
-            case 38: //1039 Emisión de Formato de Pago
-            case 39: //1040 Emisión de Formato de Pago
+            case 38: //1039 Emisiï¿½n de Formato de Pago
+            case 39: //1040 Emisiï¿½n de Formato de Pago
             case 51: //1051 No Reparado en CSA
-            case 52: //1052 Reparado CSA por Cortesía
+            case 52: //1052 Reparado CSA por Cortesï¿½a
             case 66: //1065 Incumplimiento por Ruta
-            case 68: //1066 Emisión de Formato de Pago
+            case 68: //1066 Emisiï¿½n de Formato de Pago
             case 69: //1068 Asignacion de Serie
             case 75: //4038 Entrega a Asesor con cambio de equipo
-            	
+            case 83: //984 Pendiente Trade In
+
                 diagnosticoDAO.actualizar(conSertec, diagnosticovo);
                 foliosDAO.actualizar(conSertec, foliovo);
                 break;   
 
-            //Solo Actualización del Folio
+            //Solo Actualizaciï¿½n del Folio
             case 4: //1005 Entregado al Cliente
-            case 7: //1008 Acepta Reparación por cortesia
-            case 10: //1011 Rechaza Reparación por cortesía
-            case 12: //1013 Rechaza Cotización por Cac
-            case 13: //1014 Acepta Cotización por Cac
+            case 7: //1008 Acepta Reparaciï¿½n por cortesia
+            case 10: //1011 Rechaza Reparaciï¿½n por cortesï¿½a
+            case 12: //1013 Rechaza Cotizaciï¿½n por Cac
+            case 13: //1014 Acepta Cotizaciï¿½n por Cac
             case 17: //1018 Acepta cotizar con CSA
-            case 21: //1022 Acepta reparación con costo CSA
-            case 22: //Reparación Autorizada con Costo en CSA
-            case 26: //1027 Rechaza reparación con Costo
-            case 27: //1028 Reparación Rechazada con Costo en CSA
-            case 28: //1029 Rechaza cotización con CSA
-            case 36: //1037 Entrega a Almacén
+            case 21: //1022 Acepta reparaciï¿½n con costo CSA
+            case 22: //Reparaciï¿½n Autorizada con Costo en CSA
+            case 26: //1027 Rechaza reparaciï¿½n con Costo
+            case 27: //1028 Reparaciï¿½n Rechazada con Costo en CSA
+            case 28: //1029 Rechaza cotizaciï¿½n con CSA
+            case 36: //1037 Entrega a Almacï¿½n
             case 41: //1041 Entrega de Factura
             case 42: //1042 No Autorizado, Recibido en CAC
             case 43: //1043 Cambio Fisico por Incumplimiento
-            case 44: //Solicitar Información
-            case 45: //Entrega de Información
-            case 46: //Cliente Rechaza Reparación
+            case 44: //Solicitar Informaciï¿½n
+            case 45: //Entrega de Informaciï¿½n
+            case 46: //Cliente Rechaza Reparaciï¿½n
             case 47: //Notificar a Cliente
             case 48: //Cliente Acepta Condiciones
             case 49: //1049 Monitoreo            	
             case 53: //1053 Resguardo
-            case 59: //1059 Recepción de Doctos
-            case 60: //1060 Valoración
-            case 61: //1061 Reposición de Equipo CSA
+            case 59: //1059 Recepciï¿½n de Doctos
+            case 60: //1060 Valoraciï¿½n
+            case 61: //1061 Reposiciï¿½n de Equipo CSA
             case 62: //1062 No Procede Cambio 
             case 64: //1064 Cliente notificado, Sin Cambio
             case 73: //4005 Entreado Acc
@@ -316,9 +317,9 @@ public class ActualizaDiagnosticoService extends CommandService {
             case 2:  //1003 Reparado
             case 3:  //1004 Entregado a Asesor
             case 5:  //1006 Revisado (FFC)
-            case 8:  //1009 Sin Reparación
+            case 8:  //1009 Sin Reparaciï¿½n
             case 29: //1030 Pendiente Factura
-            case 30: //1031 Pendiente Envío a CSA
+            case 30: //1031 Pendiente Envï¿½o a CSA
             case 35: //Cambio Fisico por Incumplimiento
             case 40: //1099 Cancelada
             case 50: //1050 Revisado
@@ -326,7 +327,7 @@ public class ActualizaDiagnosticoService extends CommandService {
             case 56: //1056 Reincidente III 
             case 63: //1063 Entregado a Asesor con Cambio de Equipo
             case 65: //2022 Reingresado en C.A.C.
-            case 67: //1066 Reparación con costo en CSA
+            case 67: //1066 Reparaciï¿½n con costo en CSA
             case 71: //4003 Entregado Acc
             case 72: //4004 Entregado a Asesor Acc
             case 74: //4006 CG_Accesorio Acc
@@ -516,32 +517,57 @@ public class ActualizaDiagnosticoService extends CommandService {
         logger.debug("Entro a insertarLogBES()");
 
         Connection conSertec = null;
-        try {
-			conSertec = getConexion();
-		} catch (Exception e1) {
-			e1.printStackTrace();
-		} 
-        logger.debug("insertarLogBES() - Conexion a BD abierta");
-        Integer estatusActualFolio = null;
 
         try {
+            conSertec = getConexion();
+            logger.debug("insertarLogBES() - Conexion a BD abierta");
+
+            conSertec.setAutoCommit(false);
+
             respBesDAO.insertarLog(conSertec, folio, request, response);
+
             conSertec.commit();
-        } 
-        catch (SQLException sqle) {
-            throw new ECACException(sqle, ECACException.DB_ERROR_CODE,
-                "[ST:ADS_EAF-01] - " + ERROR_CONSULTAR);
+
+        } catch (SQLException sqle) {
+            try {
+                if (conSertec != null) {
+                    conSertec.rollback();
+                }
+            } catch (SQLException rollbackEx) {
+                logger.error("Error al hacer rollback en insertarLogBES()", rollbackEx);
+            }
+
+            throw new ECACException(
+                    sqle,
+                    ECACException.DB_ERROR_CODE,
+                    "[ST:ADS_EAF-01] - " + ERROR_CONSULTAR
+            );
+
+        } catch (Exception e) {
+            try {
+                if (conSertec != null) {
+                    conSertec.rollback();
+                }
+            } catch (SQLException rollbackEx) {
+                logger.error("Error al hacer rollback en insertarLogBES()", rollbackEx);
+            }
+
+            throw new ECACException(
+                    e,
+                    ECACException.DB_ERROR_CODE,
+                    "[ST:ADS_EAF-99] - Error general al insertar log BES"
+            );
+
+        } finally {
+            try {
+                if (conSertec != null) {
+                    conSertec.setAutoCommit(true);
+                    conSertec.close();
+                }
+            } catch (SQLException e) {
+                logger.debug(e);
+            }
         }
-        finally {
-        	try { 
-				if (conSertec != null){
-					conSertec.close(); 
-				} 
-			}catch (SQLException e) { 
-				logger.debug(e); 
-			}
-        }
-        	        
     }
 
  public void insertarLogMobile(String folio, String request, String response) throws ECACException {

@@ -5,7 +5,8 @@ import java.util.LinkedList;
 import java.util.List;
 
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.telcel.gscrm.dicrm.sertec.excepciones.ECACException;
@@ -31,7 +32,7 @@ public class ActualizarEstatusFolio {
     
     String folio = "";
 	/**
-	 * Método que actualiza el estatus del folio dependiendo de la opción
+	 * Mï¿½todo que actualiza el estatus del folio dependiendo de la opciï¿½n
 	 * seleccionada.
 	 * 
 	 * @return El nombre del result al que se va a redirigir.
@@ -93,8 +94,8 @@ public class ActualizarEstatusFolio {
 				log.error("execute() - Error al utilizar el Servicio!", e);
 				//TODO MSC Estos action mandan exception pero mandan como si fueran success 
 				if (e.toString().contains("SAP")) {
-					log.error(e.getMensajeUsuario());
-					return "Error: "+e.getMensajeUsuario();
+					log.error("Error en SAP ");
+					return "Error al procesar la solicitud con el sistema SAP.";
 				} else {
 					log.debug("Sale de execute() de actualizar estatus Folio con excepcion ECACException y result: ERROR");		
 					return "Sale de execute() de actualizar estatus Folio con excepcion ECACException y result: ERROR";
@@ -123,7 +124,7 @@ public class ActualizarEstatusFolio {
 	}
 	
 	/**
-	 * Método que complementa un diagnosticoVO con información que queremos se
+	 * Mï¿½todo que complementa un diagnosticoVO con informaciï¿½n que queremos se
 	 * actualice en la BD.
 	 * 
 	 * @param diagnosticoVO
@@ -131,7 +132,7 @@ public class ActualizarEstatusFolio {
 	 * @param cveUsuario
 	 *            Clave del usuario en session.
 	 * @throws ECACException
-	 *             Excepción de negocio.
+	 *             Excepciï¿½n de negocio.
 	 */
 	private void crearDiagnostico(DiagnosticoVO diagnosticoVO, String cveUsuario, boolean isRobado,
 			String reparacionRealizada, String txtNuevoEsnImei, String idSigEstatus) throws ECACException {
@@ -165,8 +166,8 @@ public class ActualizarEstatusFolio {
 				comtGarantia= "NO, EQUIPO PickupOnly";
 			}else{
 				idFalla = "7013";
-				desDiagnostico = "EQUIPO REPORTADO POR DAÑO Y CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL";
-				comtGarantia=  "NO, EQUIPO DAÑADO";
+				desDiagnostico = "EQUIPO REPORTADO POR DAï¿½O Y CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL";
+				comtGarantia=  "NO, EQUIPO DAï¿½ADO";
 			}
 
 			// String idFalla = (isRobado) ? "6854" : "7013";
@@ -174,11 +175,11 @@ public class ActualizarEstatusFolio {
 			diagnosticoVO.setFallas(idFalla);
 			//diagnosticoVO.setDiagnostico((isRobado) ? 
 				//"EQUIPO REPORTADO POR ROBO Y CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL" : 
-					//"EQUIPO REPORTADO POR DAÑO Y CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL");
+					//"EQUIPO REPORTADO POR DAï¿½O Y CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL");
 			diagnosticoVO.setDiagnostico(desDiagnostico);
 			diagnosticoVO.setComentarioGarantia(comtGarantia);
 			diagnosticoVO.setIdGarantia(42);	// No tiene garantia
-			//diagnosticoVO.setComentarioGarantia((isRobado) ? "NO, EQUIPO ROBADO" : "NO EQUIPO DAÑADO");
+			//diagnosticoVO.setComentarioGarantia((isRobado) ? "NO, EQUIPO ROBADO" : "NO EQUIPO DAï¿½ADO");
 		}
 		establecerSecciones(diagnosticoVO, cveUsuario, isRobado, reparacionRealizada, txtNuevoEsnImei, idSigEstatus);
 		
@@ -186,24 +187,24 @@ public class ActualizarEstatusFolio {
 	}
 	
 	/**
-	 * Método extraido para establecer las secciones de los diferentes JSPs que
+	 * Mï¿½todo extraido para establecer las secciones de los diferentes JSPs que
 	 * se pueden mostrar.
 	 * 
 	 * @param diagnosticoVO
-	 *            El VO que estamos complementando dependiendo de la sección
+	 *            El VO que estamos complementando dependiendo de la secciï¿½n
 	 * @param cveUsuario
 	 *            Clave del usuario en session.
 	 * @param ofna
 	 *            Objeto en session de la Oficina de Ventas.
 	 * 
 	 * @throws ECACException
-	 *             Excepción de negocio.
+	 *             Excepciï¿½n de negocio.
 	 */
 	private void establecerSecciones(DiagnosticoVO diagnosticoVO, String cveUsuario,  
 			boolean isRobado, String reparacionRealizada, String txtNuevoEsnImei, String idSigEstatus) throws ECACException {
 		
 		if(Settings.PENDIENTE_RECIBIR_PMT.equals(idSigEstatus)){
-			log.debug("Entra a secPMT para poner la reparación");
+			log.debug("Entra a secPMT para poner la reparaciï¿½n");
 			diagnosticoVO.setFolioEcac(0L);
 			if(isRobado)
 				diagnosticoVO.setTipoReparacion(256);
@@ -258,7 +259,7 @@ public class ActualizarEstatusFolio {
 			try {
 				listaHistFoliosCandados = consultaHistoricoSertec.consultarBDHistFolios(originalAssetIMEI);
 			} catch (ECACException e) {
-				// TODO Bloque catch generado automáticamente
+				// TODO Bloque catch generado automï¿½ticamente
 				e.printStackTrace();
 			}
 			Boolean contador = false;

@@ -20,16 +20,10 @@
    </ns1:handler>
   </ns1:requestFlow>
  </ns1:globalConfiguration>
- <ns1:handler name="Authenticate" type="java:org.apache.axis.handlers.SimpleAuthenticationHandler"/>
- <ns1:handler name="URLMapper" type="java:org.apache.axis.handlers.http.URLMapper"/>
- <ns1:handler name="soapAudit" type="java:com.telcel.gscrm.dicrm.sertec.ws.SoapAuditHandler"/>
  <ns1:handler name="LocalResponder" type="java:org.apache.axis.transport.local.LocalResponder"/>
- <ns1:service name="AdminService" provider="java:MSG">
-  <ns1:parameter name="allowedMethods" value="AdminService"/>
-  <ns1:parameter name="enableRemoteAdmin" value="false"/>
-  <ns1:parameter name="className" value="org.apache.axis.utils.Admin"/>
-  <ns1:namespace>http://xml.apache.org/axis/wsdd/</ns1:namespace>
- </ns1:service>
+ <ns1:handler name="URLMapper" type="java:org.apache.axis.handlers.http.URLMapper"/>
+ <ns1:handler name="Authenticate" type="java:org.apache.axis.handlers.SimpleAuthenticationHandler"/>
+ <ns1:handler name="soapAudit" type="java:com.telcel.gscrm.dicrm.sertec.ws.SoapAuditHandler"/>
  <ns1:service name="Version" provider="java:RPC">
   <ns1:parameter name="allowedMethods" value="getVersion"/>
   <ns1:parameter name="className" value="org.apache.axis.Version"/>
@@ -537,12 +531,18 @@
   <ns1:parameter name="schemaQualified" value="http://ws.sertec.dicrm.gscrm.telcel.com,http://excepciones.sertec.dicrm.gscrm.telcel.com,http://vo.sertec.dicrm.gscrm.telcel.com"/>
   <ns1:parameter name="wsdlTargetNamespace" value="http://ws.sertec.dicrm.gscrm.telcel.com"/>
   <ns1:parameter name="wsdlServiceElement" value="GeneraFolioService"/>
-  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns101:DatVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.DatVO" xmlns:ns101="http://vo.sertec.dicrm.gscrm.telcel.com"/>
-  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns102:TelcelUpPrepagoVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpPrepagoVO" xmlns:ns102="http://vo.sertec.dicrm.gscrm.telcel.com"/>
-  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns103:ECACException" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" xmlns:ns103="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
-  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns104:TelcelUpSiniestrosVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpSiniestrosVO" xmlns:ns104="http://vo.sertec.dicrm.gscrm.telcel.com"/>
-  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns105:CommandVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.CommandVO" xmlns:ns105="http://vo.sertec.dicrm.gscrm.telcel.com"/>
-  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns106:TelcelUpClienteVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpClienteVO" xmlns:ns106="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns101:TelcelUpClienteVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpClienteVO" xmlns:ns101="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns102:CommandVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.CommandVO" xmlns:ns102="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns103:DatVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.DatVO" xmlns:ns103="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns104:ECACException" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.excepciones.ECACException" xmlns:ns104="http://excepciones.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns105:TelcelUpPrepagoVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpPrepagoVO" xmlns:ns105="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+  <ns1:typeMapping deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="" qname="ns106:TelcelUpSiniestrosVO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" type="java:com.telcel.gscrm.dicrm.sertec.vo.TelcelUpSiniestrosVO" xmlns:ns106="http://vo.sertec.dicrm.gscrm.telcel.com"/>
+ </ns1:service>
+ <ns1:service name="AdminService" provider="java:MSG">
+  <ns1:parameter name="allowedMethods" value="AdminService"/>
+  <ns1:parameter name="enableRemoteAdmin" value="false"/>
+  <ns1:parameter name="className" value="org.apache.axis.utils.Admin"/>
+  <ns1:namespace>http://xml.apache.org/axis/wsdd/</ns1:namespace>
  </ns1:service>
  <ns1:transport name="http">
   <ns1:requestFlow>

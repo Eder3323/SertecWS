@@ -12,11 +12,16 @@ import java.net.URLConnection;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.GregorianCalendar;
+import java.util.Set;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 
-import org.apache.logging.log4j.LogManager; 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import com.telcel.gscrm.dicrm.sertec.util.SecurityUtils;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.commons.lang.StringUtils;
+import org.owasp.encoder.Encode;
 
 import com.sertec.gscrm.dicrm.sertec.dao.ConsultasSertecDAO;
 import com.telcel.gscrm.dicrm.sertec.excepciones.ECACException;
@@ -84,7 +89,7 @@ public class CambiosIMEI {
             conn.disconnect();
 						
 		} catch (IOException e) {
-			// TODO Bloque catch generado automáticamente
+			// TODO Bloque catch generado automï¿½ticamente
 			e.printStackTrace();
 		} 		 			       				
 		return perfil;
@@ -99,7 +104,7 @@ public class CambiosIMEI {
 			try {
 				TimeUnit.SECONDS.sleep(2);
 			} catch (InterruptedException e) {
-				// TODO Bloque catch generado automáticamente
+				// TODO Bloque catch generado automï¿½ticamente
 				e.printStackTrace();
 			}
 			orderOfertaSeguro = actualizaOrden(folio,imeiNuevo, motivo, telefono, imeiAnterior, region, orderOfertaSus);
@@ -107,7 +112,7 @@ public class CambiosIMEI {
 				try {
 					TimeUnit.SECONDS.sleep(2);
 				} catch (InterruptedException e) {
-					// TODO Bloque catch generado automáticamente
+					// TODO Bloque catch generado automï¿½ticamente
 					e.printStackTrace();
 				}
 				mensajeActualiza = actualizaImeiBES(folio,imeiNuevo, motivo, telefono, imeiAnterior, region, orderOfertaSeguro, noEmpleado);
@@ -183,8 +188,11 @@ public class CambiosIMEI {
 					+sistema
 					+"</sistema></actualizarImeiEnSuscripcion></act:actualizarImeiEnSuscripcion></soapenv:Body></soapenv:Envelope>";					
 			
-			String urlTT = Settings.END_POINT_BES_CI;			
-			log.debug("mensaje cambio a bd: " + inputXML);
+			String urlTT = Settings.END_POINT_BES_CI;
+			log.debug("mensaje cambio a bd generado (length={})",
+					inputXML != null ? inputXML.length() : 0);
+			// SSRF FIX
+			SecurityUtils.validateUrl(urlTT);
 			URL url = new URL(urlTT);
 			URLConnection connection = url.openConnection();
 			HttpURLConnection httpConn = (HttpURLConnection) connection;
@@ -193,11 +201,7 @@ public class CambiosIMEI {
 			buffer = inputXML.getBytes();
 			bout.write(buffer);
 			String b = bout.toString();
-			if (b.indexOf("error") != -1) {
-				System.out.println(b);
-			} else {
-				System.out.println("Error");
-			}
+
 
 			httpConn = putPropiedadesBES(httpConn);
 			httpConn.setRequestProperty("Content-Length", String.valueOf(b.length()));
@@ -282,8 +286,11 @@ public class CambiosIMEI {
 					+sistema
 					+"</sistema></actualizarImeiEnOfertaSeguro></act:actualizarImeiEnOfertaSeguro></soapenv:Body></soapenv:Envelope>";					
 			
-			String urlTT = Settings.END_POINT_BES_CI;			
-			log.debug("mensaje cambio a bd: " + inputXML);
+			String urlTT = Settings.END_POINT_BES_CI;
+			log.debug("mensaje cambio a bd generado (length={})",
+					inputXML != null ? inputXML.length() : 0);
+			// SSRF FIX
+			SecurityUtils.validateUrl(urlTT);
 			URL url = new URL(urlTT);
 			URLConnection connection = url.openConnection();
 			HttpURLConnection httpConn = (HttpURLConnection) connection;
@@ -292,11 +299,7 @@ public class CambiosIMEI {
 			buffer = inputXML.getBytes();
 			bout.write(buffer);
 			String b = bout.toString();
-			if (b.indexOf("error") != -1) {
-				System.out.println(b);
-			} else {
-				System.out.println("Error");
-			}
+
 
 			httpConn = putPropiedadesBES(httpConn);
 			httpConn.setRequestProperty("Content-Length",
@@ -383,8 +386,11 @@ public class CambiosIMEI {
 					+"</sistema><plataforma>0"
 					+"</plataforma></actualizarImeiEnIMEIDB></act:actualizarImeiEnIMEIDB></soapenv:Body></soapenv:Envelope>";					
 			
-			String urlTT = Settings.END_POINT_BES_CI;			
-			log.debug("mensaje cambio a bd: " + inputXML);
+			String urlTT = Settings.END_POINT_BES_CI;
+			log.debug("mensaje cambio a bd generado (length={})",
+					inputXML != null ? inputXML.length() : 0);
+			// SSRF FIX
+			SecurityUtils.validateUrl(urlTT);
 			URL url = new URL(urlTT);
 			URLConnection connection = url.openConnection();
 			HttpURLConnection httpConn = (HttpURLConnection) connection;
@@ -393,11 +399,7 @@ public class CambiosIMEI {
 			buffer = inputXML.getBytes();
 			bout.write(buffer);
 			String b = bout.toString();
-			if (b.indexOf("error") != -1) {
-				System.out.println(b);
-			} else {
-				System.out.println("Error");
-			}
+
 
 			httpConn = putPropiedadesBES(httpConn);
 			httpConn.setRequestProperty("Content-Length",
@@ -471,8 +473,11 @@ public class CambiosIMEI {
 					+ cveMaterial
 					+ "</sku></consultaEquipos></con:consultaEquipos></soapenv:Body></soapenv:Envelope>";					
 			
-			String urlTT = Settings.END_P_CA;;			
-			log.debug("mensaje CA: " + inputXML);
+			String urlTT = Settings.END_P_CA;;
+			log.debug("mensaje CA:",
+					inputXML != null ? inputXML.length() : 0);
+			// SSRF FIX
+			SecurityUtils.validateUrl(urlTT);
 			URL url = new URL(urlTT);
 			URLConnection connection = url.openConnection();
 			HttpURLConnection httpConn = (HttpURLConnection) connection;
@@ -481,11 +486,7 @@ public class CambiosIMEI {
 			buffer = inputXML.getBytes();
 			bout.write(buffer);
 			String b = bout.toString();
-			if (b.indexOf("error") != -1) {
-				System.out.println(b);
-			} else {
-				System.out.println("Error");
-			}
+
 
 			httpConn = putPropiedades(httpConn);
 			httpConn.setRequestProperty("Content-Length",
@@ -516,7 +517,7 @@ public class CambiosIMEI {
 				equipoM2K.setCveModeloM2k(modelo);
 			}						
 			
-			log.info("El SERVICIO DE CA respondió satisfactoriamente con codigo :"
+			log.info("El SERVICIO DE CA respondiï¿½ satisfactoriamente con codigo :"
 					+ marca + ".. " + modelo);
 
 		} catch (Exception e) {
@@ -578,8 +579,11 @@ public class CambiosIMEI {
 					+ fzvM2k
 					+ "</fzaVentas><autentica>N</autentica></aplicacion></cambioEquipo></igt:cambioEquipo></soapenv:Body></soapenv:Envelope>";					
 			
-			String urlTT = Settings.END_P_M2K;			
-			log.debug("mensaje M2k: " + inputXML);
+			String urlTT = Settings.END_P_M2K;
+			log.debug("mensaje M2k:",
+					inputXML != null ? inputXML.length() : 0);
+			// SSRF FIX
+			SecurityUtils.validateUrl(urlTT);
 			URL url = new URL(urlTT);
 			URLConnection connection = url.openConnection();
 			HttpURLConnection httpConn = (HttpURLConnection) connection;
@@ -588,11 +592,6 @@ public class CambiosIMEI {
 			buffer = inputXML.getBytes();
 			bout.write(buffer);
 			String b = bout.toString();
-			if (b.indexOf("error") != -1) {
-				System.out.println(b);
-			} else {
-				System.out.println("Error");
-			}
 
 			httpConn = putPropiedades(httpConn);
 			httpConn.setRequestProperty("Content-Length",String.valueOf(b.length()));
@@ -631,12 +630,17 @@ public class CambiosIMEI {
 	}
 	
 	public String customerIDClient(String folio, String imeiNuevo){
+		String imeiNormalizado = imeiNuevo != null ? imeiNuevo.trim() : "";
 		String mensajeActualizacion = null;
 		String responseString = "";
 		String outputString = "";
-		String messageUUID = "ADE3-42RF-35TR-ODU4 -" + imeiNuevo;			
+		String messageUUID = "ADE3-42RF-35TR-ODU4 -" + imeiNormalizado;
 		String version = "1.0.0";
-		String sendBy  = Settings.SEND_BY_SWR;						
+		String sendBy  = Settings.SEND_BY_SWR;
+
+		String messageUUIDSeguro = Encode.forXmlContent(messageUUID);
+		String versionSeguro = Encode.forXmlContent(version);
+		String sendBySeguro = Encode.forXmlContent(sendBy);
 	
 		long timeInMillis = System.currentTimeMillis();
 		GregorianCalendar calendar = new GregorianCalendar();
@@ -645,72 +649,99 @@ public class CambiosIMEI {
 		String ahora = dateFormat.format(calendar.getTime());
 		String ft = ahora.substring(0, 10);
 		String sc = ahora.substring(11, ahora.length());
-		String inputXML = "";	
-		
+		String inputXML = "";
+
+		if (!imeiNormalizado.matches("[a-zA-Z0-9]{1,30}")) {
+			throw new IllegalArgumentException("IMEI invÃ¡lido");
+		}
+		String imeiSeguro = Encode.forXmlContent(imeiNormalizado);
+
 		try {
 
 			inputXML = "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tel=\"http://www.amx.com.mx/mexico/telcel/di/sds/bes/crm/esb/telcelinterfaceservices\" xmlns:v1=\"http://amx.com/mexico/telcel/esb/v1_2\">"
 					+ "<soapenv:Header/><soapenv:Body><tel:queryIMEI><controlData><v1:version>"
-					+ version
+					+ versionSeguro
 					+ "</v1:version><v1:businessCode>SendIMEINote</v1:businessCode>"
 					+"<v1:messageUUID>"
-					+messageUUID
+					+messageUUIDSeguro
 					+"</v1:messageUUID><v1:requestDate>" 
 					+ ft
 					+ "T"
 					+ sc
 					+"</v1:requestDate>"
 					+"<v1:sendBy>"
-					+sendBy
+					+sendBySeguro
 					+"</v1:sendBy><v1:besCrmRequestHeader><v1:beId>101</v1:beId><v1:regionId>1000.00</v1:regionId><v1:operatorInfo><v1:operatorCode>101</v1:operatorCode><v1:orgId>1000.00</v1:orgId></v1:operatorInfo>	<v1:channelType>622</v1:channelType></v1:besCrmRequestHeader>" 
 					+"</controlData><queryIMEI><iMEI>"
-					+imeiNuevo
+					+imeiSeguro
 					+"</iMEI>"
 					+"</queryIMEI></tel:queryIMEI></soapenv:Body></soapenv:Envelope>";					
 			
-			String urlTT = Settings.END_POINT_SWR;			
-			log.debug("mensaje cambio a SWR_BES: " + inputXML);
-			URL url = new URL(urlTT);
-			URLConnection connection = url.openConnection();
-			HttpURLConnection httpConn = (HttpURLConnection) connection;
-			ByteArrayOutputStream bout = new ByteArrayOutputStream();
-			byte[] buffer = new byte[inputXML.length()];
-			buffer = inputXML.getBytes();
-			bout.write(buffer);
-			String b = bout.toString();
-			if (b.indexOf("error") != -1) {
-				System.out.println(b);
-			} else {
-				System.out.println("Error");
-			}
+			String urlTT = Settings.END_POINT_SWR;
+			log.debug("mensaje cambio a SWR_BES generado (length={})",
+					inputXML != null ? inputXML.length() : 0);
+			// FIX Server-Side Request Forgery (SSRF) (CWE ID 918)
+//			SecurityUtils.validateUrl(urlTT);
+//			URL url = new URL(urlTT);
+//			URLConnection connection = url.openConnection();
+//			HttpURLConnection httpConn = (HttpURLConnection) connection;
+			HttpURLConnection httpConn = SecurityUtils.openValidatedHttpConnection(urlTT);
+
+			byte[] payload = inputXML.getBytes(StandardCharsets.UTF_8);
 
 			httpConn = putPropiedadesBES(httpConn);
-			httpConn.setRequestProperty("Content-Length",
+			httpConn.setRequestProperty("Content-Length", String.valueOf(payload.length));
 
-			String.valueOf(b.length()));
+			OutputStream out = null;
+			BufferedReader in = null;
 
-			OutputStream out = httpConn.getOutputStream();
-			out.write(b.getBytes());
-			out.close();
-			InputStreamReader isr = null;
-			if (httpConn.getResponseCode() == 200) {
-				isr = new InputStreamReader(httpConn.getInputStream());
-			} else {
-				isr = new InputStreamReader(httpConn.getErrorStream());
+			try {
+				out = httpConn.getOutputStream();
+				out.write(payload);
+				out.flush();
+				InputStreamReader isr;
+				if (httpConn.getResponseCode() == 200) {
+					isr = new InputStreamReader(httpConn.getInputStream(), StandardCharsets.UTF_8);
+				} else {
+					isr = new InputStreamReader(httpConn.getErrorStream(), StandardCharsets.UTF_8);
+				}
+
+				in = new BufferedReader(isr);
+
+				while ((responseString = in.readLine()) != null) {
+					outputString = outputString + responseString;
+				}
+
+			} finally {
+				if (in != null) {
+					try {
+						in.close();
+					} catch (IOException e) {
+						log.error("customerIDClient:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: IOException]");
+					}
+				}
+
+				if (out != null) {
+					try {
+						out.close();
+					} catch (IOException e) {
+						log.error("customerIDClient:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: IOException]");
+					}
+				}
+
+				if (httpConn != null) {
+					httpConn.disconnect();
+				}
 			}
-			BufferedReader in = new BufferedReader(isr);
-			// Write the SOAP message response to a String.
-			while ((responseString = in.readLine()) != null) {
-				outputString = outputString + responseString;
-			}			
 			mensajeActualizacion = StringUtils.substringBetween(outputString,
-					"<customerId>", "</customerId>");	
-			log.debug("mensaje customerId: " + mensajeActualizacion);	
-			log.debug("mensaje customerId salida: " + outputString);			
+					"<customerId>", "</customerId>");
+			log.debug("mensaje customerId:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: mensajeActualizacion]");
+			log.debug("mensaje customerId salida recibido:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: outputString]");
 			actualizaDiagnosticoService.insertarLogBES(folio, inputXML, outputString);
 
 		} catch (Exception e) {
-			log.error("error al notificar a BES," + e);
+			log.error("Error al notificar a BES: {}",
+					LogUtils.sanitize(e.getMessage()), e);
 		}
 		
 		return mensajeActualizacion;
@@ -775,8 +806,11 @@ public class CambiosIMEI {
 					+ cveUsuario
 					+ "</usuario></asignarIMEIVirtual></ime:asignarIMEIVirtual></soapenv:Body></soapenv:Envelope>";					
 			
-			String urlTT = Settings.URL_DSAF;			
-			log.debug("mensaje dsaf: " + inputXML);
+			String urlTT = Settings.URL_DSAF;
+			log.debug("mensaje dsaf:",
+					inputXML != null ? inputXML.length() : 0);
+			// SSRF FIX
+			SecurityUtils.validateUrl(urlTT);
 			URL url = new URL(urlTT);
 			URLConnection connection = url.openConnection();
 			HttpURLConnection httpConn = (HttpURLConnection) connection;
@@ -785,11 +819,6 @@ public class CambiosIMEI {
 			buffer = inputXML.getBytes();
 			bout.write(buffer);
 			String b = bout.toString();
-			if (b.indexOf("error") != -1) {
-				System.out.println(b);
-			} else {
-				System.out.println("Error");
-			}
 
 			httpConn = putPropiedadesDsaf(httpConn);
 			httpConn.setRequestProperty("Content-Length",String.valueOf(b.length()));
@@ -820,102 +849,161 @@ public class CambiosIMEI {
 		return imeiAsignado;
 		
 	}
- 
- public String swrBES(String folio, String imeiNuevo, String motivo, String telefono, String imeiAnterior, String skuImei, String customerID, String tipoIMEI){
-		String mensajeActualizacion = null;
-		String responseString = "";
-		String outputString = "";
-		String messageUUID = "ADE3-42RF-35TR-ODU4 -" + folio;			
-		String version = "1.0.0";
-		String sendBy  = Settings.SEND_BY_SWR;						
-	
-		long timeInMillis = System.currentTimeMillis();
-		GregorianCalendar calendar = new GregorianCalendar();
-		calendar.setTimeInMillis(timeInMillis);
-		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.sss");
-		String ahora = dateFormat.format(calendar.getTime());
-		String ft = ahora.substring(0, 10);
-		String sc = ahora.substring(11, ahora.length());
-		String inputXML = "";	
-		
-		try {
 
-			inputXML = "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tel=\"http://www.amx.com.mx/mexico/telcel/di/sds/bes/crm/esb/telcelinterfaceservices\" xmlns:v1=\"http://amx.com/mexico/telcel/esb/v1_2\">"
-					+ "<soapenv:Header/><soapenv:Body><tel:swapResource><controlData><v1:version>"
-					+ version
-					+ "</v1:version><v1:businessCode>ReturnAndExchangeGoods</v1:businessCode>"
-					+"<v1:messageUUID>"
-					+messageUUID
-					+"</v1:messageUUID><v1:requestDate>" 
-					+ ft
-					+ "T"
-					+ sc
-					+"</v1:requestDate>"
-					+"<v1:sendBy>"
-					+sendBy
-					+"</v1:sendBy><v1:besCrmRequestHeader><v1:beId>101</v1:beId><v1:regionId>101</v1:regionId><v1:operatorInfo><v1:operatorCode>CT638</v1:operatorCode><v1:orgId>6000000638</v1:orgId></v1:operatorInfo><v1:channelType>638</v1:channelType></v1:besCrmRequestHeader>" 
-					+" </controlData><swapResource><custId>" 
-					+customerID
-					+"</custId><oldIMEI>"
-					+imeiAnterior
-					+"</oldIMEI> <newIMEI>"
-					+ imeiNuevo
-					+"</newIMEI><skuCode>"
-					+skuImei
-					+"</skuCode><folio>"
-					+folio
-					+"</folio><reason>1</reason><oldGoodsReturnMethod>R</oldGoodsReturnMethod><oldGoodsHandlingMethod>R</oldGoodsHandlingMethod>" +
-					"<isFakeFlag>"
-					+tipoIMEI
-					+"</isFakeFlag></swapResource></tel:swapResource></soapenv:Body></soapenv:Envelope>";					
-			
-			String urlTT = Settings.END_POINT_SWR;			
-			log.debug("mensaje cambio a SWR_BES: " + inputXML);
-			URL url = new URL(urlTT);
-			URLConnection connection = url.openConnection();
-			HttpURLConnection httpConn = (HttpURLConnection) connection;
-			ByteArrayOutputStream bout = new ByteArrayOutputStream();
-			byte[] buffer = new byte[inputXML.length()];
-			buffer = inputXML.getBytes();
-			bout.write(buffer);
-			String b = bout.toString();
-			if (b.indexOf("error") != -1) {
-				System.out.println(b);
-			} else {
-				System.out.println("Error");
+    public String swrBES(String folio, String imeiNuevo, String motivo, String telefono, String imeiAnterior, String skuImei, String customerID, String tipoIMEI) {
+        String mensajeActualizacion = null;
+        String responseString = "";
+        String outputString = "";
+        String messageUUID = "ADE3-42RF-35TR-ODU4 -" + folio;
+        String version = "1.0.0";
+        String sendBy = Settings.SEND_BY_SWR;
+
+        long timeInMillis = System.currentTimeMillis();
+        GregorianCalendar calendar = new GregorianCalendar();
+        calendar.setTimeInMillis(timeInMillis);
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.sss");
+        String ahora = dateFormat.format(calendar.getTime());
+        String ft = ahora.substring(0, 10);
+        String sc = ahora.substring(11, ahora.length());
+        String inputXML = "";
+
+        String folioNormalizado = folio != null ? folio.trim() : "";
+        String imeiNuevoNormalizado = imeiNuevo != null ? imeiNuevo.trim() : "";
+        String imeiAnteriorNormalizado = imeiAnterior != null ? imeiAnterior.trim() : "";
+        String skuImeiNormalizado = skuImei != null ? skuImei.trim() : "";
+        String customerIDNormalizado = customerID != null ? customerID.trim() : "";
+        String tipoIMEINormalizado = tipoIMEI != null ? tipoIMEI.trim() : "";
+
+        if (!folioNormalizado.matches("[a-zA-Z0-9\\-]{1,40}")) {
+            throw new IllegalArgumentException("Folio invÃ¡lido");
+        }
+        if (!imeiNuevoNormalizado.matches("[a-zA-Z0-9]{1,30}")) {
+            throw new IllegalArgumentException("IMEI nuevo invÃ¡lido");
+        }
+        if (!imeiAnteriorNormalizado.matches("[a-zA-Z0-9]{1,30}")) {
+            throw new IllegalArgumentException("IMEI anterior invÃ¡lido");
+        }
+        if (!skuImeiNormalizado.matches("[a-zA-Z0-9\\-]{1,40}")) {
+            throw new IllegalArgumentException("SKU invÃ¡lido");
+        }
+        if (!customerIDNormalizado.matches("[a-zA-Z0-9\\-]{1,40}")) {
+            throw new IllegalArgumentException("CustomerID invÃ¡lido");
+        }
+        if (!tipoIMEINormalizado.matches("[a-zA-Z0-9]{1,10}")) {
+            throw new IllegalArgumentException("Tipo IMEI invÃ¡lido");
+        }
+
+        String folioSeguro = Encode.forXmlContent(folioNormalizado);
+        String imeiNuevoSeguro = Encode.forXmlContent(imeiNuevoNormalizado);
+        String imeiAnteriorSeguro = Encode.forXmlContent(imeiAnteriorNormalizado);
+        String skuImeiSeguro = Encode.forXmlContent(skuImeiNormalizado);
+        String customerIDSeguro = Encode.forXmlContent(customerIDNormalizado);
+        String tipoIMEISeguro = Encode.forXmlContent(tipoIMEINormalizado);
+		String messageUUIDSeguro = Encode.forXmlContent("ADE3-42RF-35TR-ODU4 -" + folioNormalizado);
+		String versionSeguro = Encode.forXmlContent(version);
+		String sendBySeguro = Encode.forXmlContent(sendBy);
+
+        try {
+
+            inputXML = "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:tel=\"http://www.amx.com.mx/mexico/telcel/di/sds/bes/crm/esb/telcelinterfaceservices\" xmlns:v1=\"http://amx.com/mexico/telcel/esb/v1_2\">"
+                    + "<soapenv:Header/><soapenv:Body><tel:swapResource><controlData><v1:version>"
+                    + versionSeguro
+                    + "</v1:version><v1:businessCode>ReturnAndExchangeGoods</v1:businessCode>"
+                    + "<v1:messageUUID>"
+                    + messageUUIDSeguro
+                    + "</v1:messageUUID><v1:requestDate>"
+                    + ft
+                    + "T"
+                    + sc
+                    + "</v1:requestDate>"
+                    + "<v1:sendBy>"
+                    + sendBySeguro
+                    + "</v1:sendBy><v1:besCrmRequestHeader><v1:beId>101</v1:beId><v1:regionId>101</v1:regionId><v1:operatorInfo><v1:operatorCode>CT638</v1:operatorCode><v1:orgId>6000000638</v1:orgId></v1:operatorInfo><v1:channelType>638</v1:channelType></v1:besCrmRequestHeader>"
+                    + " </controlData><swapResource><custId>"
+                    + customerIDSeguro
+                    + "</custId><oldIMEI>"
+                    + imeiAnteriorSeguro
+                    + "</oldIMEI> <newIMEI>"
+                    + imeiNuevoSeguro
+                    + "</newIMEI><skuCode>"
+                    + skuImeiSeguro
+                    + "</skuCode><folio>"
+                    + folioSeguro
+                    + "</folio><reason>1</reason><oldGoodsReturnMethod>R</oldGoodsReturnMethod><oldGoodsHandlingMethod>R</oldGoodsHandlingMethod>"
+                    + "<isFakeFlag>"
+                    + tipoIMEISeguro
+                    + "</isFakeFlag></swapResource></tel:swapResource></soapenv:Body></soapenv:Envelope>";
+
+            String urlTT = Settings.END_POINT_SWR;
+            log.debug("mensaje cambio a SWR_BES generado (length={})",
+                    inputXML != null ? inputXML.length() : 0);
+			// FIX Server-Side Request Forgery (SSRF) (CWE ID 918)
+//			SecurityUtils.validateUrl(urlTT);
+//			URL url = new URL(urlTT);
+//			URLConnection connection = url.openConnection();
+//            HttpURLConnection httpConn = (HttpURLConnection) connection;
+			HttpURLConnection httpConn = SecurityUtils.openValidatedHttpConnection(urlTT);
+
+			byte[] payload = inputXML.getBytes(StandardCharsets.UTF_8);
+            httpConn = putPropiedadesBES(httpConn);
+
+			httpConn.setRequestProperty("Content-Length", String.valueOf(payload.length));
+
+			OutputStream out = null;
+			BufferedReader in = null;
+
+			try {
+				out = httpConn.getOutputStream();
+				out.write(payload);
+				out.flush();
+
+				InputStreamReader isr;
+				if (httpConn.getResponseCode() == 200) {
+					isr = new InputStreamReader(httpConn.getInputStream(), StandardCharsets.UTF_8);
+				} else {
+					isr = new InputStreamReader(httpConn.getErrorStream(), StandardCharsets.UTF_8);
+				}
+
+				in = new BufferedReader(isr);
+
+				while ((responseString = in.readLine()) != null) {
+					outputString = outputString + responseString;
+				}
+
+			} finally {
+				if (in != null) {
+					try {
+						in.close();
+					} catch (IOException e) {
+						log.error("swrBES:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: IOException]");
+					}
+				}
+
+				if (out != null) {
+					try {
+						out.close();
+					} catch (IOException e) {
+						log.error("swrBES:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: IOException]");
+					}
+				}
+
+				if (httpConn != null) {
+					httpConn.disconnect();
+				}
 			}
+            mensajeActualizacion = StringUtils.substringBetween(outputString,
+                    "<retMessage>", "</retMessage>");
+            log.debug("mensaje salida Cambio de IMEI recibido (length={})",
+                    outputString != null ? outputString.length() : 0);
+            actualizaDiagnosticoService.insertarLogBES(folio, inputXML, outputString);
 
-			httpConn = putPropiedadesBES(httpConn);
-			httpConn.setRequestProperty("Content-Length",
 
-			String.valueOf(b.length()));
+        } catch (Exception e) {
+            log.error("Error al notificar a BES: {}", LogUtils.sanitize(e.getMessage()), e);
+        }
 
-			OutputStream out = httpConn.getOutputStream();
-			out.write(b.getBytes());
-			out.close();
-			InputStreamReader isr = null;
-			if (httpConn.getResponseCode() == 200) {
-				isr = new InputStreamReader(httpConn.getInputStream());
-			} else {
-				isr = new InputStreamReader(httpConn.getErrorStream());
-			}
-			BufferedReader in = new BufferedReader(isr);
-			// Write the SOAP message response to a String.
-			while ((responseString = in.readLine()) != null) {
-				outputString = outputString + responseString;
-			}			
-			mensajeActualizacion = StringUtils.substringBetween(outputString,
-					"<retMessage>", "</retMessage>");	
-			log.debug("mensaje salida Cambio de IMEI: " + outputString);
-			actualizaDiagnosticoService.insertarLogBES(folio, inputXML, outputString);
-			
-
-		} catch (Exception e) {
-			log.error("error al notificar a BES," + e);
-		}
-		
-		return mensajeActualizacion;
-	}
+        return mensajeActualizacion;
+    }
  
 	private HttpURLConnection putPropiedadesDsaf(HttpURLConnection httpConn)
 			throws ProtocolException {

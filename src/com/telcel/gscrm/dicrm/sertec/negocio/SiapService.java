@@ -9,6 +9,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager; 
 import org.apache.logging.log4j.Logger;
@@ -35,7 +36,7 @@ import com.telcel.gscrm.dicrm.sertec.vo.XMLUsrVO;
  */
 public class SiapService extends CommandService {
 
-    //Declaración de Variables
+    //Declaraciï¿½n de Variables
     private static Logger logger = LogManager.getLogger(SiapService.class);
     
   	
@@ -76,7 +77,7 @@ public class SiapService extends CommandService {
 		if(codigoError!=100){
 			respuesta.setAptoSiap(false);
 			respuesta.setMensajeError(mensajeError);
-  			logger.debug("Error SIAP" +mensajeError);
+			logger.debug("Error SIAP :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: mensajeError]");
   		}else{
   			respuesta.setAptoSiap(true);
   		}
@@ -125,7 +126,7 @@ public class SiapService extends CommandService {
 		if(codigoError!=100){
 			respuesta.setAptoSiap(false);
 			respuesta.setMensajeError(mensajeError);
-  			logger.debug("Error SIAP" +mensajeError);
+			logger.debug("Error SIAP: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: mensajeError]");
   		}else{
   			respuesta.setAptoSiap(true);
   		}

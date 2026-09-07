@@ -74,6 +74,8 @@ import com.telcel.gscrm.dicrm.sertec.negocio.TelcelUpPrepagoService;
 import com.telcel.gscrm.dicrm.sertec.negocio.UsrXMLService;
 import com.telcel.gscrm.dicrm.sertec.negocio.ValidarGarantia;
 import com.telcel.gscrm.dicrm.sertec.util.EnviaMensajes;
+import com.telcel.gscrm.dicrm.sertec.util.LogUtils;
+import java.security.SecureRandom;
 import com.telcel.gscrm.dicrm.sertec.util.Settings;
 import com.telcel.gscrm.dicrm.sertec.util.Util;
 import com.telcel.gscrm.dicrm.sertec.vo.ComentarioFolio;
@@ -106,7 +108,8 @@ import com.telcel.gscrm.dicrm.sertec.vo.ReqResSertecWSVO;
 import com.telcel.gscrm.dicrm.sertec.negocio.ReqResSertecWSService;
 
 public class GeneraFolio {
-         
+
+	private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 	private Logger log = LogManager.getLogger(this.getClass());    
     private ValidarGarantia validarGarantia = new ValidarGarantia();
     private InsertarFolio insertarFolio = new InsertarFolio();
@@ -143,9 +146,9 @@ public class GeneraFolio {
 	String errorIP0[] = {"01","Error la IP del servidor no tiene el formato correcto."};
 	String errorIP[] = {"02","Error la IP no tiene acceso."};
 	String errorSAP[] = {"03","Error Contingencia SAP activada."};
-	String errorIn[] = {"04","Se genero folio con estatus Pendiente a Revisi�n; se debe mover a PMT manualmente."};
+	String errorIn[] = {"04","Se genero folio con estatus Pendiente a Revisión; se debe mover a PMT manualmente."};
 	String errorFo[] = {"05","Error existen folios sin cerrar en Sertec para esta serie IMEI."};
-	String errorDat[] = {"06","Error existen parametros enviados sin informaci�n o incompletos."};
+	String errorDat[] = {"06","Error existen parametros enviados sin información o incompletos."};
 	String errorDanio[] = {"07","Tipo de Siniestro Invalido"};
 	String errorNoF[] = {"08","Error no se pudo generar folio, favor de contactar al Administrador."};
 	String errorSol[] = {"09","Error no se logro solicitar el equipo, favor de intentarlo directamente en Sertec."};
@@ -154,9 +157,9 @@ public class GeneraFolio {
 	String errorBusq[] = {"12","Error no se logro realizar la busqueda del folio, favor de intentarlo directamente en Sertec."};
 	String errorEst[] = {"13","Error el folio no se encuentra en un estatus valido para Entregarlo al Cliente."};
 	String errorBusq2[] = {"14","Error no se logro realizar la busqueda de las oficinas, favor de intentarlo nuevamente."};
-	String errorEmpty2[] = {"15","Error no se encontraron oficinas con la regi�n dada, verifique que sea correcta."};
+	String errorEmpty2[] = {"15","Error no se encontraron oficinas con la región dada, verifique que sea correcta."};
 	String errorOficina[] = {"16","Error la oficina de ventas no es valida."};
-	String errorTel[] = {"17","Error el n�mero de telefono no es valido."};
+	String errorTel[] = {"17","Error el número de telefono no es valido."};
 	String errorCancelar[] = {"18","Error no se logro cancelar el folio. El estatus al que se quiere avanzar el folio ya no es valido, favor de intentarlo directamente en Sertec."};
 	String errorImei[] = {"19","Error la serie IMEI no es correcta o no cumple con el digito verificador."};
 	String errorRobado[] = {"20","Error la serie IMEI esta reportada como robada."};
@@ -165,31 +168,31 @@ public class GeneraFolio {
 	String errorImeiNew[] = {"23","Error existen folios sin cerrar en Sertec para esta serie de IMEI original y de reemplazo"};
 	String exito[] = {"00","Success"};	
 	String errorFolio[] ={"23","Error longitud incorrecta de folio."};
-	String errorFolioVacio[] ={"24","Error el folio ingresado no contiene informaci�n."};
+	String errorFolioVacio[] ={"24","Error el folio ingresado no contiene información."};
 	String errorEsnImei[] ={"25","Error longitud incorrecta de IMEI."};
-	String errorEsnImeiVacio[] ={"26","Error el IMEI ingresado no contiene informaci�n."};
-	String errorFechaInicialVacia[] ={"27","Error la fecha inicial no puede ir vac�a."};
-	String errorFechaFinalVacia[] ={"28","Error la fecha final no puede ir vac�a."};
-	String errorFechasVacias[] ={"29","Error las fechas est�n vac�as."};
+	String errorEsnImeiVacio[] ={"26","Error el IMEI ingresado no contiene información."};
+	String errorFechaInicialVacia[] ={"27","Error la fecha inicial no puede ir vacía."};
+	String errorFechaFinalVacia[] ={"28","Error la fecha final no puede ir vacía."};
+	String errorFechasVacias[] ={"29","Error las fechas están vacías."};
 	String errorFormatoFechaInicial[] ={"30","Error el formato de la fecha incial es incorrecto, tiene que ser del tipo DD/MM/YYYY."};
 	String errorFormatoFechaFinal[] ={"31","Error el formato de la fecha final es incorrecto, tiene que ser del tipo DD/MM/YYYY."};
 	String errorFormatoFechas[] ={"32","Error el formato de la fecha inicial y la fecha final es incorrecto, tienen que ser del tipo DD/MM/YYYY."};
 	String noDatos[] ={"33","No hay datos por mostrar."};
 	String errorDatosEnviados[] ={"34","Error verifica que los datos ingresados, sean correctos."};
 	String errorFolioSmart[] ={"35","Error, tienes que ingresar un Imei."};
-	String errorIdEstatusInvalido[] ={"36","Error, ID de estatus no v�lido."};
-	String errorDatos[] ={"37","Error, no puede haber campos vac�os."};
-	String errorClave[] ={"38","Error, clave no v�lida."};
-	String usuarioInactivo[] ={"39","El usuario no existe o est� inactivo."};
+	String errorIdEstatusInvalido[] ={"36","Error, ID de estatus no válido."};
+	String errorDatos[] ={"37","Error, no puede haber campos vacíos."};
+	String errorClave[] ={"38","Error, clave no válida."};
+	String usuarioInactivo[] ={"39","El usuario no existe o está inactivo."};
 	String errorDatosVaciosComentarioFolio[] = {"40","Error verifica que todos los datos este llenos."};
 	String errorInsertarComentarioFolio[] = {"41","Error al insertar los valores en la tabla de COMENTARIOSFOLIO."};
 	String errorImeiVacio[] ={"42","Error, tienes que ingresar un Imei."};	
-	String TUPrepago[] = {"43","ERROR: El usuario no es candidato a contratacion de Telcel Up Prepago:","RECHAZO: El estatus del IMEI no es ACTIVO: ","RECHAZO: Fuera del periodo de 30 d�as. Expir� el d�a: ","RECHAZO: El equipo ya recibi� Servicio T�cnico antes de hoy. Folios encontrados: ","PENDIENTE: El equipo necesita un folio SERTEC del d�a de hoy","RECHAZO: SERTEC no aprob� TelcelUp para el equipo. DIAGN�STICO: ", "PENDIENTE: El folio SERTEC a�n no ha recibido seguimiento TelcelUp Prepago", "AUTORIZADO: El cliente es candidato a TelcelUpPrepago"};
+	String TUPrepago[] = {"43","ERROR: El usuario no es candidato a contratacion de Telcel Up Prepago:","RECHAZO: El estatus del IMEI no es ACTIVO: ","RECHAZO: Fuera del periodo de 30 días. Expiró el día: ","RECHAZO: El equipo ya recibió Servicio Técnico antes de hoy. Folios encontrados: ","PENDIENTE: El equipo necesita un folio SERTEC del día de hoy","RECHAZO: SERTEC no aprobó TelcelUp para el equipo. DIAGNÓSTICO: ", "PENDIENTE: El folio SERTEC aún no ha recibido seguimiento TelcelUp Prepago", "AUTORIZADO: El cliente es candidato a TelcelUpPrepago"};
 	String errorXMLusr[] = {"44","ERROR: El usuario no existe, favor de reportarlo a crm.integracion@mail.telcel.com"};
 	String errorXMLdatos[] = {"45","ERROR: No existen registros"};
 	String usuarioInvoca[] = {"46", "USUARIO QUE INVOCA NO EXISTE"};
 	String errorNuevoImei1[] = {"47", "ERROR: El folio ya tiene un nuevo IMEI asignado.", "NUEVOESIMEI: "};
-	String errorNuevoPreFolio[] = {"48", "Favor de volver a intentar m�s tarde. Si el problema persiste, contactar al Administrador."};
+	String errorNuevoPreFolio[] = {"48", "Favor de volver a intentar más tarde. Si el problema persiste, contactar al Administrador."};
 	String prefolioAsignado[] = {"49", "El IMEI ya tiene un prefolio asignado."};
 	String ingresarTypeFolio[] = {"50", "Se requiere ingresar typeFolioSertec."};
 	String ingresarTypeFolioCorrecto[] = {"51", "El valor de typeFolioSertec es incorrecto."};
@@ -203,7 +206,7 @@ public class GeneraFolio {
 	
 	
 	/**
-	 * M�todo exclusivo de Asurion para Creaci�n de Folios
+	 * Método exclusivo de Asurion para Creación de Folios
 	 *
 	 * @return
 	 * @throws ECACException 
@@ -264,41 +267,13 @@ public class GeneraFolio {
 		originalStore = store;
 		if ("0000".equals(store)) {
 			cerrarFolio = true;
-			Random rand = new Random();
-			int n = rand.nextInt(10);
-			switch (n) {
-			case 0:
-				store = "M101";
-			case 1:
-				store = "M101";
-				break;
-			case 2:
-				store = "M201";
-				break;
-			case 3:
-				store = "M301";
-				break;
-			case 4:
-				store = "M401";
-				break;
-			case 5:
-				store = "M501";
-				break;
-			case 6:
-				store = "M601";
-				break;
-			case 7:
-				store = "M701";
-				break;
-			case 8:
-				store = "M801";
-				break;
-			case 9:
-				store = "M901";
-				break;
-			default:
-				break;
-			}
+
+			String[] stores = {
+					"M101","M101","M201","M301","M401",
+					"M501","M601","M701","M801","M901"
+			};
+
+			store = stores[SECURE_RANDOM.nextInt(stores.length)];
 		}
 
 		if (verificador(originalAssetIMEI)) {
@@ -378,11 +353,11 @@ public class GeneraFolio {
 								comentario = "EQUIPO REEMPLAZADO POR REPARACION, CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL, SE ENVIA EQ DE REEMPLAZO IMEI "
 										+ replacedAssetIMEI + " " + manufacture + " y " + model
 										+ ", USUARIO DEBE PAGAR EL DEDUCIBLE DE  " + transactionAmount
-										+ " PESOS, NO TIENE QUE ENTREGAR EQUIPO DA�ADO"; // NBR_25.04.2023
+										+ " PESOS, NO TIENE QUE ENTREGAR EQUIPO DAÑADO"; // NBR_25.04.2023
 							else
-								comentario = "EQUIPO DA�ADO, CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL, SE ENVIA EQ DE REMPLAZO IMEI "
+								comentario = "EQUIPO DAÑADO, CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL, SE ENVIA EQ DE REMPLAZO IMEI "
 										+ replacedAssetIMEI + " " + manufacture + " y " + model
-										+ ", EL USUARIO DEBE ENTREGAR EL EQUIPO DA�ADO Y PAGAR EL DEDUCIBLE DE "
+										+ ", EL USUARIO DEBE ENTREGAR EL EQUIPO DAÑADO Y PAGAR EL DEDUCIBLE DE "
 										+ transactionAmount + " PESOS";
 							// Se procede a mover el estatus del folio a PMT
 							if ("success".equals(actualizarEstatusFolio.actualizarEstatus(usuario, ofna,
@@ -411,7 +386,7 @@ public class GeneraFolio {
 				resp = respuesta(errorSAP[0], errorSAP[1], originalAssetIMEI, null);
 			}
 		}
-		log.debug(resp.toString());
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp.toString()]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo creaFolioSertec()");
@@ -454,7 +429,7 @@ public class GeneraFolio {
 		ComentarioVO comentarioFolio = new ComentarioVO();
 		
 		// Valida los parametros recibidos por el WS
-		log.debug("valida par�metros de entrada");
+		log.debug("valida parámetros de entrada");
 		if (typeFolioSertec == 7 &&
 				(ipServer != null && !"".equals(ipServer)) &&
 				(accountHolderName != null && !"".equals(accountHolderName)) &&
@@ -487,7 +462,7 @@ public class GeneraFolio {
 		}
 		
 		usuarioValido = consultaDetalleService.activeUser(usuarioCrea);
-		//Valida que el usuario est� activo en Sertec
+		//Valida que el usuario está activo en Sertec
 		if (usuarioValido == false){
 			throw new IllegalArgumentException("USER NOT VALID. CONTACT SERTEC ADMIN.");
 		}
@@ -496,7 +471,7 @@ public class GeneraFolio {
 			throw new IllegalArgumentException("UNAUTHORIZED IP ADDRESS");
 		}
 		
-		// Valida que el correo siga el patr�n: "nombreDeUsuario@dominio.TLD"		
+		// Valida que el correo siga el patrán: "nombreDeUsuario@dominio.TLD"
 		if (!isValidEmail(email)){
 			throw new IllegalArgumentException("INVALID EMAIL");
 		}
@@ -535,14 +510,14 @@ public class GeneraFolio {
 		            datosSap.setEsnImei(imei);
 		            // Se procede a guardar el folio con estatus pendiente a revision
 		            String folio = insertarFolio.insertarFolioDesbloqueo(ofna, usuario, imei, datosSap, mobileDeviceNumber, accountHolderName, null, email, null, notificationDescrption, null, null, null, null, null, null,null, null, null,null,null, null, null);
-		            log.debug("folio: " + folio);
+					log.debug("folio():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folio]");
 		            if (folio != null && !"".equals(folio)) {
 		              resp = respuesta2(exito[0],exito[1],folio);
 		            }
 		            // Se arman los textos de Comentarios
 		            String comentario = "";
 		            if (notificationDescrption.equals("UNLOCK")) {
-		              comentario = "EQUIPO DESBLOQUEO DE TERMINALES M�VILES";
+		              comentario = "EQUIPO DESBLOQUEO DE TERMINALES MÓVILES";
 		              comentarioFolio.setFolio(folio);
 		              comentarioFolio.setUsuarioCrea(usuarioCrea);
 		              comentarioFolio.setDescripcion(comentario);
@@ -556,7 +531,7 @@ public class GeneraFolio {
 		    	resp = respuesta(errorSAP[0],errorSAP[1],imei,null);
 		    }
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo creaFolioSertecDesbloqueo()");
@@ -687,7 +662,7 @@ public class GeneraFolio {
 						else if(notificationDescrption.equals("NONTECH"))
 							comentario = "EQUIPO NO SATISFACE AL CLIENTE, CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL, EL USUARIO DEBE ENTREGAR EL EQUIPO Y NO PAGA DEDUCIBLE "; //NBR_020718
 						else	
-							comentario = "EQUIPO DA�ADO, CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL, EL USUARIO DEBE ENTREGAR EL EQUIPO DA�ADO Y PAGAR EL DEDUCIBLE DE "+transactionAmount+" PESOS";
+							comentario = "EQUIPO DAÑADO, CUBIERTO CON POLIZA DE PROTECCION MOVIL TELCEL, EL USUARIO DEBE ENTREGAR EL EQUIPO DAÑADO Y PAGAR EL DEDUCIBLE DE "+transactionAmount+" PESOS";
 						// Se procede a mover el estatus del folio a PMT
 						if ("success".equals(actualizarEstatusFolio.actualizarEstatus(usuario, ofna, insertarFolio.getFolioVO(), comentario, insertarFolio.isRobado(), comentario, "", Settings.PENDIENTE_RECIBIR_PMT,"0")))
 							resp = respuesta(exito[0],exito[1],originalAssetIMEI,folio);
@@ -702,7 +677,7 @@ public class GeneraFolio {
 				resp = respuesta(errorSAP[0],errorSAP[1],originalAssetIMEI,null);
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo creaFolioSertecIn()");
@@ -710,7 +685,7 @@ public class GeneraFolio {
 		return resp;
 	}
 	
-	/**M�todo que permite crear folio desde BES
+	/**Método que permite crear folio desde BES
 	 * 	
 	 * @return
 	 * @throws ECACException 
@@ -723,7 +698,7 @@ public class GeneraFolio {
 			String numeroOrden, String numerodeCuentaCliente) throws ECACException {
 
 		log.debug("Entra a metodo creaFolioSertecBES()");
-		
+
 		request = (String.format(
 				  "Request creaFolioSertecBES => {typeFolioSertec:%s, userBes:'%s', account:'%s', accountHolderName:'%s', email:'%s', mobileDeviceNumber:'%s', originalAssetIMEI:'%s', store:'%s',"
 				  + " estatus:'%s', fuerzaVentas:'%s', imeiAnterior:'%s', folioSISACT:'%s', marcaAnt:'%s', modeloAnt:'%s', nombreDAT:'%s', imeiNuevo:'%s', marca:'%s', modelo:'%s', cliente:'%s',"
@@ -849,7 +824,10 @@ public class GeneraFolio {
 								null, null, null, null, null, null, null, null, null, null, comentario);
 					} else {
 						if (folioDat) {
-							// Creaci�n de objeto para DATs
+							if(fuerzaVentas.length() > 40){
+								fuerzaVentas= fuerzaVentas.substring(0, 39);
+							}
+							// Creación de objeto para DATs
 							DatVO datObj = creaObjDat(estatus, fuerzaVentas, imeiAnterior, folioSISACT, marcaAnt,
 									modeloAnt, nombreDAT, imeiNuevo, marca, modelo, cliente, telefono, pagoADMVO,
 									folioAsurion, costoUnificadoImeiAnterior, costoUnificadoImeiNuevo, numeroOrden,
@@ -863,7 +841,7 @@ public class GeneraFolio {
 						}
 					}
 					if (folio.length() > 13) {
-						log.debug(folio);
+						log.debug("folio :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folio]");
 						resp = respuesta(errorNoF[0], errorNoF[1], originalAssetIMEI, null);
 					} else {
 						resp = respuesta(exito[0], exito[1], originalAssetIMEI, folio);
@@ -874,7 +852,7 @@ public class GeneraFolio {
 
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("folio :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo creaFolioSertecBES()");
@@ -962,10 +940,10 @@ public class GeneraFolio {
 					resp = respuestaCreaPreFolioDesbloqueoSertec(prefolioAsignado[0], prefolioAsignado[1], imei, null);
 					return resp;
 				}else{
-					System.out.println("Entrar� a preFolioDesbloqueo.insertaPreFolioDesbloqueo()");
+					System.out.println("Entrará a preFolioDesbloqueo.insertaPreFolioDesbloqueo()");
 					prefolio = preFolioDesbloqueo.insertaPreFolioDesbloqueo(imei);
- 
-					if(prefolio != null && prefolio != ""){
+
+					if (prefolio != null && !prefolio.trim().isEmpty()){
 						resp = respuestaCreaPreFolioDesbloqueoSertec(exito[0],exito[1],imei,prefolio);
 					}else{
 						resp = respuestaCreaPreFolioDesbloqueoSertec(errorNuevoPreFolio[0], errorNuevoPreFolio[1], imei, null);
@@ -977,14 +955,14 @@ public class GeneraFolio {
 			}
 		}
 		log.debug("Sale del metodo creaPreFolioDesbloqueoSertec()");
-		log.debug("resp: " + resp);
+		log.debug("resp():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo creaPreFolioDesbloqueoSertec()");
 		return resp;
 	}
 	
-	//Actualizaci�n para Asurion
+	//Actualización para Asurion
 	public String recibeEquipos(
 			Integer typeFolioSertec,
 			String ipServer,
@@ -1048,13 +1026,13 @@ public class GeneraFolio {
 		// Se inicia las consultas del WS
 		if (ipCorrecta && datosCorrectos && imeiCorrecto) {
 			if ("success".equals(actualizarEstatusFolio.actualizarEstatusMR(originalAssetIMEI))){
-				resp = respuestaMD(exito[0],exito[1],originalAssetIMEI,"�XITO");
+				resp = respuestaMD(exito[0],exito[1],originalAssetIMEI,"ÉXITO");
 			}else{
 				resp = respuestaMD(errorIn[0],errorIn[1],originalAssetIMEI,"ERROR");
 			}
 		}
-		
-		log.debug("resp: " + resp);
+
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo recibeEquipos()");
@@ -1226,7 +1204,7 @@ public class GeneraFolio {
 				resp = respuesta(errorSAP[0],errorSAP[1],originalAssetIMEI,null);
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo ingresaEquipoSertec()");
@@ -1271,7 +1249,7 @@ public class GeneraFolio {
 		} catch (Exception e) {
 			log.debug("Error: " + e);
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");;
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo obtenerComentariosFolio()");
@@ -1322,7 +1300,7 @@ public class GeneraFolio {
 		} catch (Exception e) {
 			log.debug("Error: " + e);
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo insertaComentarioFolio()");
@@ -1370,7 +1348,7 @@ public class GeneraFolio {
 				// TODO: handle exception
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		
 		int maxCaracteres = 4000;
 		String response = resp.substring(0, Math.min(resp.length(), maxCaracteres));
@@ -1419,7 +1397,7 @@ public class GeneraFolio {
 	   				}
 	   			}
 			}		
-			if("159".equals(clave)|| clave == "159"){
+			if("159".equals(clave)){
 				claveValida = true;				
 			}else{
 				resp = erroresFolioSmart(errorClave[0],errorClave[1]);				
@@ -1457,7 +1435,7 @@ public class GeneraFolio {
 			}
 		}else{			
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp():: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Saliendo de consultaFolioByEsnImei");
@@ -1488,9 +1466,9 @@ public class GeneraFolio {
 		String resp = "";
 		String nombreUser = null;
 		cveUser = cveUser.toUpperCase();
-		
-		log.debug("CVEUsuario Upper Case: "+cveUser);
-		log.debug("fSMART "+Settings.ESTATUS_FOLIO_SMART);
+
+		log.debug("CVEUsuario Upper Case: :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: cveUser]");
+		log.debug("fSMART :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: Settings.ESTATUS_FOLIO_SMART]");
 				
 		if((ipServer != null && !"".equals(ipServer))&&(esnImei != null && !"".equals(esnImei))&&
 			(cveUser!=null && !"".equals(cveUser))&& (clave!=null && !"".equals(clave))){
@@ -1508,7 +1486,7 @@ public class GeneraFolio {
    				}
    			}
 		}		
-		if("159".equals(clave) || clave == "159"){
+		if("159".equals(clave)){
 			claveValida = true;
 		}else{
 			resp = erroresFolioSmart(errorClave[0],errorClave[1]);
@@ -1538,8 +1516,8 @@ public class GeneraFolio {
 			try {
 				String folio = null;
 				folio = consultaDetalleService.searchLastEsnImei(esnImei);
-				log.debug("Folio para insert histestatus: "+folio);
-				
+
+				log.debug("Folio para insert histestatus :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folio]");
 				//valide si existe diagnostico
 				existeDiagnostico = consultaDetalleService.verifyDiagnostic(folio);
 				
@@ -1555,17 +1533,17 @@ public class GeneraFolio {
 				
 				consultaDetalleService.updateStatusToSmart(esnImei, idEstatus, folio, cveUser);
 				//UPDATE LAST LOG IN
-				if("SISR9001".equals(cveUser)||cveUser == "SISR9001"){
+				if("SISR9001".equals(cveUser)){
 				consultaDetalleService.updateLastLogIn(cveUser);
 				}else{log.debug("No se actualiza fecha log in porque no es el usuario: SISR9001");}
-				String successfulOperation[] ={"�xito","Operaci�n Exitosa."};
+				String successfulOperation[] ={"Éxito","Operación Exitosa."};
 				resp = exitoUpdateStatusBySmart(successfulOperation[0], successfulOperation[1]);
 			} catch (Exception e) {
 			log.debug(e);
 			}
 		}
-		
-		log.debug("resp: " + resp);
+
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo updateStatusToFolioSmart()");	
@@ -1688,7 +1666,7 @@ public class GeneraFolio {
 						DatosSapVO datosSap = validarGarantia.getDatosSap();				
 						
 						if (datosSap != null)
-						resp = respDatosSap(exito[0],exito[1],originalAssetIMEI, datosSap.getFechaFacturacionString(),datosSap.getFechaActivacionImeiString(), "El equipo cuenta Protecci�n M�vil Telcel" +" "+datosSap.getProcesamientoGarantia(),datosSap.getComentarioSap(), datosSap.getMaterial());
+						resp = respDatosSap(exito[0],exito[1],originalAssetIMEI, datosSap.getFechaFacturacionString(),datosSap.getFechaActivacionImeiString(), "El equipo cuenta Protección Móvil Telcel" +" "+datosSap.getProcesamientoGarantia(),datosSap.getComentarioSap(), datosSap.getMaterial());
 						else
 							resp = respuesta(errorNoF[0],errorNoF[1],originalAssetIMEI,null);
 					}								
@@ -1710,7 +1688,7 @@ public class GeneraFolio {
 				resp = respuesta(errorSAP[0],errorSAP[1],originalAssetIMEI,null);
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		
@@ -1782,7 +1760,7 @@ public class GeneraFolio {
 				resp = respuesta2(errorSol[0],errorSol[1],folio);
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo solicitaEquipoSertec()");
@@ -1816,7 +1794,7 @@ public class GeneraFolio {
 				resp = respuestaConsultaFolioByImei(errorEsnImei[0], errorEsnImei[1]);
 			}else{
 			String getDatos = validaGarantia(2, "191.9.10.200", imei, ofna.getCveOficinaDeVenta());
-			log.debug("Respuesta: "+ getDatos);	
+			log.debug("Respuesta procesada (length={})", getDatos != null ? getDatos.length() : 0);	
 				if(!"00".equals(StringUtils.substringBetween(getDatos, "<idResp>","</idResp>"))){
 				resp = respuestaConsultaFolioByImei(StringUtils.substringBetween(getDatos, "<idResp>","</idResp>"), StringUtils.substringBetween(getDatos, "<descResp>","</descResp>"));
 				}else{			
@@ -1845,19 +1823,18 @@ public class GeneraFolio {
 			}
 			//Implementar lo de color
 			telcelUpPre.setColor("");
-			
-		log.debug("Marca: "+telcelUpPre.getMarca());
-		log.debug("Modelo: "+telcelUpPre.getModelo());
-		log.debug("Material: "+telcelUpPre.getMaterial7000());
-		log.debug("Imei: "+telcelUpPre.getEsnImei());
-		log.debug("Fecha Facturacion: "+telcelUpPre.getFechaFacturacionString());
+
+			log.debug("Datos equipo recibidos - IMEI, Marca, Modelo ,Material, FechaFacturacion ::" +
+					"DATO NO IMPRIMIBLE POR VERACODE [variable omitida: telcelUpPre.getEsnImei()" +
+					",telcelUpPre.getMarca(),telcelUpPre.getModelo(),telcelUpPre.getMaterial7000()," +
+					"telcelUpPre.getFechaFacturacionString()]");
 		
 		resp = respConsTelcelUpPrepago(exito[0], exito[1], telcelUpPre);
 		}
 	  }
 	}
   }
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo getDatosTelcelUpPreByImei()");
@@ -1945,7 +1922,7 @@ public class GeneraFolio {
 				resp = respuesta2(errorBusq[0],errorBusq[1],folio);
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo entregaEquipoSertec()");
@@ -2039,8 +2016,8 @@ public class GeneraFolio {
 				resp = respuesta2(errorBusq[0],errorBusq[1],folio);
 			}
 		}
-		
-		log.debug("resp: " + resp);
+
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo cancelaFolioSertec()");
@@ -2137,8 +2114,8 @@ public class GeneraFolio {
 				resp = respuesta2(errorBusq[0],errorBusq[1],folio);
 			}
 		}
-		
-		log.debug(resp.toString());
+
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo avanzaFolioSertec()");
@@ -2191,8 +2168,8 @@ public class GeneraFolio {
    					resp = respuesta2(errorIP[0],errorIP[1],folio);
    				}
    			}
-   			
-   			log.debug("1. ipServer: " + ipServer);
+
+			log.debug("ipServer :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: ipServer]");
 		} else {
 			resp = respuesta2(errorIP0[0],errorIP0[1],folio);
 		}
@@ -2256,7 +2233,7 @@ public class GeneraFolio {
 				resp = respuesta2(errorBusq[0],errorBusq[1],folio);
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaFolioSertec()");
@@ -2321,14 +2298,14 @@ public class GeneraFolio {
 							telcelUpPre.setMarca("");
 						}else{
 							telcelUpPre.setMarca(datosSap.getDescMarca());
-							log.debug("Marca: "+telcelUpPre.getMarca());
+							log.debug("Marca :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: telcelUpPre.getMarca()]");
 						}
 						
 						if("nulo".equals(datosSap.getDescModelo()) || datosSap.getDescModelo() == null|| datosSap.getDescModelo().equals(null) || "null".equals(datosSap.getDescModelo())){
 							telcelUpPre.setModelo("");
 						}else{
 							telcelUpPre.setModelo(datosSap.getDescModelo());
-							log.debug("Modelo: "+telcelUpPre.getModelo());
+							log.debug("Modelo :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: telcelUpPre.getModelo()]");
 						}
 						
 						
@@ -2343,10 +2320,10 @@ public class GeneraFolio {
 					}
 					
 				} catch (ECACException e) {
-					// TODO Bloque catch generado autom�ticamente
+					// TODO Bloque catch generado automáticamente
 					e.printStackTrace();
 				}/* catch (SQLException e) {
-					// TODO Bloque catch generado autom�ticamente
+					// TODO Bloque catch generado automáticamente
 					e.printStackTrace();
 				}*/					
 				if("1".equals(apto)){
@@ -2383,14 +2360,14 @@ public class GeneraFolio {
 								telcelUpPre.setMarca("");
 							}else{
 								telcelUpPre.setMarca(datosSap.getDescMarca());
-								log.debug("Marca: "+telcelUpPre.getMarca());
+								log.debug("Marca :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: telcelUpPre.getMarca()]");
 							}
 							
 							if("nulo".equals(datosSap.getDescModelo()) || datosSap.getDescModelo() == null|| datosSap.getDescModelo().equals(null) || "null".equals(datosSap.getDescModelo())){
 								telcelUpPre.setModelo("");
 							}else{
 								telcelUpPre.setModelo(datosSap.getDescModelo());
-								log.debug("Modelo: "+telcelUpPre.getModelo());
+								log.debug("Modelo :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: telcelUpPre.getModelo()]");
 							}
 							
 							/*String almacen = consultaDetalleService.consultaAlmacenECAC(folioVOBes.getFolio().substring(0, 4));	
@@ -2408,10 +2385,10 @@ public class GeneraFolio {
 						}
 						
 					} catch (ECACException e) {
-						// TODO Bloque catch generado autom�ticamente
+						// TODO Bloque catch generado automáticamente
 						e.printStackTrace();
 					}/* catch (SQLException e) {
-						// TODO Bloque catch generado autom�ticamente
+						// TODO Bloque catch generado automáticamente
 						e.printStackTrace();
 					}*/					
 					if("1".equals(apto)){
@@ -2434,8 +2411,8 @@ public class GeneraFolio {
 			
 			
 		}
-		
-		log.debug("resp: " + resp);
+
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaFolioSertec()");
@@ -2463,7 +2440,7 @@ public class GeneraFolio {
 		reqResSertecWSVO.setRequest(request);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		
-		//Valida que los par�metros de entrada no sean: nulos, vac�os o '?'
+		//Valida que los parámetros de entrada no sean: nulos, vacíos o '?'
 		if (esNullOrEmptyOrQuestionMark(esnImei) || esNullOrEmptyOrQuestionMark(cveUsuario)) {
 	        throw new IllegalArgumentException("Los campos 'esnImei' y 'cveUsuario' son obligatorios.");
 	    }
@@ -2482,9 +2459,9 @@ public class GeneraFolio {
 			 throw new IllegalArgumentException("El IMEI no existe en Base de datos.");
 		}
 		
-		//Valida que el usuario est� activo en Sertec
+		//Valida que el usuario está activo en Sertec
 		if (usuarioValido == false){
-			throw new IllegalArgumentException("Usuario no v�lido. Cont�cte al administrador de Sertec.");
+			throw new IllegalArgumentException("Usuario no válido. Contácte al administrador de Sertec.");
 		}
 		
 		FolioVO folio = new FolioVO();
@@ -2498,11 +2475,11 @@ public class GeneraFolio {
 		}
 		
 		if (folio.getFolio() == null || folio.getTelefono() == null || folio.getFechaAlta() == null || folio.getUsuarioAlta() == null) {
-	        throw new RuntimeException("La informaci�n obtenida de la base de datos es incompleta o nula.");
+	        throw new RuntimeException("La información obtenida de la base de datos es incompleta o nula.");
 	    }
 		
 		String resp = "<SertecWS>" + respuestaConsultaBasicaBes(folio) +"</SertecWS>";
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		
@@ -2520,7 +2497,7 @@ public class GeneraFolio {
 				     "<mediaTypeId>" + 4 + "</mediaTypeId>" +
 					 "<directionFlag>" + 1 + "</directionFlag>" +
 				     "<manualFlag>" + 1 + "</manualFlag>" + 
-					 "<contactContent>" + "Servicio T�cnico" + "</contactContent>" +
+					 "<contactContent>" + "Servicio Técnico" + "</contactContent>" +
 				     "<reasonId>" + 5 + "</reasonId>" + 
 				     "<fechaAlta>"+ folio.getFechaAlta().toString() +"</fechaAlta>" + 
 				     "<usuarioAlta>"+ folio.getUsuarioAlta() +"</usuarioAlta>" +
@@ -2620,7 +2597,7 @@ public class GeneraFolio {
 				resp = respuesta2(errorBusq[0],errorBusq[1],folio);
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaParaEditar()");
@@ -2705,7 +2682,7 @@ public class GeneraFolio {
 				resp = respuesta2(errorBusq[0],errorBusq[1],folio);
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo EditaFolioSertec()");
@@ -2780,8 +2757,8 @@ public class GeneraFolio {
 				e.printStackTrace();
 			}
 		}
-		
-		log.debug("resp: " + resp);
+
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaComentarios()");
@@ -2849,11 +2826,10 @@ public class GeneraFolio {
 				e.printStackTrace();
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaOficinasDeVenta()");
-		
 		return resp;
 	}
 	
@@ -2915,7 +2891,7 @@ public class GeneraFolio {
 				e.printStackTrace();
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaMarcas()");
@@ -2999,7 +2975,7 @@ public class GeneraFolio {
 			e.printStackTrace();
 		}
 	}
-	log.debug("resp: " + resp);
+	log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 	reqResSertecWSVO.setResponse(resp);
 	reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 	log.debug("Sale del metodo consultaFolioEnvioCorreo()");
@@ -3072,7 +3048,7 @@ public class GeneraFolio {
 				e.printStackTrace();
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaFolioHist()");
@@ -3146,7 +3122,7 @@ public class GeneraFolio {
 				e.printStackTrace();
 			} 
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaFolioPDF()");
@@ -3245,7 +3221,7 @@ public class GeneraFolio {
 				e.printStackTrace();
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaFechasEnvioCorreo()");
@@ -3334,7 +3310,7 @@ public class GeneraFolio {
 				e.printStackTrace();
 			}
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultarEsnImeiEnvioCorreo()");
@@ -3362,7 +3338,7 @@ public class GeneraFolio {
 		try {
 			datosCorrectos = usrXMLService.usrExiste(claveUsuario);
 		} catch (SQLException e1) {
-			// TODO Bloque catch generado autom�ticamente
+			// TODO Bloque catch generado automáticamente
 			e1.printStackTrace();
 		}
 		if (datosCorrectos) {
@@ -3380,7 +3356,7 @@ public class GeneraFolio {
 		}else{ 
 			resp = respuesta3(errorXMLusr[0],errorXMLusr[1]);
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo consultaMarcasXML()");		
@@ -3389,12 +3365,12 @@ public class GeneraFolio {
 
 	public String returnVersion(String cveUsuario) {
 		log.debug("Entra al metodo returnVersion()");
-		String resp = "17.03.2026";
+		String resp = "24.07.2026e";
 		return resp;
 	}
 	
 	public String recargaVariables(String cveUsuario) throws ECACException{
-		
+
 		log.debug("Entra a metodo recargaVariables()");
 		request = (String.format( "Request recargaVariables => {cveUsuario:%s}",
 				cveUsuario
@@ -3408,8 +3384,8 @@ public class GeneraFolio {
 		String resp = "La recarga de Settings fue exitosa";
 		Settings.load();
 		resp = Settings.IPVALIDAS_BBWS;
-		
-		log.debug("resp: " + resp);
+
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo recargaVariables()");	
@@ -3445,14 +3421,14 @@ public class GeneraFolio {
 				resp = true;
 			}
 		} catch (ECACException e) {
-			// TODO Bloque catch generado autom�ticamente
+			// TODO Bloque catch generado automáticamente
 			e.printStackTrace();
 		}
 		
 		return resp;
 	}		
 	
-	//M�todos Telcel UP Sistemas Intranet Extranet
+	//Métodos Telcel UP Sistemas Intranet Extranet
 		public String consultaGeneral(String telefono, String token) throws ECACException {
 			log.debug("Entra a metodo consultaGeneral()");
 			
@@ -3493,7 +3469,7 @@ public class GeneraFolio {
 			} catch (Exception e) {
 				log.debug("Error: " + e);
 			}
-			log.debug("resp: " + resp);
+			log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 			reqResSertecWSVO.setResponse(resp);
 			reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 			log.debug("Sale del metodo consultaGeneral()");
@@ -3533,7 +3509,7 @@ public class GeneraFolio {
 															"<costoPromedio>"+datosCliente.getPrecioEquipo()+"</costoPromedio><producto>"+producto+"</producto></SertecWS>";
 		}
 		
-		//M�todos Telcel UP Sistemas Intranet Extranet Consulta IMEI
+		//Métodos Telcel UP Sistemas Intranet Extranet Consulta IMEI
 			public String consultaIMEI(String imei, String token) throws ECACException {
 				log.debug("Entra a metodo consultaIMEI()");
 				
@@ -3589,13 +3565,11 @@ public class GeneraFolio {
 							}
 							//Implementar lo de color
 							telcelUpPre.setColor("");
-							
-						log.debug("Marca: "+telcelUpPre.getMarca());
-						log.debug("Modelo: "+telcelUpPre.getModelo());
-						log.debug("Material: "+telcelUpPre.getMaterial7000());
-						log.debug("Imei: "+telcelUpPre.getEsnImei());
-						log.debug("Fecha Facturacion: "+telcelUpPre.getFechaFacturacionString());
-						
+
+								log.debug("Datos equipo recibidos:: DATO NO IMPRIMIBLE POR VERACODE [variables omitidas: " +
+										"telcelUpPre.getEsnImei(), telcelUpPre.getMarca(), telcelUpPre.getModelo(), " +
+										"telcelUpPre.getMaterial7000(), telcelUpPre.getFechaFacturacionString()]");
+
 						resp = respuestaConsultaIMEI(exito[0], telcelUpPre);
 						}							
 						}
@@ -3606,7 +3580,7 @@ public class GeneraFolio {
 				} catch (Exception e) {
 					log.debug("Error: " + e);
 				}
-				log.debug("resp: " + resp);
+				log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 				reqResSertecWSVO.setResponse(resp);
 				reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 				log.debug("Sale del metodo consultaIMEI()");	
@@ -3618,7 +3592,7 @@ public class GeneraFolio {
 						"<estatus>ACTIVO</estatus></SertecWS>";
 			}
 			
-			//M�todos Telcel UP Sistemas Intranet Extranet
+			//Métodos Telcel UP Sistemas Intranet Extranet
 			public String cambioIMEI(String telefono, String imei, String token) throws ECACException {
 				log.debug("Entra a metodo cambioIMEI()");
 								
@@ -3660,9 +3634,9 @@ public class GeneraFolio {
 							}else{
 								telcelUpPre = marcaModeloSAP(imei, ofna.getCveOficinaDeVenta());
 							}
-						}	
-						log.debug("Marca: "+telcelUpPre.getMarca());
-						log.debug("Modelo: "+telcelUpPre.getModelo());
+						}
+						log.debug("Marca :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: telcelUpPre.getMarca()]");
+						log.debug("Modelo :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: telcelUpPre.getModelo()]");
 						TelcelUpPrepagoVO datosCliente = telcelUpPrepagoService.tuConsultaLinea(telefono);
 						telcelUpPrepagoService.tuCambioImei(datosCliente, imei, telcelUpPre);
 						resp = respuestaCambioIMEI(exito[0]);
@@ -3672,8 +3646,8 @@ public class GeneraFolio {
 				} catch (Exception e) {
 					log.debug("Error: " + e);
 				}
-				
-				log.debug("resp: " + resp);
+
+				log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 				reqResSertecWSVO.setResponse(resp);
 				reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 				log.debug("Sale del metodo cambioIMEI()");
@@ -3686,7 +3660,7 @@ public class GeneraFolio {
 				return "<SertecWS><idResp>"+idResp+"</idResp><exito>SE REALIZO EL CAMBIO CON EXITO</exito></SertecWS>";
 			}
 			
-			//M�todos Telcel UP Sistemas Intranet Extranet
+			//Métodos Telcel UP Sistemas Intranet Extranet
 					public String cancelacionProducto(String telefono, String producto, String token) throws ECACException {
 						log.debug("Entra a metodo cancelacionProducto()");
 						
@@ -3729,8 +3703,8 @@ public class GeneraFolio {
 						} catch (Exception e) {
 							log.debug("Error: " + e);
 						}
-						
-						log.debug("resp: " + resp);
+
+						log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 						reqResSertecWSVO.setResponse(resp);
 						reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 						log.debug("Sale del metodo cambioIMEI()");
@@ -3781,7 +3755,7 @@ public class GeneraFolio {
 						} catch (Exception e) {
 							log.debug("Error: " + e);
 						}
-						log.debug("resp: " + resp);
+						log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 						reqResSertecWSVO.setResponse(resp);
 						reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 						log.debug("Sale del metodo devolucionEquipo()");
@@ -3829,8 +3803,8 @@ public class GeneraFolio {
 					}
 				}else{
 					resp = respuesta3(errorXMLusr[0],errorXMLusr[1]);
-				}				
-				log.debug("resp: " + resp);
+				}
+				log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 				reqResSertecWSVO.setResponse(resp);
 				reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 				log.debug("Sale del metodo insertaCMT()");	
@@ -3881,7 +3855,7 @@ public class GeneraFolio {
 					resp = respuesta2(noDatos[0],noDatos[1],null);
 					e.printStackTrace();
 				}
-				log.debug("resp: " + resp);
+				log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 				reqResSertecWSVO.setResponse(resp);
 				reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 			log.debug("Sale del metodo tuConsultas()");			
@@ -3978,7 +3952,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 	/*private String respuesta3(String idResp, String descResp, String folioSertec, String estatus, String telefono, 
 			String cliente, String fallaCliente, String accesorios,String fallas, String diagnostico, 
 			String fechaDiagnostico, String fechaReparacion, String reparacion,String tipoReparacion, 
-			String costoCotizacion, String costoReparacion, String costoTotal, String garant�a,String comentario, String fechaPrestamo) {
+			String costoCotizacion, String costoReparacion, String costoTotal, String garantía,String comentario, String fechaPrestamo) {
 		return "<SertecWS><idResp>"+idResp+"</idResp><descResp>"+descResp+"</descResp>" +
 				"<folioSertec>"+folioSertec+"</folioSertec><estatus>"+estatus+"</estatus>" +
 				"<telefono>"+telefono+"</telefono><cliente>"+cliente+"</cliente>" +
@@ -3987,7 +3961,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 				"<fechaDiagnostico>"+fechaDiagnostico+"</fechaDiagnostico><fechaReparacion>"+fechaReparacion+"</fechaReparacion>" +
 				"<reparacion>"+reparacion+"</reparacion><tipoReparacion>"+tipoReparacion+"</tipoReparacion>" +
 				"<costoCotizacion>"+costoCotizacion+"</costoCotizacion><costoReparacion>"+costoReparacion+"</costoReparacion>" +
-				"<costoTotal>"+costoTotal+"</costoTotal><garant�a>"+garant�a+"</garant�a><comentario>"+comentario+"</comentario><fechaEquipoPrestamo>"+fechaPrestamo+"</fechaEquipoPrestamo>" +
+				"<costoTotal>"+costoTotal+"</costoTotal><garantía>"+garantía+"</garantía><comentario>"+comentario+"</comentario><fechaEquipoPrestamo>"+fechaPrestamo+"</fechaEquipoPrestamo>" +
 				"</SertecWS>";
 	}*/
 	
@@ -4042,7 +4016,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 				"<fechaDiagnostico>"+fechaDiagnostico+"</fechaDiagnostico><fechaReparacion>"+fechaReparacion+"</fechaReparacion>" +
 				"<reparacion>"+reparacion+"</reparacion><tipoReparacion>"+tipoReparacion+"</tipoReparacion>" +
 				"<costoCotizacion>"+costoCotizacion+"</costoCotizacion><costoReparacion>"+costoReparacion+"</costoReparacion>" +
-				"<costoTotal>"+costoTotal+"</costoTotal><garant�a>"+garantia+"</garant�a><comentario>"+comentario+"</comentario><fechaEquipoPrestamo>"+fechaPrestamo+"</fechaEquipoPrestamo>" +
+				"<costoTotal>"+costoTotal+"</costoTotal><garantía>"+garantia+"</garantía><comentario>"+comentario+"</comentario><fechaEquipoPrestamo>"+fechaPrestamo+"</fechaEquipoPrestamo>" +
 				//Datos nuevos de Asurion
 				"<claimid>"+claimid+"</claimid><folioasurion>"+folioasruion+"</folioasurion><payments>"+payments+"</payments><paymentdate>"+paymentd+"</paymentdate>" +
 				"</registro>";
@@ -4101,7 +4075,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 					respuesta = respuesta + "<costoReparacion> </costoReparacion>";
 				}
 				
-				respuesta = respuesta + "<costoTotal>"+diagnosticoVO.getCostoIva()+"</costoTotal><garant�a>"+diagnosticoVO.getDescGarantia()+"</garant�a><comentario>"+diagnosticoVO.getComentarioGarantia()+"</comentario><fechaEquipoPrestamo>"+"</fechaEquipoPrestamo>" +
+				respuesta = respuesta + "<costoTotal>"+diagnosticoVO.getCostoIva()+"</costoTotal><garantía>"+diagnosticoVO.getDescGarantia()+"</garantía><comentario>"+diagnosticoVO.getComentarioGarantia()+"</comentario><fechaEquipoPrestamo>"+"</fechaEquipoPrestamo>" +
 				"<claimid>"+"</claimid><payments>"+
 				"</payments><paymentdate>"+"</paymentdate><folioSicatel>"+""+"</folioSicatel><imeiNuevo>"+telceluppre.getEsnImei()+"</imeiNuevo><sku>"+telceluppre.getMaterial7000()+"</sku><almacen>"+almacenECAC+"</almacen><descMarca>"+telceluppre.getMarca()+"</descMarca><descModelo>"+telceluppre.getModelo()+"</descModelo>"+"</registro>";
 				return respuesta;
@@ -4113,7 +4087,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 				"<fallaCliente>"+"</fallaCliente><accesorios>"+"</accesorios>" +
 				"<fallas></fallas><diagnostico></diagnostico><fechaDiagnostico></fechaDiagnostico><fechaReparacion></fechaReparacion>" +
 				"<reparacion></reparacion><tipoReparacion></tipoReparacion><costoCotizacion></costoCotizacion><costoReparacion></costoReparacion>" +
-				"<costoTotal></costoTotal><garant�a></garant�a><comentario></comentario><fechaEquipoPrestamo>"+"</fechaEquipoPrestamo>" +
+				"<costoTotal></costoTotal><garantía></garantía><comentario></comentario><fechaEquipoPrestamo>"+"</fechaEquipoPrestamo>" +
 				"<claimid>"+"</claimid><payments>"
 				+"</payments><paymentdate>"+"</paymentdate><folioSicatel>"+""+"</folioSicatel>"+"</registro>";
 		}
@@ -4172,7 +4146,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 					respuesta = respuesta + "<costoReparacion> </costoReparacion>";
 				}
 				
-				respuesta = respuesta + "<costoTotal>"+diagnosticoVO.getCostoIva()+"</costoTotal><garant�a>"+diagnosticoVO.getDescGarantia()+"</garant�a><comentario>"+diagnosticoVO.getComentarioGarantia()+"</comentario><fechaEquipoPrestamo>"+folioVOBes.getFechaPrestamoString()+"</fechaEquipoPrestamo>" +
+				respuesta = respuesta + "<costoTotal>"+diagnosticoVO.getCostoIva()+"</costoTotal><garantía>"+diagnosticoVO.getDescGarantia()+"</garantía><comentario>"+diagnosticoVO.getComentarioGarantia()+"</comentario><fechaEquipoPrestamo>"+folioVOBes.getFechaPrestamoString()+"</fechaEquipoPrestamo>" +
 				"<claimid>"+folioVOBes.getCalimid()+"</claimid><payments>"+
 				folioVOBes.getPaymentStatus()+"</payments><paymentdate>"+ folioVOBes.getPaymentDate()+"</paymentdate><folioSicatel>"+""+"</folioSicatel><imeiNuevo>"+telceluppre.getEsnImei()+"</imeiNuevo><sku>"+telceluppre.getMaterial7000()+"</sku><almacen>"+almacenECAC+"</almacen><descMarca>"+telceluppre.getMarca()+"</descMarca><descModelo>"+telceluppre.getModelo()+"</descModelo>"+"</registro>";
 				return respuesta;
@@ -4184,7 +4158,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 				"<fallaCliente>"+folioVOBes.getFalla()+"</fallaCliente><accesorios>"+folioVOBes.getAccesorios()+"</accesorios>" +
 				"<fallas></fallas><diagnostico></diagnostico><fechaDiagnostico></fechaDiagnostico><fechaReparacion></fechaReparacion>" +
 				"<reparacion></reparacion><tipoReparacion></tipoReparacion><costoCotizacion></costoCotizacion><costoReparacion></costoReparacion>" +
-				"<costoTotal></costoTotal><garant�a></garant�a><comentario></comentario><fechaEquipoPrestamo>"+folioVOBes.getFechaPrestamoString()+"</fechaEquipoPrestamo>" +
+				"<costoTotal></costoTotal><garantía></garantía><comentario></comentario><fechaEquipoPrestamo>"+folioVOBes.getFechaPrestamoString()+"</fechaEquipoPrestamo>" +
 				"<claimid>"+folioVOBes.getCalimid()+"</claimid><payments>"+
 				folioVOBes.getPaymentStatus()+"</payments><paymentdate>"+ folioVOBes.getPaymentDate()+"</paymentdate><folioSicatel>"+""+"</folioSicatel>"+"</registro>";
 		}
@@ -4325,11 +4299,11 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			 PdfPTable table = new PdfPTable(1);
 			 table.setTotalWidth(523);
 			 Font piePagina = FontFactory.getFont(FontFactory.HELVETICA, 9,BaseColor.GRAY);
-			 Paragraph legadoMTE = new Paragraph("Este documento ha sido generado mediante el servicio de Servicio T�cnico de Mi Telcel Empresas DCD090706E42, publicado en el sitio web de Mi Telcel Empresas el 2011-06-07 18:00:00", piePagina);			
+			 Paragraph legadoMTE = new Paragraph("Este documento ha sido generado mediante el servicio de Servicio Técnico de Mi Telcel Empresas DCD090706E42, publicado en el sitio web de Mi Telcel Empresas el 2011-06-07 18:00:00", piePagina);
 			 PdfPCell cell = new PdfPCell(legadoMTE);
 		     cell.setBorder(PdfPCell.NO_BORDER);
 		     table.addCell(cell);
-		     Paragraph mensajeMTE = new Paragraph("Mi Telcel Empresas � M�xico", piePagina);
+		     Paragraph mensajeMTE = new Paragraph("Mi Telcel Empresas México", piePagina);
 		     cell = new PdfPCell(mensajeMTE);
 		     cell.setBorder(PdfPCell.NO_BORDER);
 		     table.addCell(cell);
@@ -4375,7 +4349,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			Paragraph espaciosTablas = new Paragraph(" ", textoNormal);
 			documento.add(espaciosTablas);
 			
-			//Informaci�n del Folio 
+			//Información del Folio
 			float [] pointColumnWidths = {100F, 10F, 300F};  
 			PdfPTable tablaDetalleFolio = new PdfPTable(pointColumnWidths);
 			tablaDetalleFolio.setWidthPercentage(100);
@@ -4398,7 +4372,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			cellCAC.setBorder(PdfPCell.NO_BORDER);
 			tablaDetalleFolio.addCell(cellCAC);
 			
-			Paragraph textoRegion = new Paragraph("Regi�n " + region, textoRemarcado);			
+			Paragraph textoRegion = new Paragraph("Región " + region, textoRemarcado);
 			PdfPCell cellRegion = new PdfPCell(textoRegion);
 			cellRegion.setHorizontalAlignment(Element.ALIGN_LEFT);
 			cellRegion.setBorder(PdfPCell.NO_BORDER);
@@ -4434,7 +4408,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			cellFalla.setBorder(PdfPCell.NO_BORDER);
 			tablaDetalleFolio.addCell(cellFalla);
 			
-			Paragraph textoEtiquetaLinea = new Paragraph("N�mero Telcel: " + linea, textoRemarcado);				
+			Paragraph textoEtiquetaLinea = new Paragraph("Número Telcel: " + linea, textoRemarcado);
 			PdfPCell cellLinea = new PdfPCell(textoEtiquetaLinea);
 			cellLinea.setHorizontalAlignment(Element.ALIGN_LEFT);
 			cellLinea.setBorder(PdfPCell.NO_BORDER);
@@ -4464,7 +4438,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			cellLinea2.setBorder(PdfPCell.NO_BORDER);
 			tablaDetalleFolio.addCell(cellLinea2);
 			
-			Paragraph textoDiagnostico = new Paragraph("Diagn�stico: ", textoRemarcado);			
+			Paragraph textoDiagnostico = new Paragraph("Diagnóstico: ", textoRemarcado);
 			PdfPCell cellDiagnostico = new PdfPCell(textoDiagnostico);
 			cellDiagnostico.setHorizontalAlignment(Element.ALIGN_LEFT);
 			cellDiagnostico.setBorder(PdfPCell.NO_BORDER);
@@ -4486,7 +4460,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			documento.add(espaciosTablas);
 			
 			Font textoEspecial = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12,BaseColor.GRAY);
-			Paragraph textoDescEspecial = new Paragraph("Estatus de Servicio T�cnico", textoEspecial);
+			Paragraph textoDescEspecial = new Paragraph("Estatus de Servicio Técnico", textoEspecial);
 			documento.add(textoDescEspecial);
 			documento.add(espaciosTablas);
 			
@@ -4560,19 +4534,19 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			
 			
 		} catch (DocumentException e) {
-			// TODO Bloque catch generado autom�ticamente
+			// TODO Bloque catch generado automáticamente
 			e.printStackTrace();
 		} catch (FileNotFoundException e) {
-			// TODO Bloque catch generado autom�ticamente
+			// TODO Bloque catch generado automáticamente
 			e.printStackTrace();
 		} catch (IOException e) {
-			// TODO Bloque catch generado autom�ticamente
+			// TODO Bloque catch generado automáticamente
 			e.printStackTrace();
 		}finally{
 			try {
 				documento.close();
 			} catch (Exception e) {
-				// TODO Bloque catch generado autom�ticamente
+				// TODO Bloque catch generado automáticamente
 				e.printStackTrace();
 			}
 		}						
@@ -4585,7 +4559,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 				Boolean resp1 = EnviaMensajes.mandarCorreoMTEPDF(mensajeCorreo.toString(), correosEnviar[i].toString(), Settings.EMAILSERTEC, Settings.PWDEMAILSERTEC);
 				if(resp1){
 					xmlFoliosBB += 
-							"<folioSertec><respuesta>" + "�XITO" + "</respuesta><linea>" +linea + "</linea></folioSertec>";
+							"<folioSertec><respuesta>" + "ÉXITO" + "</respuesta><linea>" +linea + "</linea></folioSertec>";
 				}else{
 					xmlFoliosBB +=  "<folioSertec><respuesta>" + "ERROR" + "</respuesta></folioSertec>";
 				}
@@ -4608,7 +4582,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		
 		log.debug("inicio = " + inicio);
 		log.debug("fin = " + fin);
-		log.debug("Tama�o = " + tamanioLista);
+		log.debug("Tamaño = " + tamanioLista);
 		log.debug("Total = " + total);
 		
 		boolean ultimoTramo = false;
@@ -4620,15 +4594,15 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		}
 		else if(total<=fin && total>=inicio){
 			log.debug(":::::Ultimo tramo::::::");
-			for (int i=inicio-1; i<total; i++){
-	    		log.debug(((FolioMTE) foliosMTE.get(i)).getFolio());	    	
-			}		
+			for (int i = inicio - 1; i < total; i++) {
+				log.debug("FolioMTE :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: (FolioMTE) foliosMTE.get(i)).getFolio()]");
+			}
 			ultimoTramo = true;
 		}else{		
 			log.debug(":::::Normal::::::");
-		for (int i=inicio-1; i<= fin-1; i++){			
-			log.debug(((FolioMTE) foliosMTE.get(i)).getFolio());
-			}
+		for (int i=inicio-1; i<= fin-1; i++){
+			log.debug("FolioMTE :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: (FolioMTE) foliosMTE.get(i)).getFolio()]");
+		}
 		}		
 		
 		
@@ -4665,8 +4639,8 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		}
 		
 		xmlFoliosBB += "<total>" + String.valueOf(total) + "</total>";
-		
-		log.debug("XML = " + xmlFoliosBB);
+
+		log.debug("XML :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: xmlFoliosBB]");
 				
 		Document documento = new Document();				
 		FileOutputStream ficheroPdf = null;
@@ -4718,7 +4692,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 	        }	                    
             cell = row.createCell(numeroCelda++);
             cell.setCellStyle(newCellStyle);
-            cell.setCellValue((String) "Servicio T�cnico");
+            cell.setCellValue((String) "Servicio Técnico");
             numeroCelda = 0;
             row = sheet.createRow(numeroRenglon++);
             
@@ -4732,7 +4706,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
             
             cell = row.createCell(numeroCelda++);
             cell.setCellStyle(newCellStyleTitulos);
-            cell.setCellValue((String) "L�nea");
+            cell.setCellValue((String) "Línea");
             
             cell = row.createCell(numeroCelda++);
             cell.setCellStyle(newCellStyleTitulos);
@@ -4756,7 +4730,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
             
             cell = row.createCell(numeroCelda++);
             cell.setCellStyle(newCellStyleTitulos);
-            cell.setCellValue((String) "Diagn�stico");
+            cell.setCellValue((String) "Diagnóstico");
             
             cell = row.createCell(numeroCelda++);
             cell.setCellStyle(newCellStyleTitulos);
@@ -4803,22 +4777,22 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 				workbook.write(ficheroPdf);
 				ficheroPdf.close();
 			} catch (IOException e1) {
-				// TODO Bloque catch generado autom�ticamente
+				// TODO Bloque catch generado automáticamente
 				e1.printStackTrace();
 			}
 						
 		} catch (DocumentException e) {
-			// TODO Bloque catch generado autom�ticamente
+			// TODO Bloque catch generado automáticamente
 			e.printStackTrace();
 		} catch (FileNotFoundException e) {
-			// TODO Bloque catch generado autom�ticamente
+			// TODO Bloque catch generado automáticamente
 			e.printStackTrace();
 			
 		} finally{
 			/*try {
 				documento.close();
 			} catch (Exception e) {
-				// TODO Bloque catch generado autom�ticamente
+				// TODO Bloque catch generado automáticamente
 				e.printStackTrace();
 			}*/
 		}
@@ -4846,7 +4820,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		Integer total = ((FolioMTE)foliosMTE.get(0)).getNumeracion();
 		Integer tamanioLista = foliosMTE.size();
 		
-		log.debug("Tama�o = " + tamanioLista);
+		log.debug("Tamaño = " + tamanioLista);
 		log.debug("Total = " + total);
 		
 		boolean ultimoTramo = false;
@@ -4858,14 +4832,16 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		}
 		else if(total<=fin && total>=inicio){
 			log.debug(":::::Ultimo tramo::::::");
-			for (int i=inicio-1; i<total; i++){
-	    		log.debug(((FolioMTE) foliosMTE.get(i)).getFolio());	    	
-			}		
+			for (int i = inicio - 1; i < total; i++) {
+				FolioMTE folio = (FolioMTE) foliosMTE.get(i);
+				log.debug("folio :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folio.getFolio()]");
+			}
 			ultimoTramo = true;
 		}else{		
 			log.debug(":::::Normal::::::");
-		for (int i=inicio-1; i<= fin-1; i++){			
-			log.debug(((FolioMTE) foliosMTE.get(i)).getFolio());
+			for (int i = inicio - 1; i < fin; i++) {
+				FolioMTE folio = (FolioMTE) foliosMTE.get(i);
+				log.debug("folio :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: folio.getFolio()]");
 			}
 		}
 		
@@ -4901,9 +4877,9 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		}
 		
 		xmlFoliosBB += "<total>" + String.valueOf(total) + "</total>";
-		
-		log.debug("XML = " + xmlFoliosBB);
-		
+
+		log.debug("XML :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: xmlFoliosBB]");
+
 		Document documento = new Document();				
 		FileOutputStream ficheroPdf = null;
 		try {
@@ -5014,7 +4990,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			try {
 				imagenFile = new File(new File(new File(rutaca.toURI()).getPath()).getParentFile().getParentFile(), "WEB-INF" + File.separator + "logomte.jpg");
 			} catch (URISyntaxException e2) {
-				// TODO Bloque catch generado autom�ticamente
+				// TODO Bloque catch generado automáticamente
 				e2.printStackTrace();
 			}
         	String rutaImagen = imagenFile.getAbsolutePath();
@@ -5030,7 +5006,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
         	    log.debug("convierte imagen en arreglo de bytes");
         	    log.debug("antes de agregar la imagen");
         	    int pictureIdx = workbook.addPicture(imageBytes, Workbook.PICTURE_TYPE_JPEG);
-        	    log.debug("se agreg� la imagen");
+        	    log.debug("se agregó la imagen");
         	    inputStream.close();
 
         	    CreationHelper helper = workbook.getCreationHelper();
@@ -5047,20 +5023,20 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
         	    e.printStackTrace();
         	}
 	        
-        	// Crea fila de Servicio T�cnico
+        	// Crea fila de Servicio Técnico
 	        row = sheet.createRow(numeroRenglon++);
 	        row.setHeightInPoints(30);
             cell = row.createCell(numeroCelda++);
             cell.setCellStyle(newCellStyle);
-            cell.setCellValue((String) "Servicio T�cnico");
-            //Haciendo merge en la columna de Servicio T�cnico
+            cell.setCellValue((String) "Servicio Técnico");
+            //Haciendo merge en la columna de Servicio Técnico
             sheet.addMergedRegion(CellRangeAddress.valueOf("A2:J2"));
             numeroCelda = 0;
             
             
             //Crea la fila de los encabezados
-            String[] titulos = {"Fecha de ingreso", "Folio", "L�nea", "Marca", "Modelo", 
-            					"IMEI", "Lugar de ingreso", "Falla", "Diagn�stico", "Estatus"};
+            String[] titulos = {"Fecha de ingreso", "Folio", "Línea", "Marca", "Modelo",
+            					"IMEI", "Lugar de ingreso", "Falla", "Diagnóstico", "Estatus"};
             row = sheet.createRow(numeroRenglon++);
 	        row.setHeightInPoints(40);  
 	        
@@ -5155,22 +5131,22 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 				workbook.write(ficheroPdf);
 				ficheroPdf.close();
 			} catch (IOException e1) {
-				// TODO Bloque catch generado autom�ticamente
+				// TODO Bloque catch generado automáticamente
 				e1.printStackTrace();
 			}
 						
 		} catch (DocumentException e) {
-			// TODO Bloque catch generado autom�ticamente
+			// TODO Bloque catch generado automáticamente
 			e.printStackTrace();
 		} catch (FileNotFoundException e) {
-			// TODO Bloque catch generado autom�ticamente
+			// TODO Bloque catch generado automáticamente
 			e.printStackTrace();
 			
 		} finally{
 			/*try {
 				documento.close();
 			} catch (Exception e) {
-				// TODO Bloque catch generado autom�ticamente
+				// TODO Bloque catch generado automáticamente
 				e.printStackTrace();
 			}*/
 		}
@@ -5309,7 +5285,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 
 
 	/**
-	 * @author Joaqu�n Meraz Alc�ntar VEAXXDP
+	 * @author Joaquín Meraz Alcáíntar VEAXXDP
 	 * @version 1.0
 	 * @throws ECACException 
 	 *
@@ -5350,7 +5326,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		else{rex+="\n<fechaActivacionIMEI>"+telcelUpPrepagoVO.getFechaActivacionString()+"</fechaActivacionIMEI>";}
 		if (telcelUpPrepagoVO.getMaterial7000()==null){rex+="\n<mat7000>"+""+"</mat7000>";}
 		else{rex+="\n<mat7000>"+telcelUpPrepagoVO.getMaterial7000()+"</mat7000>";}
-		log.debug("resp: " + rex);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: rex]");
 		reqResSertecWSVO.setResponse(rex);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo resptuConsultaEquipoSAP()");
@@ -5545,11 +5521,10 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 	
 	
 	
-	//Este m�todo entrega los datos de un equipo con solo el input IMEI si la linea est� ACTIVA, BLOQUEADA O ROBADA
+	//Este método entrega los datos de un equipo con solo el input IMEI si la linea est ACTIVA, BLOQUEADA O ROBADA
 	// F (imei)==> IMEI,Marca, Modelo, Color/Descripcion, Material7mil, FechaFacturacion y FechaActivacion 
 		public String tuConsultaEquipoSAP(String imei, String ip) throws ECACException, Exception {
-			log.debug("Entra al metodo tuConsultaEquipoSAP() con IMEI: "+imei);
-			
+			log.debug("Entra al metodo tuConsultaEquipoSAP() con IMEI :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: imei]");
 			//Variables necesarias para diferenciador de ACTIVO o BLOQUEADO
 			String estatus="";
 			DatosSapVO datosSap = new DatosSapVO();
@@ -5581,7 +5556,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 					//resp = respuestaConsultaFolioByImei(errorEsnImei[0], errorEsnImei[1]);
 				}else{
 				String getDatos = validaGarantia(2, ip, imei, ofna.getCveOficinaDeVenta());
-				log.debug("validaGarantia(): "+getDatos);
+					log.debug("validaGarantia() :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: getDatos]");
 				//Este if topa ROBADOS. Siguen: ACTIVO, BLOQUEADO y NO TELCEL (SUCCESS)
 					if("20".equals(StringUtils.substringBetween(getDatos, "<idResp>","</idResp>"))){
 						estIMEI= "IMEI CON REPORTE DE ROBO";
@@ -5595,7 +5570,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 						log.debug("ERROR: El IMEI tiene folios pendientes en SERTEC");
 					}
 					else if("19".equals(StringUtils.substringBetween(getDatos, "<idResp>","</idResp>"))){
-						estIMEI= "ERROR: EL IMEI NO ES CORRECTO O NO CUMPLE CON EL D�GITO VERIFICADOR";
+						estIMEI= "ERROR: EL IMEI NO ES CORRECTO O NO CUMPLE CON EL DÍGITO VERIFICADOR";
 						idEstIMEI="5";
 						log.debug("ERROR: El IMEI no es TELCEL");
 					}
@@ -5608,17 +5583,17 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 				estIMEI= "ERROR: EL IMEI NO FUE PROPORCIONADO POR TELCEL";
 				idEstIMEI="5";
 			}else{
-				//Validaci�n de estatus (ACTIVO O BLOQUEADO)
+				//Validación de estatus (ACTIVO O BLOQUEADO)
 				try {
 					consulta_xml = proxyImei.getEstatusIMEI(imei);
 				} catch (RemoteException e) {
-					// TODO Bloque catch generado autom�ticamente
+					// TODO Bloque catch generado automáticamente
 					e.printStackTrace();
 				} 
 	        	
 	        	estatus = StringUtils.substringBetween(consulta_xml, "<descripstatus>","</descripstatus>");
-	        	log.debug("CORRECTO: IMEI identificado, con estatus: "+estatus);
-	        	
+				log.debug("CORRECTO: IMEI identificado, con estatus :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: estatus]");
+
 	        	if (estatus.contains("BLOQUEADO")){
 	        		estIMEI= "IMEI BLOQUEADO";
 	        		idEstIMEI="3";
@@ -5688,16 +5663,16 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			}
 	
 		
-		//Este m�todo entrega los datos asociados a una LINEA
-			//*Si se tiene en la base de SERTEC y en estatus ACTIVO se comparte, si est� pero INACTIVO, valida la vigencia de esos datos en SIAP/SAP
+		//Este método entrega los datos asociados a una LINEA
+			//*Si se tiene en la base de SERTEC y en estatus ACTIVO se comparte, si está pero INACTIVO, valida la vigencia de esos datos en SIAP/SAP
 			//Si no se tienen datos en la base de SERTEC, se arma el SET de datos directo de SIAP/SAP y las validaciones del candidato
 		//1) Si ya cuenta con registro en TELCELUP:
 			// F (linea)==> 
-			//  Equipo [IMEI, ICCD, Marca, Modelo, Color, Fecha, Concepto, Prima, CAC, Regi�n, Asesor] 
+			//  Equipo [IMEI, ICCD, Marca, Modelo, Color, Fecha, Concepto, Prima, CAC, Región, Asesor]
 			//  Usuario [RFC, Nombre, Domicilio, Correo]
 		//2) Si no cuenta con registro y apenas es candidato:
 			// F (linea)==> 
-			//  Equipo [IMEI, ICCD, Marca, Modelo, Color, Fecha, Concepto, Prima, CAC, Regi�n, Asesor] 
+			//  Equipo [IMEI, ICCD, Marca, Modelo, Color, Fecha, Concepto, Prima, CAC, Región, Asesor]
 			//  Usuario [RFC, Nombre, Domicilio, Correo]
 			// Agregar IMEI, Nombre Cliente, Folio Sertec
 		public String tuConsultaLinea(String tipoConsulta, String linea, String ip, String region)throws ECACException, Exception{
@@ -5722,9 +5697,9 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 				TelcelUpPrepagoVO datos = null;
 
 				//TelcelUpPrepagoService telcelUpPrepagoService = new TelcelUpPrepagoService();
-				log.debug("Entrando a tuConsultaLinea con LINEA="+linea);
-				
-				//Validaci�n ip
+				log.debug("Entrando a tuConsultaLinea con LINEA={}", LogUtils.sanitize(linea));
+
+				//Validación ip
 				if (Util.isValidIp(ip)) {
 		   			String[] ipsValidas = Settings.IPVALIDAS_SERTECWS.split(";");
 		   			for (int i=0; i<ipsValidas.length; i++) {
@@ -5744,26 +5719,26 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 					if (datos != null) {
 						log.debug("Estatus Seguro: "+datos.getActivo());
 						if(datos.getActivo()==1){
-							//Si lo tenemos en SERTEC, y est� ACTIVO, se pasan directo los datos
-							log.debug("Los datos de la base TelcelUPPrepago se compartir�n. Usuario Con TUP Vigente");
+							//Si lo tenemos en SERTEC, y está ACTIVO, se pasan directo los datos
+							log.debug("Los datos de la base TelcelUPPrepago se compartirán. Usuario Con TUP Vigente");
 							resp = resptuConsultaLinea(exito[0], exito[1], datos);	
 						}
 						else{
-							//Si lo tenemos en SERTEC, y est� INACTIVO 
+							//Si lo tenemos en SERTEC, y está INACTIVO
 								//Debemos validar la sanidad y vigencia de los datos
-								//Debemos consultar SIAP(linea)-- obtener el imei asociado (LA INFORMACI�N MAS VIGENTE)
-									//si coincide IMEISIAP con el IMEI datos.getEsnImei(), devolvemos el objeto as�, aunque est� INACTIVO
+								//Debemos consultar SIAP(linea)-- obtener el imei asociado (LA INFORMACIÓN MAS VIGENTE)
+									//si coincide IMEISIAP con el IMEI datos.getEsnImei(), devolvemos el objeto así, aunque estó INACTIVO
 									//si no, devolvemos set de datos: SIAP(linea) + SAP (IMEISIAP) + *VALIDACIONES*
 							
 							//MOCK SIAP toma (IMEI)
 							
-							log.debug("Verificando informaci�n en SIAP y SAP...");
+							log.debug("Verificando información en SIAP y SAP...");
 							//Consulta a SIAP 
 							SiapVO datosSiap=siap.consultaSIAP(linea, region);
 
-							//AQUI DEBE IR LA INVOCACI�N A LA OBTENCION DE DATOS CON LINEA SIAP Y ASI COMPARAR IMEIS
-								 log.debug("COMPARA: " +datos.getEsnImei()+" y "+datosSiap.getImei());
-							//Debemos construir el equipo con datos de SAP
+							//AQUI DEBE IR LA INVOCACIÓN A LA OBTENCION DE DATOS CON LINEA SIAP Y ASI COMPARAR IMEIS
+							log.debug("COMPARA :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: datos.getEsnImei(),datosSiap.getImei()]");
+								 //Debemos construir el equipo con datos de SAP
 							if(datosSiap.getImei()==datos.getEsnImei() || datosSiap.getImei().equals(datos.getEsnImei())){
 								log.debug("Los datos de la base TelcelUPPrepago son correctos y vigentes. Usuario Con TUP Vencido");
 								datos.setIccid(datosSiap.getIccid());
@@ -5772,7 +5747,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 							}
 							else {
 								if(tipoConsulta=="Check" || "Check".equals(tipoConsulta)){
-									log.debug("Abortamos la misi�n de validaciones para el caso Check, cuyo scope solo es la tabla TUP");
+									log.debug("Abortamos la misión de validaciones para el caso Check, cuyo scope solo es la tabla TUP");
 									datos = new TelcelUpPrepagoVO();
 									TelcelUpClienteVO cliente = new TelcelUpClienteVO();
 									TelcelUpSiniestrosVO siniestro1 = new TelcelUpSiniestrosVO();
@@ -5785,7 +5760,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 									resp = resptuConsultaLinea(exito[0], exito[1], datos);	
 									return resp;
 								}
-								log.debug("Base TelcelUPPrepago no coincide, los datos a compartir ser�n los de SIAP y SAP");
+								log.debug("Base TelcelUPPrepago no coincide, los datos a compartir serán los de SIAP y SAP");
 								//Debemos devolver los datos de SIAP(linea) + SAP (IMEISIAP) + *VALIDACIONES*
 								//Debemos construir al cliente con los datos de SIAP
 								log.debug("Consultamos datos del cliente en SIAP.");
@@ -5793,7 +5768,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 								//############	 VALIDACIONES SIAP (SI EXISTEN)	###########//
 								log.debug("Consultamos datos del equipo en SAP.");
 								String datosEquipo= tuConsultaEquipoSAP(datosSiap.getImei(), ip);
-								log.debug("Nueva consulta SAP: "+datosEquipo);
+								log.debug("Nueva consulta SAP :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: datosEquipo]");
 								if (StringUtils.substringBetween(datosEquipo, "<idResp>","</idResp>").equals("6")){
 										TelcelUpPrepagoVO tup = new TelcelUpPrepagoVO();
 										TelcelUpSiniestrosVO siniestro1 = new TelcelUpSiniestrosVO();
@@ -5804,7 +5779,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 										tup.setMarca(StringUtils.substringBetween(datosEquipo, "<marca>","</marca>"));
 										tup.setModelo(StringUtils.substringBetween(datosEquipo, "<modelo>","</modelo>"));
 										tup.setFechaFacturacionString(StringUtils.substringBetween(datosEquipo, "<fechaFacturacion>","</fechaFacturacion>"));
-										//CORREGIR o aclarar cual fecha es la que importa para el tr�mite
+										//CORREGIR o aclarar cual fecha es la que importa para el trámite
 										//tup.setFechaActivacionString(StringUtils.substringBetween(datosEquipo, "<fechaActivacionIMEI>","</fechaActivacionIMEI>"));
 										tup.setFechaActivacionString(tup.getFechaFacturacionString());
 										tup.setMaterial7000(StringUtils.substringBetween(datosEquipo, "<mat7000>","</mat7000>"));
@@ -5837,48 +5812,48 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 														//Regresamos la fecha para validar todo lo que falta
 														tup.setFechaActivacionString(original);
 														String validacion= telcelUpPrepagoService.validacionesTUP(tup);
-														log.debug("VALIDACI�N: "+validacion);	
+														log.debug("VALIDACIÓN :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: validacion]");
 //															"43",
 //														"ERROR: El usuario no es candidato a contratacion de TelcelUp Prepago:",
 //														"RECHAZO: El estatus del IMEI no es ACTIVO: ",
-//														"RECHAZO: Fuera del periodo de 30 d�as. Expir� el d�a: "
-//														,"RECHAZO: El equipo ya recibi� Servicio T�cnico antes de hoy. Folios encontrados: ",
-//														"PENDIENTE: El equipo necesita un folio SERTEC del d�a de hoy",
-//														"RECHAZO: SERTEC no aprob� TelcelUp para el equipo. DIAGN�STICO: ", 
-//														"PENDIENTE: El folio SERTEC a�n no ha recibido seguimiento TelcelUp Prepago", 
+//														"RECHAZO: Fuera del periodo de 30 días. Expiró el día: "
+//														,"RECHAZO: El equipo ya recibió Servicio Técnico antes de hoy. Folios encontrados: ",
+//														"PENDIENTE: El equipo necesita un folio SERTEC del día de hoy",
+//														"RECHAZO: SERTEC no aprobó TelcelUp para el equipo. DIAGNÓSTICO: ",
+//														"PENDIENTE: El folio SERTEC aún no ha recibido seguimiento TelcelUp Prepago",
 //														"AUTORIZADO: El cliente es candidato a TelcelUp Prepago","AUTORIZADO: El cliente es candidato a TelcelUp Prepago Extemporaneo"};
 //															
 												        if (validacion.startsWith("5")){
-												   		//4 " MensajeService: El equipo ya recibi� Servicio T�cnico en el �ltimo mes"-->Testcase 5
+												   		//4 " MensajeService: El equipo ya recibió Servicio Técnico en el último mes"-->Testcase 5
 														resp = resptuConsultaLineaPosventa("5", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
 													}
 												   else if (validacion.startsWith("6")){
-												   		//5 " MensajeService: El equipo necesita un folio SERTEC del d�a de hoy"-->Testcase 6
+												   		//5 " MensajeService: El equipo necesita un folio SERTEC del día de hoy"-->Testcase 6
 														resp = resptuConsultaLineaPosventa("6", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
 													}
 												   else if (validacion.startsWith("7")){
-												   		//7 " MensajeService: El folio a�n no ha recibido seguimiento TelcelUp Prepago"};-->Testcase 7
+												   		//7 " MensajeService: El folio aún no ha recibido seguimiento TelcelUp Prepago"};-->Testcase 7
 														resp = resptuConsultaLineaPosventa("7", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
 													}
 												   else if (validacion.startsWith("8")){
-												   		//6 " MensajeService: SERTEC no aprob� TelcelUP para el equipo"-->Testcase 8
+												   		//6 " MensajeService: SERTEC no aprobó TelcelUP para el equipo"-->Testcase 8
 														resp = resptuConsultaLineaPosventa("8", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
 													}
 													else if (validacion.startsWith("9")){
 														//8 " MensajeService: Equipo aprobado para TelcelUp Prepago"};-->Testcase 9
 														if(tipoConsulta=="Promo" || "Promo".equals(tipoConsulta)){
-															log.debug("Verificaci�n de extemporaneo");	
+															log.debug("Verificación de extemporaneo");
 															//Regresamos a su fecha original
 															tup.setFechaActivacionString(original);
-															//Verificamos el tipo de operaci�n
+															//Verificamos el tipo de operación
 															//String diferenciador= telcelUpPrepagoService.expiracionCandidatoTUP(tup.getFechaActivacionString());
 															String diferenciador= "EN TIEMPO";
 															if(diferenciador=="EN TIEMPO" || "EN TIEMPO".equals(diferenciador)){
-																//Operaci�n normal, ejecutada por privilegios en F1
+																//Operación normal, ejecutada por privilegios en F1
 																resp = resptuConsultaLineaPosventa("9", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
 															}
 															else{
-																//Operaci�n extemporanea, ejecutada por privilegios en F1
+																//Operación extemporanea, ejecutada por privilegios en F1
 																resp = resptuConsultaLineaPosventa("13", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))+1]+validacion.substring(1));
 															}
 						
@@ -5890,7 +5865,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 												        return resp;	
 													}
 													else{
-														//Operaci�n extemporanea, ejecutada por privilegios en F1
+														//Operación extemporanea, ejecutada por privilegios en F1
 														resp = resptuConsultaLineaPosventa("4", exito[1], tup, TUPrepago[3]+expira);
 														return resp;
 													}
@@ -5898,9 +5873,10 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 									}
 									else{
 										//resp = respuestaConsultaFolioByImei(errorDatosEnviados[0], StringUtils.substringBetween(datosEquipo, "<respuesta>","</respuesta>"));
-										//No pas� validaci�n POSVENTA de IMEI ACTIVO.
-										log.debug("No pas� validaci�n POSVENTA de IMEI ACTIVO 1."+StringUtils.substringBetween(datosEquipo, "<idResp>","</idResp>"));
-										
+										//No pasó validación POSVENTA de IMEI ACTIVO.
+									String idResp = StringUtils.substringBetween(datosEquipo, "<idResp>", "</idResp>");
+									log.debug("No pasó validación POSVENTA de IMEI ACTIVO 1. idResp: ::" +
+											" DATO NO IMPRIMIBLE POR VERACODE [variable omitida: idResp]");
 										TelcelUpPrepagoVO tup = new TelcelUpPrepagoVO();
 										tup.setCliente(cliente);
 										TelcelUpSiniestrosVO siniestro1 = new TelcelUpSiniestrosVO();
@@ -5930,7 +5906,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 						}
 					else {
 						if(tipoConsulta=="Check" || "Check".equals(tipoConsulta)){
-							log.debug("Abortamos la misi�n de validaciones para el caso Check, cuyo scope solo es la tabla TUP");
+							log.debug("Abortamos la misión de validaciones para el caso Check, cuyo scope solo es la tabla TUP");
 							datos = new TelcelUpPrepagoVO();
 							TelcelUpClienteVO cliente= new TelcelUpClienteVO();
 							TelcelUpSiniestrosVO siniestro1 = new TelcelUpSiniestrosVO();
@@ -5944,7 +5920,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 						}
 
 						//En este caso devolvemos set de datos: SIAP(linea) + SAP (IMEISIAP) + *VALIDACIONES*
-						log.debug("No hay registros para la linea en BD TUP, los datos a compartir ser�n los de SIAP y SAP");
+						log.debug("No hay registros para la linea en BD TUP, los datos a compartir serán los de SIAP y SAP");
 						//Debemos construir al cliente con los datos de SIAP
 						log.debug("Consultamos datos del cliente en SIAP.");
 						TelcelUpClienteVO cliente= new TelcelUpClienteVO();
@@ -5954,11 +5930,11 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 						
 						
 						//AQUI DEBE IR LA CONSULTA A SIAP PARA DATOS DE CLIENTE
-						 log.debug("LINEA: " +linea+" IMEI "+datosSiap.getImei());
+						log.debug("LINEA e IMEI:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: linea,datosSiap.getImei()]");
 						//Debemos construir el equipo con datos de SAP
 						 if(datosSiap.getImei()!=null){
 							 String datosEquipo= tuConsultaEquipoSAP(datosSiap.getImei(), ip);
-							 log.debug("Consulta SAP: "+datosEquipo);
+							 log.debug("Consulta SAP:: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: datosEquipo]");
 								if (StringUtils.substringBetween(datosEquipo, "<idResp>","</idResp>").equals("6")){
 									TelcelUpPrepagoVO tup = new TelcelUpPrepagoVO();
 									TelcelUpSiniestrosVO siniestro1 = new TelcelUpSiniestrosVO();
@@ -5999,25 +5975,23 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 											if(expira=="EN TIEMPO" || "EN TIEMPO".equals(expira)){
 												//Regresamos la fecha para validar todo lo que falta												
 												String validacion= telcelUpPrepagoService.validacionesTUP(tup);
-												log.debug("VALIDACI�N: "+validacion);
-														
+												log.debug("VALIDACIÓN :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: validacion]");
 										        if (validacion.startsWith("5")){
-										        	log.debug("Caso 5 we: "+TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
-										   		//5 " MensajeService: El equipo ya recibi� Servicio T�cnico en el �ltimo mes"-->Testcase 5
+										   		//5 " MensajeService: El equipo ya recibió Servicio Técnico en el último mes"-->Testcase 5
 												resp = resptuConsultaLineaPosventa("5", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
 											}
 										   else if (validacion.startsWith("6")){
 											   		log.debug("Caso 6 we: "+TUPrepago[Character.getNumericValue(validacion.charAt(0))]);
-										   		//6 " MensajeService: El equipo necesita un folio SERTEC del d�a de hoy"-->Testcase 6
+										   		//6 " MensajeService: El equipo necesita un folio SERTEC del día de hoy"-->Testcase 6
 												resp = resptuConsultaLineaPosventa("6", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]);
 											}
 										   else if (validacion.startsWith("7")){
-										   		//7 " MensajeService: El folio a�n no ha recibido seguimiento TelcelUp Prepago"};-->Testcase 7
+										   		//7 " MensajeService: El folio aún no ha recibido seguimiento TelcelUp Prepago"};-->Testcase 7
 											   log.debug("Caso 7 we: "+TUPrepago[Character.getNumericValue(validacion.charAt(0))]);
 												resp = resptuConsultaLineaPosventa("7", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
 											}
 										   else if (validacion.startsWith("8")){
-										   		//6 " MensajeService: SERTEC no aprob� TelcelUP para el equipo"-->Testcase 8
+										   		//6 " MensajeService: SERTEC no aprobó TelcelUP para el equipo"-->Testcase 8
 											   log.debug("Caso 8 we: "+TUPrepago[Character.getNumericValue(validacion.charAt(0))]);
 												resp = resptuConsultaLineaPosventa("8", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
 											}
@@ -6025,18 +5999,18 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 											   log.debug("Caso 9 y 13 we: "+TUPrepago[Character.getNumericValue(validacion.charAt(0))]);
 												//8 " MensajeService: Equipo aprobado para TelcelUp Prepago"};-->Testcase 9
 												if(tipoConsulta=="Promo" || "Promo".equals(tipoConsulta)){
-													log.debug("Verificaci�n de extemporaneo");	
+													log.debug("Verificación de extemporaneo");
 													//Regresamos a su fecha original
 													tup.setFechaActivacionString(original);
-													//Verificamos el tipo de operaci�n
+													//Verificamos el tipo de operación
 													//String diferenciador= telcelUpPrepagoService.expiracionCandidatoTUP(tup.getFechaActivacionString());
 													String diferenciador= "EN TIEMPO";
 													if(diferenciador=="EN TIEMPO" || "EN TIEMPO".equals(diferenciador)){
-														//Operaci�n normal, ejecutada por privilegios en F1
+														//Operación normal, ejecutada por privilegios en F1
 														resp = resptuConsultaLineaPosventa("9", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))]+validacion.substring(1));
 													}
 													else{
-														//Operaci�n extemporanea, ejecutada por privilegios en F1
+														//Operación extemporanea, ejecutada por privilegios en F1
 														resp = resptuConsultaLineaPosventa("13", exito[1], tup, TUPrepago[Character.getNumericValue(validacion.charAt(0))+1]+validacion.substring(1));
 													}
 				
@@ -6048,15 +6022,14 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 										        return resp;
 											}
 											else{
-												//Expir�
+												//Expiró
 												resp = resptuConsultaLineaPosventa("4", exito[1], tup, TUPrepago[3]+expira);
 												return resp;
 											}
 											
 								}
 								else{
-									//No pas� validaci�n POSVENTA de IMEI ACTIVO.
-									log.debug("No pas� validaci�n POSVENTA de IMEI ACTIVO 2."+StringUtils.substringBetween(datosEquipo, "<idResp>","</idResp>"));
+									//No pasó validación POSVENTA de IMEI ACTIVO.
 									TelcelUpPrepagoVO tup = new TelcelUpPrepagoVO();
 									TelcelUpSiniestrosVO siniestro1 = new TelcelUpSiniestrosVO();
 									TelcelUpSiniestrosVO siniestro2 = new TelcelUpSiniestrosVO();
@@ -6085,7 +6058,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 						
 							
 							}else{
-								resp = respuestaCatalogoMarcaModelo("0","La linea no tiene informaci�n",linea);
+								resp = respuestaCatalogoMarcaModelo("0","La linea no tiene información",linea);
 							}
 						 }						
 				}	
@@ -6093,17 +6066,17 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 						resp = respuestaCatalogoMarcaModelo(errorIP[0],errorIP[1],ip);
 					}
 			}
-			
-			log.debug("resp: " + resp);
+
+			log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 			reqResSertecWSVO.setResponse(resp);
 			reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 			log.debug("Sale del metodo tuConsultaLinea()");	
 			return resp;	
 		}
 		
-	//Este m�todo inserta los datos correspondientes al registro de una linea TU Prepago
+	//Este método inserta los datos correspondientes al registro de una linea TU Prepago
 			// F (
-			//  Equipo [IMEI, ICCD, Marca, Modelo, Color, Fecha, Concepto, Prima, CAC, Regi�n, Asesor] 
+			//  Equipo [IMEI, ICCD, Marca, Modelo, Color, Fecha, Concepto, Prima, CAC, Región, Asesor]
 			//  Usuario [RFC, Nombre, Domicilio, Correo]
 			//	)==>  REGISTRO EXITOSO (Mensaje POSITIVO) o REGISTRO FALLIDO (Mensaje de ERROR)	
 	public String tuInsertaLinea(
@@ -6116,7 +6089,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			String modelo,
 			String color,
 			String fechaAct,
-			String concepto, //Se usar� para indicar el tipo de Producto (seg�n la prima)
+			String concepto, //Se usará para indicar el tipo de Producto (segón la prima)
 			String prima,
 			String precio,
 			String tipoOp,
@@ -6194,7 +6167,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			String registrar = null;
 			log.debug("Entrando a tuInsertaLinea con campos completos");
 			
-			//Validaci�n ip
+			//Validación ip
 			if (Util.isValidIp(ip)) {
 	   			String[] ipsValidas = Settings.IPVALIDAS_SERTECWS.split(";");
 	   			for (int i=0; i<ipsValidas.length; i++) {
@@ -6248,17 +6221,17 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		 	        	equipo.setCliente(cliente);
 	 	        	
 	 	        	if ((identificador=="P" || "P".equals(identificador))){
-	 	        		//Se identifica operaci�n POSVENTA
+	 	        		//Se identifica operación POSVENTA
 	 	        		//Forzoso el folio SERTEC
 	 	        		log.debug("ALTA POSVENTA de TELCEL UP");
 	 	        		if (!"".equals(equipo.getFolioSertec()) && equipo.getFolioSertec() != null){
 	 	        			registrar = telcelUpPrepagoService.tuInsertaLinea(equipo);
 	 	       				if (!"".equals(registrar) && registrar != null) {
 	 	       					siapService.productoTUP(region, "Alta", equipo.getLineaCliente());
-	 	       					resp = "OPERACION EXITOSA: El usuario se registr� en Base de Datos TELCELUP Prepago en POSVENTA"; id=3;}
+	 	       					resp = "OPERACION EXITOSA: El usuario se registró en Base de Datos TELCELUP Prepago en POSVENTA"; id=3;}
 	 	       				else {resp="OPERACION FALLIDA: Error con Base de Datos TELCELUPPrepago"; id=4;}		
 	 	        		}
-	 	        		else{resp="OPERACION FALLIDA: La operaci�n en POSVENTA necesita un FolioSertec"; id=5;}	
+	 	        		else{resp="OPERACION FALLIDA: La operación en POSVENTA necesita un FolioSertec"; id=5;}
 	 	       			}
 	 	        	else if ((identificador=="A" || "A".equals(identificador))) {
 	 	        		log.debug("ALTA TELCEL UP desde ACTIVACION INCIAL");
@@ -6266,28 +6239,28 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 	 	        			registrar = telcelUpPrepagoService.tuInsertaLinea(equipo);
 		 	        		if (!"".equals(registrar) && registrar != null) {
 		 	        			siapService.productoTUP(region, "Alta", equipo.getLineaCliente());
-		 	        			resp = "OPERACION EXITOSA: El usuario se registr� en Base de Datos TELCELUP Prepago en ACTIVACION"; id=6;}
+		 	        			resp = "OPERACION EXITOSA: El usuario se registró en Base de Datos TELCELUP Prepago en ACTIVACION"; id=6;}
 		 					else {resp="OPERACION FALLIDA: Error con Base de Datos TELCELUP Prepago"; id=7;}	
 	 	        	}
 	 	        	else if ((identificador=="V" || "V".equals(identificador))){
-	 	        		//Se identifica operaci�n POSVENTA por promoci�n
+	 	        		//Se identifica operación POSVENTA por promoción
 	 	        		//Forzoso el folio SERTEC y le pegamos indicado de promo
 	 	        		log.debug("ALTA POSVENTA de TELCEL UP FORZADA");
 	 	        		if (!"".equals(equipo.getFolioSertec()) && equipo.getFolioSertec() != null){
 	 	        			registrar = telcelUpPrepagoService.tuInsertaLinea(equipo);
 	 	       				if (!"".equals(registrar) && registrar != null) {
 	 	       					siapService.productoTUP(region, "Alta", equipo.getLineaCliente());
-	 	       					resp = "OPERACION EXITOSA: El usuario se registr� en Base de Datos TELCELUP Prepago en POSVENTA"; id=3;}
+	 	       					resp = "OPERACION EXITOSA: El usuario se registró en Base de Datos TELCELUP Prepago en POSVENTA"; id=3;}
 	 	       				else {resp="OPERACION FALLIDA: Error con Base de Datos TELCELUPPrepago"; id=4;}		
 	 	        		}
-	 	        		else{resp="OPERACION FALLIDA: La operaci�n en POSVENTA necesita un FolioSertec"; id=5;}		 	       			
+	 	        		else{resp="OPERACION FALLIDA: La operación en POSVENTA necesita un FolioSertec"; id=5;}
 	 	        	}else if ((identificador=="T" || "T".equals(identificador))){
-	 	        		//Se identifica operaci�n POSVENTA sin Folio Sertec caso 13 de Respuesta WS
+	 	        		//Se identifica operación POSVENTA sin Folio Sertec caso 13 de Respuesta WS
 	 	        		log.debug("ALTA POSVENTA de TELCEL UP Con Vobo Supervisor");	 	        		
 	 	        		registrar = telcelUpPrepagoService.tuInsertaLinea(equipo);
 	 	       			if (!"".equals(registrar) && registrar != null) {
 	 	       				siapService.productoTUP(region, "Alta", equipo.getLineaCliente());
-	 	       				resp = "OPERACION EXITOSA: El usuario se registr� en Base de Datos TELCELUP Prepago en POSVENTA"; id=3;
+	 	       				resp = "OPERACION EXITOSA: El usuario se registró en Base de Datos TELCELUP Prepago en POSVENTA"; id=3;
 	 	       			}else {
 	 	       				resp="OPERACION FALLIDA: Error con Base de Datos TELCELUPPrepago"; id=4;
 	 	       			}			 	        			
@@ -6312,7 +6285,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		return "<SertecWS>\n<id>"+id+"</id>\n<descripcion>"+resp+"</descripcion>\n<SertecWS>";	
 	}
 
-	//Este m�todo registra la baja de una linea TU Prepago
+	//Este método registra la baja de una linea TU Prepago
 	// F (idcliente, motivo de baja, prima devuelta, ip]
 	// ==>  REGISTRO EXITOSO (Mensaje POSITIVO) o REGISTRO FALLIDO (Mensaje de ERROR)
 	public String tuBajaLinea(
@@ -6347,8 +6320,11 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			//Ningun campo obligatorio es nulo, los validamos
 			Boolean ipCorrecta = false;
 			log.debug("Entrando a tuBajaLinea con campos completos");
-			log.debug("Cliente: "+idcliente+" Motivo Baja: "+motivoBaja+"Prima Devuelta: "+primaDevuelta);
-			//Validaci�n ip
+			log.debug("Cliente: {}, Motivo Baja: {}, Prima Devuelta: {}",
+					LogUtils.sanitize(idcliente),
+					LogUtils.sanitize(motivoBaja),
+					LogUtils.sanitize(primaDevuelta));
+			//Validación ip
 			if (Util.isValidIp(ip)) {
 	   			String[] ipsValidas = Settings.IPVALIDAS_SERTECWS.split(";");
 	   			for (int i=0; i<ipsValidas.length; i++) {
@@ -6394,7 +6370,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		return "<SertecWS>\n<id>"+id+"</id>\n<descripcion>"+resp+"</descripcion>\n<SertecWS>";	
 	}
 	
-	//Este m�todo registra cambios de IMEI de un cliente TUP
+	//Este método registra cambios de IMEI de un cliente TUP
 	// F (idcliente, telefono, 
 	//imeiAnt, marcaAnt, modeloAnt, imeiNuevo, marcaNuevo, modeloNuevo, fechaAct, mat7000, 
 	//folio, fechaIngreso, fechaSalida, tipo, motivo, ip]
@@ -6462,8 +6438,8 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 		}
 		if(!camposVacios){
 				if(motivo.equals("GARANTIA")){
-					if(("".equals(fechaIngreso)|| fechaIngreso == null) || //Satisfacci�n no pedir
-							("".equals(fechaSalida)|| fechaSalida == null) ){ //Satisfacci�n no pedir ){
+					if(("".equals(fechaIngreso)|| fechaIngreso == null) || //Satisfacción no pedir
+							("".equals(fechaSalida)|| fechaSalida == null) ){ //Satisfacción no pedir ){
 						resp = "No puede haber campos vacios."; id=0;
 						camposVacios = true; 
 						log.debug("return: " + resp);
@@ -6477,8 +6453,11 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			//Ningun campo obligatorio es nulo, los validamos
 			Boolean ipCorrecta = false;
 			log.debug("Entrando a tuCambioEquipo con campos completos");
-			log.debug("Cliente: "+idcliente+" Cambia de IMEI: "+imeiAnt+" al IMEI "+imeiNuevo);
-			//Validaci�n ip
+		log.debug("Cliente: {}, Cambia de IMEI: {} al IMEI {}",
+				LogUtils.sanitize(idcliente),
+				LogUtils.sanitize(imeiAnt),
+				LogUtils.sanitize(imeiNuevo));
+		//Validación ip
 			if (Util.isValidIp(ip)) {
 	   			String[] ipsValidas = Settings.IPVALIDAS_SERTECWS.split(";");
 	   			for (int i=0; i<ipsValidas.length; i++) {
@@ -6538,7 +6517,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 					if(!aptoSIAP.isAptoSiap()){
 						resp = aptoSIAP.getMensajeError(); 
 						id=1;
-						log.debug("return: " + resp);
+						log.debug("return :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 						reqResSertecWSVO.setResponse(resp);
 						reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 						log.debug("Sale del metodo tuCambioEquipo()");
@@ -6547,7 +6526,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 					}else{
 						resp = "IP no autorizada"; 
 						id=1;
-						log.debug("return: " + resp);
+						log.debug("return :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 						reqResSertecWSVO.setResponse(resp);
 						reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 						log.debug("Sale del metodo tuCambioEquipo()");
@@ -6589,10 +6568,10 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 						try {
 							datosSap = (DatosSapVO) datosSapService.consultarSapEcac(originalAssetIMEI, ofna).get(0);
 						} catch (ECACException e) {
-							// TODO Bloque catch generado autom�ticamente
+							// TODO Bloque catch generado automáticamente
 							e.printStackTrace();
 						} catch (Exception e) {
-							// TODO Bloque catch generado autom�ticamente
+							// TODO Bloque catch generado automáticamente
 							e.printStackTrace();
 						}				
 						if (datosSap != null){
@@ -6604,8 +6583,8 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			} else {
 				resp = respuesta(errorSAP[0],errorSAP[1],originalAssetIMEI,null);
 			}
-			log.debug("resp: " + resp);
-			log.debug("telcelUpPre: " + telcelUpPre);
+			log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
+			log.debug("telcelUpPre :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: telcelUpPre]");
 			reqResSertecWSVO.setResponse(telcelUpPre.toString());
 			reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 			log.debug("Sale del metodo marcaModeloSAP()");
@@ -6641,8 +6620,10 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			//Ningun campo obligatorio es nulo, los validamos
 			Boolean ipCorrecta = false;
 			log.debug("Entrando a tuCambioEquipo con campos completos");
-			log.debug("Cliente: "+idcliente+" Cambia de telefono: "+telefonoNuevo);
-			//Validaci�n ip
+			log.debug("Cliente: {}, Cambia de telefono: {}",
+					LogUtils.sanitize(idcliente),
+					LogUtils.sanitize(telefonoNuevo));
+			//Validación ip
 			if (Util.isValidIp(ip)) {
 	   			String[] ipsValidas = Settings.IPVALIDAS_SERTECWS.split(";");
 	   			for (int i=0; i<ipsValidas.length; i++) {
@@ -6733,7 +6714,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 			}
 			
 		}
-		log.debug("resp: " + resp);
+		log.debug("resp :: DATO NO IMPRIMIBLE POR VERACODE [variable omitida: resp]");
 		reqResSertecWSVO.setResponse(resp);
 		reqResSertecWSService.insertarRequestResponse(reqResSertecWSVO);
 		log.debug("Sale del metodo tuConsultaPaperless()");	
@@ -6759,7 +6740,7 @@ private String respDatosSap(String idResp, String descResp, String imei, String 
 	
 	private boolean isValidEmail(String email) {
 		
-		// Patr�n: "nombreDeUsuario@dominio.TLD"
+		// Patrón: "nombreDeUsuario@dominio.TLD"
 		String emailRegex = "^([a-zA-Z0-9_\\-\\.]+)@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.)|(([a-zA-Z0-9\\-]+\\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\\]?)$";
 		
 		Pattern pattern = Pattern.compile(emailRegex); 
